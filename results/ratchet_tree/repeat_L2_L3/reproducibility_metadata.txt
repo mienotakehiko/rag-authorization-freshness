@@ -1,5 +1,5 @@
 audit_utc=2026-08-21T07:12:28Z
-hostname=research-m-pc
+hostname=<HOST>
 kernel=Linux 5.15.153.1-microsoft-standard-WSL2 x86_64 GNU/Linux
 root=<RUN_DIR>
 model=<RUN_DIR>/mls_ratchet_tree_semantic_final.spthy

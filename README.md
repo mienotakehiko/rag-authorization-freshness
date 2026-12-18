@@ -5,6 +5,10 @@ Tamarin theories, a deterministic experiment, a replay checker and run records f
 > T. Mieno, *Authorization Freshness at the Generation Boundary of Distributed
 > Retrieval-Augmented Generation*.
 
+Author: Takehiko Mieno, Business Development Division, EPSON AVASYS Corporation, Nagano, Japan.
+
+License: MIT License (see `LICENSE`).
+
 Two trusted generation workers hold the same retrieval result. The reader's
 permission for one fragment is revoked, or the policy authority becomes
 unavailable, before a worker hands its input to the generator. The manuscript
@@ -41,7 +45,7 @@ are part of this repository.
 The study uses symbolic models, ground replays and a deterministic simulation.
 The simulation records fragment identifiers at a mock generator.
 
-`supplement/README.md` is the supplement that Section 5 of the manuscript
+`supplement/README.md` is the supplement that Section V of the manuscript
 refers to. It explains how to read a rule and a lemma, goes through the gate
 theory rule by rule, names the record to inspect for each family of results
 and follows one request of the deterministic experiment.
@@ -188,8 +192,9 @@ changes.
 The records of these runs are under `results/ratchet_tree/`, and
 `results/ratchet_tree/README.md` describes them. In ten of the 113 record
 files the absolute path of the local working directory was replaced by the
-placeholder `<RUN_DIR>`. `results/ratchet_tree/MANIFEST.tsv` lists each file
-with the SHA-256 of the file here and of the original.
+placeholder `<RUN_DIR>`. In two of them the placeholder `<HOST>` also replaces
+the host name of the machine. `results/ratchet_tree/MANIFEST.tsv` lists each
+file with the SHA-256 of the file here and of the original.
 
 ### Relation to the earlier ProVerif study
 
@@ -413,6 +418,21 @@ Each run combines six schedules, two paths, two epoch settings, two modes
 and two workers. The driver records 48 histories with two worker attempts each.
 The two archived observation files are identical byte for byte.
 
-## License and citation
+## Author and affiliation
 
-MIT License; see `LICENSE`. To cite, see `CITATION.cff`.
+Takehiko Mieno, Business Development Division, EPSON AVASYS Corporation, Nagano, Japan.
+
+ORCID: https://orcid.org/0009-0002-1646-2333
+
+## License
+
+The files of this repository are available under the MIT License. See `LICENSE`.
+
+## Citation
+
+To cite the repository, see `CITATION.cff`.
+
+## Acknowledgment
+
+The author used the generative AI tools ChatGPT and Claude to edit parts of the text and check consistency with the recorded verification evidence.
+The author checked the models, the proofs, the interpretation of the experiments and the final text and takes full responsibility for the content.

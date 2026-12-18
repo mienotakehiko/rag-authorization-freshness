@@ -5,7 +5,7 @@ This supplement belongs to the manuscript
 > T. Mieno, *Authorization Freshness at the Generation Boundary of Distributed
 > Retrieval-Augmented Generation*.
 
-Section 5 of the manuscript refers to it. It holds what a reader may want
+Section V of the manuscript refers to it. It holds what a reader may want
 beside the text: how to read the rules and lemmas of the theories, which
 record supports which result, and one request of the deterministic experiment
 read row by row. It repeats no result table of the manuscript. The top-level
@@ -13,13 +13,13 @@ read row by row. It repeats no result table of the manuscript. The top-level
 
 | Part | Content | Goes with |
 |---|---|---|
-| S1 | How to read a rule and a lemma | Sections 2.1 and 4.2, Figure 5 |
-| S2 | The gate theory rule by rule | Sections 4 and 4.1, Table 5 |
-| S3 | The split gate and an execution that fails | Section 4.2, Figures 5 and 6 |
-| S4 | The handoff rules of the two combined theories | Sections 2.5, 3 and 4.6 |
-| S5 | Records for auditing each result | Table 3, Section 5 |
-| S6 | The clocks in the resource records | Section 5 |
-| S7 | One request of the deterministic record | Sections 4.3 to 4.5 |
+| S1 | How to read a rule and a lemma | Sections II.A and IV.B, Figure 5 |
+| S2 | The gate theory rule by rule | Sections IV and IV.A, Table 5 |
+| S3 | The split gate and an execution that fails | Section IV.B, Figures 5 and 6 |
+| S4 | The handoff rules of the two combined theories | Sections II.E, III and IV.F |
+| S5 | Records for auditing each result | Table 3, Section V |
+| S6 | The clocks in the resource records | Section V |
+| S7 | One request of the deterministic record | Sections IV.C to IV.E |
 
 ## S1. How to read a rule and a lemma
 
@@ -89,7 +89,7 @@ twelve rules and seven lemmas. It starts at retrieval and has no key exchange.
 | `Use_A_down` | `Cached(r,w)`, `Policy(r,'A','down')`, `Epoch(r,e)` | `Rejected(r,w)`, `AttemptEpoch(r,w,e)` | `Policy(r,'A','down')`, `Epoch(r,e)` |
 | `Use_B_down` | `Cached(r,w)`, `Policy(r,'B','down')`, `Epoch(r,e)` | `Rejected(r,w)`, `AttemptEpoch(r,w,e)` | `Policy(r,'B','down')`, `Epoch(r,e)` |
 
-The rules fix the bounds that Section 1.2 of the manuscript states.
+The rules fix the bounds that Section I.B of the manuscript states.
 
 1. One reader and two workers. `Search` creates a fresh request for the
    constant `'reader'` and the two pending workers `'W1'` and `'W2'`.
@@ -156,11 +156,11 @@ A check rule consumes `Cached(r,w)`, reads the policy fact, records
 A commit rule consumes `PendingDecision(r,w,s)`, reads the epoch fact and
 records the inputs and the generator call. It names no policy fact.
 
-The five rule applications below form an execution of the split gate. I
-derived it by hand from the rules. It satisfies the formula of `E1_interval`
-and violates `Q_fresh`. Tamarin reports `E1_interval` as verified (11 steps)
-and `Q_fresh` as falsified (8 steps). These step counts measure the search of
-the solver and not the length of an execution.
+The five rule applications below form an execution of the split gate. It
+satisfies the formula of `E1_interval` and violates `Q_fresh`. Tamarin reports
+`E1_interval` as verified (11 steps) and `Q_fresh` as falsified (8 steps).
+These step counts measure the search of the solver and not the length of an
+execution.
 
 | Step | Rule | Facts after the step | Actions of the step |
 |---:|---|---|---|
@@ -201,7 +201,7 @@ of the ratchet tree model.
 | six use rules | as in the table below |
 
 `RAG_Store` is where the combined theories assume that a delivered package is
-authentic (Section 2.2 of the manuscript). The RAG rules of the combined
+authentic (Section II.B of the manuscript). The RAG rules of the combined
 theories carry no epoch fact. The key state is the root secret of the ratchet
 tree model.
 
@@ -217,7 +217,7 @@ five use rules.
 | `Use_A_down` | `'A'`, `'down'` | inputs of A and B, generator call | rejection |
 | `Use_B_down` | `'B'`, `'down'` | inputs of A and B, generator call | rejection |
 
-This table is the formal content of the statement in Section 2.5 that the
+This table is the formal content of the statement in Section II.E that the
 rule of the second handoff has the same name in both theories and records
 different inputs. Three existence lemmas follow the rules. `use_after_revoke`,
 `revoke_between_workers` and `healed_cached_revoke` ask for the revoked

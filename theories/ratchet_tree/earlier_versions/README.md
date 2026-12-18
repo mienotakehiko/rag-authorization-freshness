@@ -4,7 +4,7 @@ Eight earlier versions of `../mls_ratchet_tree_semantic_final.spthy`, kept as
 they were when the author ran them. The file names carry the order in which
 the author built them. The earlier versions differ from the final model in
 three modelling decisions, and their verdicts show which decision each proof
-of the final model needs (Section 3.2 and Table 3 of the manuscript).
+of the final model needs (Section III.B and Table 3 of the manuscript).
 
 | File | Derivation of node keys | Alice's verification key | KeyPackages | Charlie's update is encrypted to | Lemma that was run | Verdict | Steps |
 |---|---|---|---|---|---|---|---:|

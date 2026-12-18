@@ -4,6 +4,7 @@ title: "rag-authorization-freshness: Tamarin theories, replay checker and run re
 authors:
   - family-names: Mieno
     given-names: Takehiko
+    affiliation: "Business Development Division, EPSON AVASYS Corporation, Nagano, Japan"
     orcid: "https://orcid.org/0009-0002-1646-2333"
 version: "1.0.0"
 date-released: "2026-12-10"

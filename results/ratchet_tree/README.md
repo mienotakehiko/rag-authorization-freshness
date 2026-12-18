@@ -51,8 +51,10 @@ this repository, so the logs name the theory files by other paths.
 | `theories/stages/stage7_v2_copath_pcs.spthy` | `theories/ratchet_tree/mls_ratchet_tree_semantic_final.spthy` (same SHA-256) |
 
 In 10 files the absolute path of that working directory was
-replaced by the placeholder `<RUN_DIR>` (94 lines in total). No
-other byte of any record differs from the original. `MANIFEST.tsv` lists
+replaced by the placeholder `<RUN_DIR>` (94 lines in total). In two of
+these files the placeholder `<HOST>` also replaces the host name of the
+machine (one line each). No other byte of any record differs from the
+original. `MANIFEST.tsv` lists
 every file with the SHA-256 of the file here, the SHA-256 of the original
 and the number of lines with a replacement. For 75 files the
 original SHA-256 is also in the `artifacts_sha256.txt` of the session, and
