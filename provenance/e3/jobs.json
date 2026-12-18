@@ -1,0 +1,80 @@
+{
+  "B_normal": {
+    "group": "Full",
+    "model": "models/replay_B_normal.spthy",
+    "expected": {
+      "P_path_both_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "B_prefix10": {
+    "group": "Prefix",
+    "model": "models/replay_B_normal.spthy",
+    "expected": {
+      "Reached10": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 180,
+    "heuristic": "S",
+    "all": false
+  },
+  "B_prefix21": {
+    "group": "Prefix",
+    "model": "models/replay_B_normal.spthy",
+    "expected": {
+      "Reached21": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 180,
+    "heuristic": "S",
+    "all": false
+  },
+  "B_revoked": {
+    "group": "Full",
+    "model": "models/replay_B_revoked.spthy",
+    "expected": {
+      "healed_cached_revoke_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "A_normal": {
+    "group": "Full",
+    "model": "models/replay_A_normal.spthy",
+    "expected": {
+      "P_path_both_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "A_revoked": {
+    "group": "Full",
+    "model": "models/replay_A_revoked.spthy",
+    "expected": {
+      "healed_cached_revoke_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  }
+}

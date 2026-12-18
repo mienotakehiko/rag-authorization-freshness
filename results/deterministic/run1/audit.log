@@ -1,0 +1,19 @@
+{
+  "histories": 48,
+  "worker_attempts": 96,
+  "matches": 96,
+  "modes": {
+    "A": {
+      "attempts": 48,
+      "handoffs": 48,
+      "stale_handoffs": 20,
+      "offline_handoffs": 8
+    },
+    "B": {
+      "attempts": 48,
+      "handoffs": 40,
+      "stale_handoffs": 0,
+      "offline_handoffs": 0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "start_utc": "2026-12-06T02:05:17.229048+00:00",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [GCC 13.3.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "argv": [
+    "run_q.py",
+    "runs/q01"
+  ],
+  "model": "rag-q-1",
+  "sha256": {
+    "run_q.py": "97840b1689af4e239d49cd50bb367a17a419beee84dc60bd39102dd8e3ad07f7",
+    "audit_q.py": "2194f38a72175a0749709b94c4efb4121a4dd631f7fb67884c77573872a77e1d",
+    "scenarios.csv": "c03df13cfce70ae9843736c5a04b4e05d85dbea5cda986468724494b4f827a31"
+  }
+}

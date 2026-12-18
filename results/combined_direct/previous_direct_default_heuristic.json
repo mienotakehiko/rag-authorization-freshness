@@ -1,0 +1,90 @@
+[
+  {
+    "job": "A_Q_fresh",
+    "solver": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "model": "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+    "rc": "124",
+    "status": "TIMEOUT",
+    "time_limit_s": 900,
+    "wall_s": "900.547",
+    "heuristic": "default s",
+    "log": "runs/joint/A_Q_fresh.log"
+  },
+  {
+    "job": "A_Q_available",
+    "solver": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "model": "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+    "rc": "124",
+    "status": "TIMEOUT",
+    "time_limit_s": 900,
+    "wall_s": "900.417",
+    "heuristic": "default s",
+    "log": "runs/joint/A_Q_available.log"
+  },
+  {
+    "job": "A_P_path_both",
+    "solver": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "model": "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+    "rc": "124",
+    "status": "TIMEOUT",
+    "time_limit_s": 900,
+    "wall_s": "900.857",
+    "heuristic": "default s",
+    "log": "runs/joint/A_P_path_both.log"
+  },
+  {
+    "job": "A_healed_cached_revoke",
+    "solver": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "model": "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+    "rc": "124",
+    "status": "TIMEOUT",
+    "time_limit_s": 900,
+    "wall_s": "900.465",
+    "heuristic": "default s",
+    "log": "runs/joint/A_healed_cached_revoke.log"
+  },
+  {
+    "job": "B_Q_fresh",
+    "solver": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "model": "b872896104a6f25b8dd019673ce40dc7255556701f8f9df0e05954a5b0b63ccd",
+    "rc": "124",
+    "status": "TIMEOUT",
+    "time_limit_s": 900,
+    "wall_s": "900.638",
+    "heuristic": "default s",
+    "log": "runs/joint/B_Q_fresh.log"
+  },
+  {
+    "job": "B_Q_available",
+    "solver": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "model": "b872896104a6f25b8dd019673ce40dc7255556701f8f9df0e05954a5b0b63ccd",
+    "rc": "124",
+    "status": "TIMEOUT",
+    "time_limit_s": 900,
+    "wall_s": "900.476",
+    "heuristic": "default s",
+    "log": "runs/joint/B_Q_available.log"
+  },
+  {
+    "job": "B_P_path_both",
+    "solver": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "model": "b872896104a6f25b8dd019673ce40dc7255556701f8f9df0e05954a5b0b63ccd",
+    "rc": "124",
+    "status": "TIMEOUT",
+    "time_limit_s": 900,
+    "wall_s": "900.899",
+    "heuristic": "default s",
+    "log": "runs/joint/B_P_path_both.log"
+  },
+  {
+    "job": "B_healed_cached_revoke",
+    "solver": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "model": "b872896104a6f25b8dd019673ce40dc7255556701f8f9df0e05954a5b0b63ccd",
+    "rc": "124",
+    "status": "TIMEOUT",
+    "time_limit_s": 900,
+    "wall_s": "900.328",
+    "heuristic": "default s",
+    "log": "runs/joint/B_healed_cached_revoke.log"
+  }
+]

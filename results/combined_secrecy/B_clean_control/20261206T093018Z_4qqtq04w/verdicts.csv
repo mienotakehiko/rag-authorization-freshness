@@ -1,0 +1,2 @@
+lemma,expected,observed,steps,wf,status,rc,wall_s
+P_reveal_control,falsified,falsified,31,True,MATCH,0,447.108

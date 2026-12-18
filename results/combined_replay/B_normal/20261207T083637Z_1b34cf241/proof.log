@@ -1,0 +1,19 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory Replay_B_normal] Theory loaded
+[Theory Replay_B_normal] Theory translated
+[Theory Replay_B_normal] Derivation checks started
+[Theory Replay_B_normal] Derivation checks ended
+[Theory Replay_B_normal] Theory closed
+quit-on-warning mode selected - aborting on wellformedness errors.
+
+WARNING: the following wellformedness checks failed!
+
+Derivation Checks
+=================
+
+  Derivation checks timed out.
+  Use --derivcheck-timeout=INT to configure timeout.
+  Set to 0 to deactivate for no timeout.
+

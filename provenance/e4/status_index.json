@@ -1,0 +1,619 @@
+[
+  {
+    "job": "A_between",
+    "attempt": "20261208T055718Z_c07402b07",
+    "start_utc": "20261208T055718Z",
+    "comparison_key": [
+      "1795188d18cd5696dd2b9e3b2373ab5776022ea2697b610a4799b173481e5b09",
+      "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "",
+      "S",
+      900,
+      {
+        "between_workers_replay": [
+          "exists-trace",
+          "verified"
+        ]
+      },
+      false,
+      "C.UTF-8",
+      60,
+      "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9"
+    ],
+    "model": "models/replay_A_between.spthy",
+    "model_sha256": "1795188d18cd5696dd2b9e3b2373ab5776022ea2697b610a4799b173481e5b09",
+    "source": "supplied_report_templates",
+    "budget_seconds": 900,
+    "heuristic": "S",
+    "solver_lc_all": "C.UTF-8",
+    "expected": {
+      "between_workers_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/runs/A_between/20261208T055718Z_c07402b07/resources.txt",
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=30s",
+      "900s",
+      "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "--quit-on-warning",
+      "--derivcheck-timeout=60",
+      "--heuristic=S",
+      "--prove=between_workers_replay",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/models/replay_A_between.spthy"
+    ],
+    "environment": {
+      "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "tamarin_version": "maude tool: 'maude'\n checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023\n\nThis program comes with ABSOLUTELY NO WARRANTY. It is free software, and you\nare welcome to redistribute it according to its LICENSE, see\n'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.\n\n3.5.1. OK.\n checking installation: OK.\nGenerated from:\nTamarin version 1.12.0\nMaude version 3.5.1\nGit revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD\nCompiled at: 2026-08-21 06:15:16.651364526 UTC",
+      "known_build": "clean",
+      "maude": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+      "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "maude_version": "3.5.1",
+      "maude_matches_reference": true,
+      "timeout": "/usr/bin/timeout",
+      "timer": "/usr/bin/time",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "python": "3.14.6",
+      "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+      "logical_cpus": 8,
+      "mem_total": "61720176 kB",
+      "mem_available": "60731636 kB",
+      "swap_total": "0 kB",
+      "GHCRTS": ""
+    },
+    "derivcheck_seconds": 60,
+    "runner_sha256": "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9",
+    "runner": "measure.py",
+    "end_utc": "20261208T055908Z",
+    "status": "MATCH",
+    "returncode": 0,
+    "wall_s": 109.727,
+    "maxrss_kib": 7332888,
+    "wf": true,
+    "observed": {
+      "between_workers_replay": {
+        "quantifier": "exists-trace",
+        "verdict": "verified",
+        "steps": 41
+      }
+    },
+    "proof_log_sha256": "1ced44225a390ee036e3570ffad090efe628d49ec6d1c645d36cf003caf99441"
+  },
+  {
+    "job": "A_clean_P",
+    "attempt": "20261208T060648Z_72b73f0b6",
+    "start_utc": "20261208T060648Z",
+    "comparison_key": [
+      "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+      "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "",
+      null,
+      900,
+      {
+        "P_new_payload": [
+          "all-traces",
+          "verified"
+        ]
+      },
+      false,
+      "C.UTF-8",
+      null,
+      "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9"
+    ],
+    "model": "base/combined_A.spthy",
+    "model_sha256": "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+    "source": "archived_model",
+    "budget_seconds": 900,
+    "heuristic": "default",
+    "solver_lc_all": "C.UTF-8",
+    "expected": {
+      "P_new_payload": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/runs/A_clean_P/20261208T060648Z_72b73f0b6/resources.txt",
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=30s",
+      "900s",
+      "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "--quit-on-warning",
+      "--prove=P_new_payload",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/base/combined_A.spthy"
+    ],
+    "environment": {
+      "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "tamarin_version": "maude tool: 'maude'\n checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023\n\nThis program comes with ABSOLUTELY NO WARRANTY. It is free software, and you\nare welcome to redistribute it according to its LICENSE, see\n'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.\n\n3.5.1. OK.\n checking installation: OK.\nGenerated from:\nTamarin version 1.12.0\nMaude version 3.5.1\nGit revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD\nCompiled at: 2026-08-21 06:15:16.651364526 UTC",
+      "known_build": "clean",
+      "maude": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+      "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "maude_version": "3.5.1",
+      "maude_matches_reference": true,
+      "timeout": "/usr/bin/timeout",
+      "timer": "/usr/bin/time",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "python": "3.14.6",
+      "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+      "logical_cpus": 8,
+      "mem_total": "61720176 kB",
+      "mem_available": "60748100 kB",
+      "swap_total": "0 kB",
+      "GHCRTS": ""
+    },
+    "derivcheck_seconds": null,
+    "runner_sha256": "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9",
+    "runner": "measure.py",
+    "end_utc": "20261208T061316Z",
+    "status": "MATCH",
+    "returncode": 0,
+    "wall_s": 387.666,
+    "maxrss_kib": 7937584,
+    "wf": true,
+    "observed": {
+      "P_new_payload": {
+        "quantifier": "all-traces",
+        "verdict": "verified",
+        "steps": 6254
+      }
+    },
+    "proof_log_sha256": "9b2364783b591358b65ece2cda18a5a9d57e7fe87986e7a9d92895c71a281f0e"
+  },
+  {
+    "job": "A_clean_control",
+    "attempt": "20261208T062154Z_7d8a9fefb",
+    "start_utc": "20261208T062154Z",
+    "comparison_key": [
+      "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+      "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "",
+      null,
+      900,
+      {
+        "P_reveal_control": [
+          "all-traces",
+          "falsified"
+        ]
+      },
+      false,
+      "C.UTF-8",
+      null,
+      "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9"
+    ],
+    "model": "base/combined_A.spthy",
+    "model_sha256": "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+    "source": "archived_model",
+    "budget_seconds": 900,
+    "heuristic": "default",
+    "solver_lc_all": "C.UTF-8",
+    "expected": {
+      "P_reveal_control": [
+        "all-traces",
+        "falsified"
+      ]
+    },
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/runs/A_clean_control/20261208T062154Z_7d8a9fefb/resources.txt",
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=30s",
+      "900s",
+      "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "--quit-on-warning",
+      "--prove=P_reveal_control",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/base/combined_A.spthy"
+    ],
+    "environment": {
+      "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "tamarin_version": "maude tool: 'maude'\n checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023\n\nThis program comes with ABSOLUTELY NO WARRANTY. It is free software, and you\nare welcome to redistribute it according to its LICENSE, see\n'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.\n\n3.5.1. OK.\n checking installation: OK.\nGenerated from:\nTamarin version 1.12.0\nMaude version 3.5.1\nGit revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD\nCompiled at: 2026-08-21 06:15:16.651364526 UTC",
+      "known_build": "clean",
+      "maude": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+      "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "maude_version": "3.5.1",
+      "maude_matches_reference": true,
+      "timeout": "/usr/bin/timeout",
+      "timer": "/usr/bin/time",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "python": "3.14.6",
+      "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+      "logical_cpus": 8,
+      "mem_total": "61720176 kB",
+      "mem_available": "60766412 kB",
+      "swap_total": "0 kB",
+      "GHCRTS": ""
+    },
+    "derivcheck_seconds": null,
+    "runner_sha256": "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9",
+    "runner": "measure.py",
+    "end_utc": "20261208T062902Z",
+    "status": "MATCH",
+    "returncode": 0,
+    "wall_s": 427.671,
+    "maxrss_kib": 5472212,
+    "wf": true,
+    "observed": {
+      "P_reveal_control": {
+        "quantifier": "all-traces",
+        "verdict": "falsified",
+        "steps": 31
+      }
+    },
+    "proof_log_sha256": "6d689bf60410b03ae6f2dda3fd159900129a02866af13ff788e3d6c42400a129"
+  },
+  {
+    "job": "A_offline",
+    "attempt": "20261208T055035Z_40ba4fe58",
+    "start_utc": "20261208T055035Z",
+    "comparison_key": [
+      "21e1d17d9006fa3bb55f86cb6f84e44668eeafe8e24da8d7b7e3cd6aa464580b",
+      "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "",
+      "S",
+      900,
+      {
+        "offline_call_replay": [
+          "exists-trace",
+          "verified"
+        ]
+      },
+      false,
+      "C.UTF-8",
+      60,
+      "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9"
+    ],
+    "model": "models/replay_A_offline.spthy",
+    "model_sha256": "21e1d17d9006fa3bb55f86cb6f84e44668eeafe8e24da8d7b7e3cd6aa464580b",
+    "source": "supplied_report_templates",
+    "budget_seconds": 900,
+    "heuristic": "S",
+    "solver_lc_all": "C.UTF-8",
+    "expected": {
+      "offline_call_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/runs/A_offline/20261208T055035Z_40ba4fe58/resources.txt",
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=30s",
+      "900s",
+      "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "--quit-on-warning",
+      "--derivcheck-timeout=60",
+      "--heuristic=S",
+      "--prove=offline_call_replay",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/models/replay_A_offline.spthy"
+    ],
+    "environment": {
+      "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "tamarin_version": "maude tool: 'maude'\n checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023\n\nThis program comes with ABSOLUTELY NO WARRANTY. It is free software, and you\nare welcome to redistribute it according to its LICENSE, see\n'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.\n\n3.5.1. OK.\n checking installation: OK.\nGenerated from:\nTamarin version 1.12.0\nMaude version 3.5.1\nGit revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD\nCompiled at: 2026-08-21 06:15:16.651364526 UTC",
+      "known_build": "clean",
+      "maude": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+      "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "maude_version": "3.5.1",
+      "maude_matches_reference": true,
+      "timeout": "/usr/bin/timeout",
+      "timer": "/usr/bin/time",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "python": "3.14.6",
+      "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+      "logical_cpus": 8,
+      "mem_total": "61720176 kB",
+      "mem_available": "60716424 kB",
+      "swap_total": "0 kB",
+      "GHCRTS": ""
+    },
+    "derivcheck_seconds": 60,
+    "runner_sha256": "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9",
+    "runner": "measure.py",
+    "end_utc": "20261208T055224Z",
+    "status": "MATCH",
+    "returncode": 0,
+    "wall_s": 116.406,
+    "maxrss_kib": 7243088,
+    "wf": true,
+    "observed": {
+      "offline_call_replay": {
+        "quantifier": "exists-trace",
+        "verdict": "verified",
+        "steps": 40
+      }
+    },
+    "proof_log_sha256": "933502682cad93e63e0e07fe86a13b466e19b6984bb95f6b7a93f4e2d564fe31"
+  },
+  {
+    "job": "B_between",
+    "attempt": "20261208T055456Z_7cb67b39d",
+    "start_utc": "20261208T055456Z",
+    "comparison_key": [
+      "41cf5efbaad2719d2a88890811b68847118e0e0afe0fa6ef7be2e041c89839eb",
+      "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "",
+      "S",
+      900,
+      {
+        "between_workers_replay": [
+          "exists-trace",
+          "verified"
+        ]
+      },
+      false,
+      "C.UTF-8",
+      60,
+      "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9"
+    ],
+    "model": "models/replay_B_between.spthy",
+    "model_sha256": "41cf5efbaad2719d2a88890811b68847118e0e0afe0fa6ef7be2e041c89839eb",
+    "source": "supplied_report_templates",
+    "budget_seconds": 900,
+    "heuristic": "S",
+    "solver_lc_all": "C.UTF-8",
+    "expected": {
+      "between_workers_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/runs/B_between/20261208T055456Z_7cb67b39d/resources.txt",
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=30s",
+      "900s",
+      "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "--quit-on-warning",
+      "--derivcheck-timeout=60",
+      "--heuristic=S",
+      "--prove=between_workers_replay",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/models/replay_B_between.spthy"
+    ],
+    "environment": {
+      "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "tamarin_version": "maude tool: 'maude'\n checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023\n\nThis program comes with ABSOLUTELY NO WARRANTY. It is free software, and you\nare welcome to redistribute it according to its LICENSE, see\n'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.\n\n3.5.1. OK.\n checking installation: OK.\nGenerated from:\nTamarin version 1.12.0\nMaude version 3.5.1\nGit revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD\nCompiled at: 2026-08-21 06:15:16.651364526 UTC",
+      "known_build": "clean",
+      "maude": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+      "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "maude_version": "3.5.1",
+      "maude_matches_reference": true,
+      "timeout": "/usr/bin/timeout",
+      "timer": "/usr/bin/time",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "python": "3.14.6",
+      "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+      "logical_cpus": 8,
+      "mem_total": "61720176 kB",
+      "mem_available": "60791280 kB",
+      "swap_total": "0 kB",
+      "GHCRTS": ""
+    },
+    "derivcheck_seconds": 60,
+    "runner_sha256": "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9",
+    "runner": "measure.py",
+    "end_utc": "20261208T055642Z",
+    "status": "MATCH",
+    "returncode": 0,
+    "wall_s": 107.254,
+    "maxrss_kib": 7291804,
+    "wf": true,
+    "observed": {
+      "between_workers_replay": {
+        "quantifier": "exists-trace",
+        "verdict": "verified",
+        "steps": 40
+      }
+    },
+    "proof_log_sha256": "7faf56b586fd3556f696472434f98153404c7238ec28c175e949ab98e6145f69"
+  },
+  {
+    "job": "B_offline",
+    "attempt": "20261208T060020Z_7f7fe0694",
+    "start_utc": "20261208T060020Z",
+    "comparison_key": [
+      "9deb303b6f5e2f945d2e7192a2875072b9703619b78572914805b09b083086b5",
+      "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "",
+      "S",
+      900,
+      {
+        "offline_reject_replay": [
+          "exists-trace",
+          "verified"
+        ]
+      },
+      false,
+      "C.UTF-8",
+      60,
+      "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9"
+    ],
+    "model": "models/replay_B_offline.spthy",
+    "model_sha256": "9deb303b6f5e2f945d2e7192a2875072b9703619b78572914805b09b083086b5",
+    "source": "supplied_report_templates",
+    "budget_seconds": 900,
+    "heuristic": "S",
+    "solver_lc_all": "C.UTF-8",
+    "expected": {
+      "offline_reject_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/runs/B_offline/20261208T060020Z_7f7fe0694/resources.txt",
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=30s",
+      "900s",
+      "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "--quit-on-warning",
+      "--derivcheck-timeout=60",
+      "--heuristic=S",
+      "--prove=offline_reject_replay",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/models/replay_B_offline.spthy"
+    ],
+    "environment": {
+      "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "tamarin_version": "maude tool: 'maude'\n checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023\n\nThis program comes with ABSOLUTELY NO WARRANTY. It is free software, and you\nare welcome to redistribute it according to its LICENSE, see\n'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.\n\n3.5.1. OK.\n checking installation: OK.\nGenerated from:\nTamarin version 1.12.0\nMaude version 3.5.1\nGit revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD\nCompiled at: 2026-08-21 06:15:16.651364526 UTC",
+      "known_build": "clean",
+      "maude": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+      "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "maude_version": "3.5.1",
+      "maude_matches_reference": true,
+      "timeout": "/usr/bin/timeout",
+      "timer": "/usr/bin/time",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "python": "3.14.6",
+      "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+      "logical_cpus": 8,
+      "mem_total": "61720176 kB",
+      "mem_available": "60734840 kB",
+      "swap_total": "0 kB",
+      "GHCRTS": ""
+    },
+    "derivcheck_seconds": 60,
+    "runner_sha256": "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9",
+    "runner": "measure.py",
+    "end_utc": "20261208T060204Z",
+    "status": "MATCH",
+    "returncode": 0,
+    "wall_s": 103.948,
+    "maxrss_kib": 7199604,
+    "wf": true,
+    "observed": {
+      "offline_reject_replay": {
+        "quantifier": "exists-trace",
+        "verdict": "verified",
+        "steps": 40
+      }
+    },
+    "proof_log_sha256": "8564f4b6ddef0f11e135bf203857b54c2c3ec14ac309988de8150dd7fd6fc70b"
+  },
+  {
+    "job": "split_available",
+    "attempt": "20261208T060427Z_2a1f92684",
+    "start_utc": "20261208T060427Z",
+    "comparison_key": [
+      "2d7d4e59cc6c3e9a3967078ae79d24e138bc02301cff3057fd3b4e326f505341",
+      "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "",
+      null,
+      180,
+      {
+        "Q_available": [
+          "all-traces",
+          "falsified"
+        ]
+      },
+      false,
+      "C.UTF-8",
+      null,
+      "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9"
+    ],
+    "model": "models/q_split.spthy",
+    "model_sha256": "2d7d4e59cc6c3e9a3967078ae79d24e138bc02301cff3057fd3b4e326f505341",
+    "source": "archived_model",
+    "budget_seconds": 180,
+    "heuristic": "default",
+    "solver_lc_all": "C.UTF-8",
+    "expected": {
+      "Q_available": [
+        "all-traces",
+        "falsified"
+      ]
+    },
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/runs/split_available/20261208T060427Z_2a1f92684/resources.txt",
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=30s",
+      "180s",
+      "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "--quit-on-warning",
+      "--prove=Q_available",
+      "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/models/q_split.spthy"
+    ],
+    "environment": {
+      "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+      "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+      "tamarin_version": "maude tool: 'maude'\n checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023\n\nThis program comes with ABSOLUTELY NO WARRANTY. It is free software, and you\nare welcome to redistribute it according to its LICENSE, see\n'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.\n\n3.5.1. OK.\n checking installation: OK.\nGenerated from:\nTamarin version 1.12.0\nMaude version 3.5.1\nGit revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD\nCompiled at: 2026-08-21 06:15:16.651364526 UTC",
+      "known_build": "clean",
+      "maude": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+      "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+      "maude_version": "3.5.1",
+      "maude_matches_reference": true,
+      "timeout": "/usr/bin/timeout",
+      "timer": "/usr/bin/time",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "python": "3.14.6",
+      "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+      "logical_cpus": 8,
+      "mem_total": "61720176 kB",
+      "mem_available": "60749540 kB",
+      "swap_total": "0 kB",
+      "GHCRTS": ""
+    },
+    "derivcheck_seconds": null,
+    "runner_sha256": "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9",
+    "runner": "measure.py",
+    "end_utc": "20261208T060428Z",
+    "status": "MATCH",
+    "returncode": 0,
+    "wall_s": 0.595,
+    "maxrss_kib": 88968,
+    "wf": true,
+    "observed": {
+      "Q_available": {
+        "quantifier": "all-traces",
+        "verdict": "falsified",
+        "steps": 8
+      }
+    },
+    "proof_log_sha256": "09922225becf974bcccc9bc0384a2abc0f336c7cdbacd8d452c88684ab651f8d"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "base/combined_A.spthy": "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+  "base/combined_B.spthy": "b872896104a6f25b8dd019673ce40dc7255556701f8f9df0e05954a5b0b63ccd",
+  "base/q_B.spthy": "2a9b1c4e23042429a82224a30d867df06435076fe5e27c6c22cecc6c3a5427d2",
+  "jobs.json": "0922a11f735a8f983a8a2439e72ce0b4881f970b6a88f597981b7ae257102aac",
+  "models/B_induct_Q_available.spthy": "32d0f17ea61ee82a6e025d27983695de15bffcc8d65a5bc3d8c7dc9fd8d68a29",
+  "models/B_induct_Q_fresh.spthy": "ee2faa5523ecf51309166ef4df1692a511cd5307497f564d048a785368d918eb",
+  "models/guided_A.spthy": "d50b9fab8d0b3759a45dfbe412ab943832a5bb7ff68052f0ec49a81205bd6c55",
+  "models/guided_B.spthy": "dfe243ce20c0ce6f75351a7283f61969d0fd9f217c8789ecbc371624fd75b846",
+  "models/q_split.spthy": "2d7d4e59cc6c3e9a3967078ae79d24e138bc02301cff3057fd3b4e326f505341",
+  "reference/previous_direct.json": "2864820d796f57397ad1529d1b48673549bb4c424730951c2c4b9f493c31c368",
+  "reference/trace_A_normal.json": "971b6465e4d87bdd9c323c34cb8af537d5997a5cb28c2668e5ea57a56f2eaef6",
+  "reference/trace_A_revoked.json": "82fb28ff0bad4c42743dad0fe3b0cf327f76b6e2c9387edc152c447ca54d195b",
+  "reference/trace_B_normal.json": "971b6465e4d87bdd9c323c34cb8af537d5997a5cb28c2668e5ea57a56f2eaef6",
+  "reference/trace_B_revoked.json": "e5415a32b53662179d8cd94608e66f5ae71a9a7cd73145e004d8aae9f3744dd8"
+}

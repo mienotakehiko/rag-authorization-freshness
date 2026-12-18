@@ -1,0 +1,13 @@
+[
+  "/usr/bin/time",
+  "-v",
+  "-o",
+  "/home/mieno/springer-book2026-2/rag_9HBJae/rag_mls_candidate1/runs/joint/B_P_path_both.time",
+  "/usr/bin/timeout",
+  "--kill-after=30s",
+  "900s",
+  "/home/mieno/.local/bin/tamarin-prover-1.12.0",
+  "--quit-on-warning",
+  "--prove=P_path_both",
+  "/home/mieno/springer-book2026-2/rag_9HBJae/rag_mls_candidate1/models/combined_B.spthy"
+]

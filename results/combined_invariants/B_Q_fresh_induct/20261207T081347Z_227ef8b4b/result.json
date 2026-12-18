@@ -1,0 +1,108 @@
+{
+  "job": "B_Q_fresh_induct",
+  "attempt": "20261207T081347Z_227ef8b4b",
+  "start_utc": "20261207T081347Z",
+  "comparison_key": [
+    "ee2faa5523ecf51309166ef4df1692a511cd5307497f564d048a785368d918eb",
+    "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+    "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+    "",
+    "S",
+    1800,
+    {
+      "E2_removed_A": [
+        "all-traces",
+        "verified"
+      ],
+      "E2_removed_B": [
+        "all-traces",
+        "verified"
+      ],
+      "Q_fresh": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    true,
+    "C.UTF-8"
+  ],
+  "model": "models/B_induct_Q_fresh.spthy",
+  "model_sha256": "ee2faa5523ecf51309166ef4df1692a511cd5307497f564d048a785368d918eb",
+  "budget_seconds": 1800,
+  "heuristic": "S",
+  "solver_lc_all": "C.UTF-8",
+  "expected": {
+    "E2_removed_A": [
+      "all-traces",
+      "verified"
+    ],
+    "E2_removed_B": [
+      "all-traces",
+      "verified"
+    ],
+    "Q_fresh": [
+      "all-traces",
+      "verified"
+    ]
+  },
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/mieno/springer-book2026-2/rag-ch8/run_UqkgzA/rag_ch8/runs/B_Q_fresh_induct/20261207T081347Z_227ef8b4b/resources.txt",
+    "/usr/bin/timeout",
+    "--foreground",
+    "--kill-after=30s",
+    "1800s",
+    "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+    "--quit-on-warning",
+    "--heuristic=S",
+    "--prove",
+    "/home/mieno/springer-book2026-2/rag-ch8/run_UqkgzA/rag_ch8/models/B_induct_Q_fresh.spthy"
+  ],
+  "environment": {
+    "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+    "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+    "tamarin_version": "maude tool: 'maude'\n checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023\n\nThis program comes with ABSOLUTELY NO WARRANTY. It is free software, and you\nare welcome to redistribute it according to its LICENSE, see\n'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.\n\n3.5.1. OK.\n checking installation: OK.\nGenerated from:\nTamarin version 1.12.0\nMaude version 3.5.1\nGit revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD\nCompiled at: 2026-08-21 06:15:16.651364526 UTC",
+    "known_build": "clean",
+    "maude": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+    "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+    "maude_version": "3.5.1",
+    "maude_matches_reference": true,
+    "timeout": "/usr/bin/timeout",
+    "timer": "/usr/bin/time",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "python": "3.14.6",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_cpus": 8,
+    "mem_total": "61720172 kB",
+    "mem_available": "60761740 kB",
+    "swap_total": "0 kB",
+    "GHCRTS": ""
+  },
+  "end_utc": "20261207T081408Z",
+  "status": "MATCH",
+  "returncode": 0,
+  "wall_s": 21.532,
+  "maxrss_kib": 2011508,
+  "wf": true,
+  "observed": {
+    "E2_removed_A": {
+      "quantifier": "all-traces",
+      "verdict": "verified",
+      "steps": 414
+    },
+    "E2_removed_B": {
+      "quantifier": "all-traces",
+      "verdict": "verified",
+      "steps": 414
+    },
+    "Q_fresh": {
+      "quantifier": "all-traces",
+      "verdict": "verified",
+      "steps": 22
+    }
+  },
+  "proof_log_sha256": "bdea498d6a46d1911678c9aa563d4b02256d2cd55044a8f42509e09767e76509"
+}

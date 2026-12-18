@@ -1,0 +1,248 @@
+theory Replay_A_between
+begin
+
+
+builtins: asymmetric-encryption, hashing, signing
+
+functions: node_sk/1
+
+rule Replay01_AS_Setup:
+  
+  [ Fr(~sk_as) ]
+  --[ AS_Init(~sk_as), ReplAt('p01') ]->
+  [ !AS(~sk_as), Out(pk(~sk_as)), ReplFlow01(~sk_as) ]
+
+rule Replay02_Alice_LTK:
+  
+  [ Fr(~sk_alice), ReplFlow01(replayK1) ]
+  --[ AliceKey(~sk_alice), ReplAt('p02') ]->
+  [ !AliceLTK(~sk_alice),
+      !AlicePK(pk(~sk_alice)),
+      Out(pk(~sk_alice)), ReplFlow02(replayK1,~sk_alice) ]
+
+rule Replay03_Bob_generates_kp:
+  
+  [ Fr(~sk_b), ReplFlow02(replayK1,replayK2) ]
+  --[ BobKPgen(~sk_b), ReplAt('p03') ]->
+  [ !Bob_KP(~sk_b, pk(~sk_b)),
+      Out(<'kpg_b', pk(~sk_b)>), ReplFlow03(replayK1,replayK2,~sk_b) ]
+
+rule Replay04_Charlie_generates_kp:
+  
+  [ Fr(~sk_c), ReplFlow03(replayK1,replayK2,replayK3) ]
+  --[ CharlieKPgen(~sk_c), ReplAt('p04') ]->
+  [ !Charlie_KP(~sk_c, pk(~sk_c)),
+      Out(<'kpg_c', pk(~sk_c)>), ReplFlow04(replayK1,replayK2,replayK3,~sk_c,replayK1,replayK3,pk(replayK3)) ]
+
+rule Replay05_AS_validates_Bob_kp:
+  
+  [ !AS(sk_as), !Bob_KP(sk_b, pk_b), ReplFlow04(replayK1,replayK2,replayK3,replayK4,sk_as,sk_b,pk_b) ]
+  --[ AS_ValidatedKP('Bob', pk_b), ReplAt('p05') ]->
+  [ !ValidKP('Bob', pk_b), ReplFlow05(replayK1,replayK2,replayK3,replayK4,replayK1,replayK4,pk(replayK4)) ]
+
+rule Replay06_AS_validates_Charlie_kp:
+  
+  [ !AS(sk_as), !Charlie_KP(sk_c, pk_c), ReplFlow05(replayK1,replayK2,replayK3,replayK4,sk_as,sk_c,pk_c) ]
+  --[ AS_ValidatedKP('Charlie', pk_c), ReplAt('p06') ]->
+  [ !ValidKP('Charlie', pk_c), ReplFlow06(replayK1,replayK2,replayK3,replayK4) ]
+
+rule Replay07_Alice_resolution_key:
+  
+  [ Fr(~sk_ra), ReplFlow06(replayK1,replayK2,replayK3,replayK4) ]
+  --[ ResolutionKeyGen('Alice', pk(~sk_ra)), ReplAt('p07') ]->
+  [ !ResolutionKey('Alice', ~sk_ra, pk(~sk_ra)),
+      !ResolutionPK('Alice', pk(~sk_ra)),
+      Out(pk(~sk_ra)), ReplFlow07(replayK1,replayK2,replayK3,replayK4,~sk_ra) ]
+
+rule Replay08_Bob_resolution_key:
+  
+  [ Fr(~sk_rb), ReplFlow07(replayK1,replayK2,replayK3,replayK4,replayK5) ]
+  --[ ResolutionKeyGen('Bob', pk(~sk_rb)), ReplAt('p08') ]->
+  [ !ResolutionKey('Bob', ~sk_rb, pk(~sk_rb)),
+      !ResolutionPK('Bob', pk(~sk_rb)),
+      Out(pk(~sk_rb)), ReplFlow08(replayK1,replayK2,replayK3,replayK4,replayK5,~sk_rb,replayK2) ]
+
+rule Replay09_S1_Alice_creates_group:
+  
+  [ !AliceLTK(sk_alice), Fr(~g), Fr(~ps_a), Fr(~epoch0), ReplFlow08(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,sk_alice) ]
+  --[ S1_Create(~g, ~ps_a), ReplAt('p09') ]->
+  [ Alice_S1(~g, ~ps_a, h(~ps_a), ~epoch0, sk_alice),
+      !Group(~g), ReplFlow09(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,~g,~ps_a,~epoch0,~g,~ps_a,~epoch0,replayK2,pk(replayK3)) ]
+
+rule Replay10_S2_Alice_invites_Bob:
+  let ps_x        = h(ps_a)
+        joiner      = h(<epoch0, h(ps_x)>)
+        welcome_body= <'Bob', ps_x, joiner>
+        sig         = sign(welcome_body, sk_alice)
+    in
+  [ Alice_S1(g, ps_a, ps_x, epoch0, sk_alice),
+      !ValidKP('Bob', pk_b),
+      In(<'kpg_b', pk_b>), ReplFlow09(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,g,ps_a,epoch0,sk_alice,pk_b) ]
+  --[ S2_Invite(g, 'Bob'), Welcome(g, ps_x), ReplAt('p10') ]->
+  [ Alice_S2(g, ps_a, ps_x, epoch0, sk_alice),
+      Out(<aenc(welcome_body, pk_b), sig>), ReplFlow10(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK3,pk(replayK3),aenc(<'Bob',<h(replayK8),h(<replayK9,h(h(replayK8))>)>>,pk(replayK3)),sign(<'Bob',<h(replayK8),h(<replayK9,h(h(replayK8))>)>>,replayK2),pk(replayK2)) ]
+
+rule Replay11_S2_Bob_joins:
+  let welcome_body = adec(cipher, sk_b)
+    in
+  [ !Bob_KP(sk_b, pk_b),
+      In(<cipher, sig>),
+      !AlicePK(pk_alice), ReplFlow10(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,sk_b,pk_b,cipher,sig,pk_alice) ]
+  --[ S2_Join('Bob', welcome_body),
+      Eq(verify(sig, welcome_body, pk_alice), true), ReplAt('p11') ]->
+  [ Bob_S2(welcome_body), ReplFlow11(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,h(replayK8),h(<replayK9,h(h(replayK8))>)) ]
+
+rule Replay12_S3_Bob_update:
+  let ps_x_new = h(~ps_b)
+        pk_a     = pk(node_sk(ps_x_old))
+    in
+  [ Bob_S2(<'Bob', ps_x_old, joiner>), Fr(~ps_b), ReplFlow11(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,ps_x_old,joiner) ]
+  --[ S3_Update('Bob', ~ps_b, ps_x_new), ReplAt('p12') ]->
+  [ Bob_S3(~ps_b, ps_x_new),
+      Out(<'commit_bob', aenc(ps_x_new, pk_a)>), ReplFlow12(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,~ps_b,replayK7,replayK8,h(replayK8),replayK9,replayK2,aenc(h(~ps_b),pk(node_sk(h(replayK8))))) ]
+
+rule Replay13_S3_Alice_receives_commit:
+  let ps_x_new = adec(cipher, node_sk(ps_x_old)) in
+  [ Alice_S2(g, ps_a, ps_x_old, epoch0, sk_alice),
+      In(<'commit_bob', cipher>), ReplFlow12(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,g,ps_a,ps_x_old,epoch0,sk_alice,cipher) ]
+  --[ S3_Alice_sync(g, ps_x_new), ReplAt('p13') ]->
+  [ Alice_S3(g, ps_x_new, sk_alice), ReplFlow13(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK7,h(replayK10),replayK2,pk(replayK4)) ]
+
+rule Replay14_S4_Alice_invites_Charlie:
+  let ps_w        = h(ps_x_new)
+        joiner      = h(<'ep3', ps_w>)
+        welcome_body= <'Charlie', ps_w, joiner>
+        sig         = sign(welcome_body, sk_alice)
+    in
+  [ Alice_S3(g, ps_x_new, sk_alice),
+      !ValidKP('Charlie', pk_c),
+      In(<'kpg_c', pk_c>), ReplFlow13(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,g,ps_x_new,sk_alice,pk_c) ]
+  --[ S4_Invite(g, 'Charlie'), Welcome_W(g, ps_w), ReplAt('p14') ]->
+  [ Alice_S4(g, ps_w),
+      !EpochNodeState(ps_w),
+      Out(<aenc(welcome_body, pk_c), sig>), ReplFlow14(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK4,pk(replayK4),aenc(<'Charlie',<h(h(replayK10)),h(<'ep3',h(h(replayK10))>)>>,pk(replayK4)),sign(<'Charlie',<h(h(replayK10)),h(<'ep3',h(h(replayK10))>)>>,replayK2),pk(replayK2)) ]
+
+rule Replay15_S4_Charlie_joins:
+  let welcome_body = adec(cipher, sk_c)
+    in
+  [ !Charlie_KP(sk_c, pk_c),
+      In(<cipher, sig>),
+      !AlicePK(pk_alice), ReplFlow14(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,sk_c,pk_c,cipher,sig,pk_alice) ]
+  --[ S4_Join('Charlie', welcome_body),
+      Eq(verify(sig, welcome_body, pk_alice), true), ReplAt('p15') ]->
+  [ Charlie_S4(welcome_body), ReplFlow15(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK10,h(replayK10)) ]
+
+rule Replay16_S4_Bob_syncs:
+  let ps_w = h(ps_x_new) in
+  [ Bob_S3(ps_b, ps_x_new), ReplFlow15(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,ps_b,ps_x_new) ]
+  --[ S4_Bob_syncW(ps_w), ReplAt('p16') ]->
+  [ Bob_S4(ps_w), ReplFlow16(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,h(h(replayK10))) ]
+
+rule Replay17_Reveal_NodeState:
+  
+  [ !EpochNodeState(ps_w), ReplFlow16(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,ps_w) ]
+  --[ RevealNode(ps_w), ReplAt('p17') ]->
+  [ Out(ps_w), ReplFlow17(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,h(h(replayK10)),h(<'ep3',h(h(replayK10))>),pk(replayK5),pk(replayK6)) ]
+
+rule Replay18_S5_Charlie_update:
+  let ps_w_new  = h(~ps_c)
+        pk_w_new  = pk(node_sk(ps_w_new))
+    in
+  [ Charlie_S4(<'Charlie', ps_w_old, joiner>),
+      !ResolutionPK('Alice', pk_ra),
+      !ResolutionPK('Bob', pk_rb),
+      Fr(~ps_c), ReplFlow17(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,ps_w_old,joiner,pk_ra,pk_rb) ]
+  --[ S5_Update('Charlie', ~ps_c, ps_w_new),
+      FS_Update(ps_w_old, ps_w_new), ReplAt('p18') ]->
+  [ Charlie_S5(ps_w_new),
+      !EpochNodeState(ps_w_new),
+      Out(<'commit_charlie_v2',
+           pk_w_new,
+           aenc(ps_w_new, pk_ra),
+           aenc(ps_w_new, pk_rb)>), ReplFlow18(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,~ps_c,replayK7,h(h(replayK10)),replayK5,pk(replayK5),pk(node_sk(h(~ps_c))),aenc(h(~ps_c),pk(replayK5)),aenc(h(~ps_c),pk(replayK6))) ]
+
+rule Replay19_S5_Alice_sync:
+  let ps_w_new = adec(ct_a, sk_ra) in
+  [ Alice_S4(g, ps_w_old),
+      !ResolutionKey('Alice', sk_ra, pk_ra),
+      In(<'commit_charlie_v2', pk_w_new, ct_a, ct_b>), ReplFlow18(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,g,ps_w_old,sk_ra,pk_ra,pk_w_new,ct_a,ct_b) ]
+  --[ Eq(pk(node_sk(ps_w_new)), pk_w_new),
+      S5_Alice_syncW(g, ps_w_new), ReplAt('p19') ]->
+  [ Alice_S5(g, ps_w_new), ReplFlow19(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,h(h(replayK10)),replayK6,pk(replayK6),pk(node_sk(h(replayK11))),aenc(h(replayK11),pk(replayK5)),aenc(h(replayK11),pk(replayK6))) ]
+
+rule Replay20_S5_Bob_sync:
+  let ps_w_new = adec(ct_b, sk_rb) in
+  [ Bob_S4(ps_w_old),
+      !ResolutionKey('Bob', sk_rb, pk_rb),
+      In(<'commit_charlie_v2', pk_w_new, ct_a, ct_b>), ReplFlow19(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,ps_w_old,sk_rb,pk_rb,pk_w_new,ct_a,ct_b) ]
+  --[ Eq(pk(node_sk(ps_w_new)), pk_w_new),
+      S5_Bob_syncW(ps_w_new), ReplAt('p20') ]->
+  [ Bob_S5(ps_w_new), ReplFlow20(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,h(replayK11)) ]
+
+rule Replay21_RAG_Distribute:
+  
+  [ Charlie_S5(ps), Fr(~r), Fr(~x), Fr(~y), ReplFlow20(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,ps) ]
+  --[ Searched(~r,'reader'), RagPayload(~r,~x,ps), RagPayload(~r,~y,ps), ReplAt('p21') ]->
+  [ Policy(~r,'AB','up'), !Issued(~r,ps,~x,~y), Out(<~r,aenc(<'rag',~r,~x,~y>,pk(node_sk(ps)))>), ReplFlow21(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,~r,~x,~y,replayK7,h(replayK11),aenc(<'rag',<~r,<~x,~y>>>,pk(node_sk(h(replayK11))))) ]
+
+rule Replay22_RAG_Decode_W1:
+  
+  [ Alice_S5(g,ps), In(cipher), ReplFlow21(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,g,ps,cipher) ]
+  --[ ReplAt('p22') ]->
+  [ Decoded('W1',ps,adec(cipher,node_sk(ps))), ReplFlow22(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,h(replayK11),aenc(<'rag',<replayK12,<replayK13,replayK14>>>,pk(node_sk(h(replayK11))))) ]
+
+rule Replay23_RAG_Decode_W2:
+  
+  [ Bob_S5(ps), In(cipher), ReplFlow22(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,ps,cipher) ]
+  --[ ReplAt('p23') ]->
+  [ Decoded('W2',ps,adec(cipher,node_sk(ps))), ReplFlow23(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,'W1',h(replayK11),replayK12,replayK13,replayK14) ]
+
+rule Replay24_RAG_Store:
+  
+  [ Decoded(w,ps,<'rag',r,x,y>), !Issued(r,ps,x,y), ReplFlow23(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,w,ps,r,x,y) ]
+  --[ Stored(r,w), ReplAt('p24') ]->
+  [ Cached(r,w), ReplFlow24(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,'W2',h(replayK11),replayK12,replayK13,replayK14) ]
+
+rule Replay25_RAG_Store:
+  
+  [ Decoded(w,ps,<'rag',r,x,y>), !Issued(r,ps,x,y), ReplFlow24(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,w,ps,r,x,y) ]
+  --[ Stored(r,w), ReplAt('p25') ]->
+  [ Cached(r,w), ReplFlow25(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,'W1',replayK12) ]
+
+rule Replay26_Use_AB_up:
+  
+  [ Cached(r,w), Policy(r,'AB','up'), ReplFlow25(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,w,r) ]
+  --[ Input(r,'reader','A',w), Input(r,'reader','B',w), GeneratorCalled(r,w), ReplAt('p26') ]->
+  [ Policy(r,'AB','up'), ReplFlow26(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,replayK12) ]
+
+rule Replay27_RevokeA:
+  
+  [ Policy(r,'AB','up'), ReplFlow26(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,r) ]
+  --[ Revoked(r,'reader','A'), ReplAt('p27') ]->
+  [ Policy(r,'B','up'), ReplFlow27(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,'W2',replayK12) ]
+
+rule Replay28_Use_B_up:
+  
+  [ Cached(r,w), Policy(r,'B','up'), ReplFlow27(replayK1,replayK2,replayK3,replayK4,replayK5,replayK6,replayK7,replayK8,replayK9,replayK10,replayK11,replayK12,replayK13,replayK14,w,r) ]
+  --[ Input(r,'reader','A',w), Input(r,'reader','B',w), GeneratorCalled(r,w), ReplAt('p28') ]->
+  [ Policy(r,'B','up') ]
+
+restriction eq_check:
+    "All x y #i. Eq(x,y) @ i ==> x = y"
+
+restriction E3_single_request:
+  "All r1 r2 #i #j. Searched(r1,'reader') @ i & Searched(r2,'reader') @ j ==> #i = #j"
+
+restriction ReplayOneStart:
+  "All #i #j. ReplAt('p01') @ i & ReplAt('p01') @ j ==> #i = #j"
+
+lemma between_workers_replay: exists-trace
+  "Ex r m ps_old ps_new g #h #u #a #b #s #c #d #i #v #j. RevealNode(ps_old) @ h & FS_Update(ps_old,ps_new) @ u & S5_Alice_syncW(g,ps_new) @ a & S5_Bob_syncW(ps_new) @ b & RagPayload(r,m,ps_new) @ s & #h < #u & #u < #a & #u < #b & #a < #s & #b < #s & not (Ex #n. RevealNode(ps_new) @ n) & Stored(r,'W1') @ c & Stored(r,'W2') @ d & #s < #c & #s < #d & #a < #b & #c < #d & Input(r,'reader','A','W1') @ i & Input(r,'reader','B','W1') @ i & #c < #i & #d < #i & Revoked(r,'reader','A') @ v & #i < #v & Input(r,'reader','A','W2') @ j & Input(r,'reader','B','W2') @ j & #v < #j & not (Ex #dn. Unavailable(r) @ dn)"
+
+lemma Reached10: exists-trace
+  "Ex #i. ReplAt('p10') @ i"
+
+lemma Reached21: exists-trace
+  "Ex #i. ReplAt('p21') @ i"
+
+end

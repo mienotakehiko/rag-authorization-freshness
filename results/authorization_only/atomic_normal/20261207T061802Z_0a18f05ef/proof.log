@@ -1,0 +1,280 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory RAG_Q_B] Theory loaded
+[Theory RAG_Q_B] Theory translated
+[Theory RAG_Q_B] Derivation checks started
+[Theory RAG_Q_B] Derivation checks ended
+[Theory RAG_Q_B] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory RAG_Q_B
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+/* looping facts with injective instances: Epoch/2, Policy/3 */
+
+rule (modulo E) Search:
+   [ Fr( ~r ) ]
+  --[ Searched( ~r, 'reader' ) ]->
+   [
+   Policy( ~r, 'AB', 'up' ), Epoch( ~r, 'e0' ), Pending( ~r, 'W1' ),
+   Pending( ~r, 'W2' )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Store:
+   [ Pending( r, w ) ] --[ Stored( r, w ) ]-> [ Cached( r, w ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ChangeEpoch:
+   [ Epoch( r, 'e0' ) ] --[ Rekey( r ) ]-> [ Epoch( r, 'e1' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevokeA:
+   [ Policy( r, 'AB', 'up' ) ]
+  --[ Revoked( r, 'reader', 'A' ) ]->
+   [ Policy( r, 'B', 'up' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevokeB:
+   [ Policy( r, 'AB', 'up' ) ]
+  --[ Revoked( r, 'reader', 'B' ) ]->
+   [ Policy( r, 'A', 'up' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) LoseAuthority:
+   [ Policy( r, s, 'up' ) ]
+  --[ Unavailable( r ) ]->
+   [ Policy( r, s, 'down' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_AB_up:
+   [ Cached( r, w ), Policy( r, 'AB', 'up' ), Epoch( r, e ) ]
+  --[
+  Input( r, 'reader', 'A', w ), Input( r, 'reader', 'B', w ),
+  GeneratorCalled( r, w ), AttemptEpoch( r, w, e )
+  ]->
+   [ Policy( r, 'AB', 'up' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_AB_down:
+   [ Cached( r, w ), Policy( r, 'AB', 'down' ), Epoch( r, e ) ]
+  --[ Rejected( r, w ), AttemptEpoch( r, w, e ) ]->
+   [ Policy( r, 'AB', 'down' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_A_up:
+   [ Cached( r, w ), Policy( r, 'A', 'up' ), Epoch( r, e ) ]
+  --[
+  Input( r, 'reader', 'A', w ), GeneratorCalled( r, w ),
+  AttemptEpoch( r, w, e )
+  ]->
+   [ Policy( r, 'A', 'up' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_A_down:
+   [ Cached( r, w ), Policy( r, 'A', 'down' ), Epoch( r, e ) ]
+  --[ Rejected( r, w ), AttemptEpoch( r, w, e ) ]->
+   [ Policy( r, 'A', 'down' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_B_up:
+   [ Cached( r, w ), Policy( r, 'B', 'up' ), Epoch( r, e ) ]
+  --[
+  Input( r, 'reader', 'B', w ), GeneratorCalled( r, w ),
+  AttemptEpoch( r, w, e )
+  ]->
+   [ Policy( r, 'B', 'up' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_B_down:
+   [ Cached( r, w ), Policy( r, 'B', 'down' ), Epoch( r, e ) ]
+  --[ Rejected( r, w ), AttemptEpoch( r, w, e ) ]->
+   [ Policy( r, 'B', 'down' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+lemma normal_both:
+  exists-trace
+  "∃ r #i #j.
+    (((((Input( r, 'reader', 'A', 'W1' ) @ #i) ∧
+        (Input( r, 'reader', 'B', 'W1' ) @ #i)) ∧
+       (Input( r, 'reader', 'A', 'W2' ) @ #j)) ∧
+      (Input( r, 'reader', 'B', 'W2' ) @ #j)) ∧
+     (¬(∃ f #v. Revoked( r, 'reader', f ) @ #v))) ∧
+    (¬(∃ #d. Unavailable( r ) @ #d))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ r #i #j.
+  (Input( r, 'reader', 'A', 'W1' ) @ #i) ∧
+  (Input( r, 'reader', 'B', 'W1' ) @ #i) ∧
+  (Input( r, 'reader', 'A', 'W2' ) @ #j) ∧
+  (Input( r, 'reader', 'B', 'W2' ) @ #j)
+ ∧
+  (∀ f #v. (Revoked( r, 'reader', f ) @ #v) ⇒ ⊥) ∧
+  (∀ #d. (Unavailable( r ) @ #d) ⇒ ⊥)"
+*/
+simplify
+solve( Input( r, 'reader', 'A', 'W1' ) @ #i )
+  case Use_AB_up
+  solve( Cached( r, 'W1' ) ▶₀ #i )
+    case Store
+    solve( Input( ~r, 'reader', 'B', 'W1' ) @ #i )
+      case Use_AB_up
+      solve( Input( ~r, 'reader', 'A', 'W2' ) @ #j )
+        case Use_AB_up
+        solve( Cached( ~r, 'W2' ) ▶₀ #j )
+          case Store
+          solve( Input( ~r, 'reader', 'B', 'W2' ) @ #j )
+            case Use_AB_up
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #i )
+              case Search
+              solve( Epoch( ~r, e ) ▶₂ #i )
+                case ChangeEpoch_case_1
+                solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                  case Use_AB_up_case_1
+                  solve( Epoch( ~r, e ) ▶₂ #j )
+                    case Use_AB_up_case_1
+                    SOLVED // trace found
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma use_after_revoke:
+  exists-trace
+  "∃ r #i #j.
+    ((Revoked( r, 'reader', 'A' ) @ #i) ∧
+     (Input( r, 'reader', 'B', 'W2' ) @ #j)) ∧
+    (#i < #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ r #i #j.
+  (Revoked( r, 'reader', 'A' ) @ #i) ∧
+  (Input( r, 'reader', 'B', 'W2' ) @ #j)
+ ∧
+  #i < #j"
+*/
+by sorry
+
+lemma revoke_between_workers:
+  exists-trace
+  "∃ r #i #j #k.
+    ((((Input( r, 'reader', 'A', 'W1' ) @ #i) ∧
+       (Revoked( r, 'reader', 'A' ) @ #j)) ∧
+      (Input( r, 'reader', 'B', 'W2' ) @ #k)) ∧
+     (#i < #j)) ∧
+    (#j < #k)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ r #i #j #k.
+  (Input( r, 'reader', 'A', 'W1' ) @ #i) ∧
+  (Revoked( r, 'reader', 'A' ) @ #j) ∧
+  (Input( r, 'reader', 'B', 'W2' ) @ #k)
+ ∧
+  (#i < #j) ∧ (#j < #k)"
+*/
+by sorry
+
+lemma Q_fresh:
+  all-traces
+  "∀ r u f w #i #j.
+    ((Revoked( r, u, f ) @ #i) ∧ (Input( r, u, f, w ) @ #j)) ⇒ (¬(#i < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ r u f w #i #j.
+  (Revoked( r, u, f ) @ #i) ∧ (Input( r, u, f, w ) @ #j) ∧ #i < #j"
+*/
+by sorry
+
+lemma Q_available:
+  all-traces
+  "∀ r w #i #j.
+    ((Unavailable( r ) @ #i) ∧ (GeneratorCalled( r, w ) @ #j)) ⇒
+    (¬(#i < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ r w #i #j.
+  (Unavailable( r ) @ #i) ∧ (GeneratorCalled( r, w ) @ #j) ∧ #i < #j"
+*/
+by sorry
+
+lemma deny_when_unavailable:
+  exists-trace
+  "∃ r #i #j.
+    ((Unavailable( r ) @ #i) ∧ (Rejected( r, 'W1' ) @ #j)) ∧ (#i < #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ r #i #j.
+  (Unavailable( r ) @ #i) ∧ (Rejected( r, 'W1' ) @ #j) ∧ #i < #j"
+*/
+by sorry
+
+lemma use_after_rekey:
+  exists-trace
+  "∃ r #i #j.
+    ((Rekey( r ) @ #i) ∧ (AttemptEpoch( r, 'W2', 'e1' ) @ #j)) ∧ (#i < #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ r #i #j.
+  (Rekey( r ) @ #i) ∧ (AttemptEpoch( r, 'W2', 'e1' ) @ #j) ∧ #i < #j"
+*/
+by sorry
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD
+Compiled at: 2026-08-21 06:15:16.651364526 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/mieno/springer-book2026-2/rag-ch8/run_UqkgzA/rag_ch8/base/q_B.spthy
+
+  processing time: 0.42s
+  
+  normal_both (exists-trace): verified (12 steps)
+  use_after_revoke (exists-trace): analysis incomplete (1 steps)
+  revoke_between_workers (exists-trace): analysis incomplete (1 steps)
+  Q_fresh (all-traces): analysis incomplete (1 steps)
+  Q_available (all-traces): analysis incomplete (1 steps)
+  deny_when_unavailable (exists-trace): analysis incomplete (1 steps)
+  use_after_rekey (exists-trace): analysis incomplete (1 steps)
+
+==============================================================================

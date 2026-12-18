@@ -1,0 +1,87 @@
+{
+  "job": "A_clean_P",
+  "attempt": "20261208T060648Z_72b73f0b6",
+  "start_utc": "20261208T060648Z",
+  "comparison_key": [
+    "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+    "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+    "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+    "",
+    null,
+    900,
+    {
+      "P_new_payload": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    false,
+    "C.UTF-8",
+    null,
+    "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9"
+  ],
+  "model": "base/combined_A.spthy",
+  "model_sha256": "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+  "source": "archived_model",
+  "budget_seconds": 900,
+  "heuristic": "default",
+  "solver_lc_all": "C.UTF-8",
+  "expected": {
+    "P_new_payload": [
+      "all-traces",
+      "verified"
+    ]
+  },
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/runs/A_clean_P/20261208T060648Z_72b73f0b6/resources.txt",
+    "/usr/bin/timeout",
+    "--foreground",
+    "--kill-after=30s",
+    "900s",
+    "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+    "--quit-on-warning",
+    "--prove=P_new_payload",
+    "/home/mieno/springer-book2026-2/rag-e4-clean/run_jOTzp8/rag_e4/base/combined_A.spthy"
+  ],
+  "environment": {
+    "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+    "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+    "tamarin_version": "maude tool: 'maude'\n checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023\n\nThis program comes with ABSOLUTELY NO WARRANTY. It is free software, and you\nare welcome to redistribute it according to its LICENSE, see\n'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.\n\n3.5.1. OK.\n checking installation: OK.\nGenerated from:\nTamarin version 1.12.0\nMaude version 3.5.1\nGit revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD\nCompiled at: 2026-08-21 06:15:16.651364526 UTC",
+    "known_build": "clean",
+    "maude": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+    "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+    "maude_version": "3.5.1",
+    "maude_matches_reference": true,
+    "timeout": "/usr/bin/timeout",
+    "timer": "/usr/bin/time",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "python": "3.14.6",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_cpus": 8,
+    "mem_total": "61720176 kB",
+    "mem_available": "60748100 kB",
+    "swap_total": "0 kB",
+    "GHCRTS": ""
+  },
+  "derivcheck_seconds": null,
+  "runner_sha256": "27e5c7bb886871d209b7c74a5dd9a5accb264d0783bc0a9f3833741fe6313fa9",
+  "runner": "measure.py",
+  "end_utc": "20261208T061316Z",
+  "status": "MATCH",
+  "returncode": 0,
+  "wall_s": 387.666,
+  "maxrss_kib": 7937584,
+  "wf": true,
+  "observed": {
+    "P_new_payload": {
+      "quantifier": "all-traces",
+      "verdict": "verified",
+      "steps": 6254
+    }
+  },
+  "proof_log_sha256": "9b2364783b591358b65ece2cda18a5a9d57e7fe87986e7a9d92895c71a281f0e"
+}

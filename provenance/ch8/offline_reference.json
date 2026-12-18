@@ -1,0 +1,75 @@
+{
+  "method": "Python finite symbolic policy enumeration and archived concrete action audit; no Tamarin invocation",
+  "E1_atomic": {
+    "reachable_states": 179,
+    "enabled_transitions": 392,
+    "stale_transitions": 0,
+    "offline_call_transitions": 0,
+    "normal_both": true,
+    "split_interval_possible": false
+  },
+  "E1_split": {
+    "reachable_states": 371,
+    "enabled_transitions": 918,
+    "stale_transitions": 96,
+    "offline_call_transitions": 116,
+    "normal_both": true,
+    "split_interval_possible": true
+  },
+  "E2_instrumentation_erases_to_input": true,
+  "E3_original_rules_and_formulas_checked": true,
+  "E3_reference_actions": {
+    "A_normal": {
+      "steps": 27,
+      "send": 21,
+      "stores": [
+        24,
+        25
+      ],
+      "worker_inputs": [
+        26,
+        27
+      ],
+      "matches_guided_conditions": true
+    },
+    "A_revoked": {
+      "steps": 28,
+      "send": 21,
+      "stores": [
+        24,
+        25
+      ],
+      "worker_inputs": [
+        27,
+        28
+      ],
+      "matches_guided_conditions": true
+    },
+    "B_normal": {
+      "steps": 27,
+      "send": 21,
+      "stores": [
+        24,
+        25
+      ],
+      "worker_inputs": [
+        26,
+        27
+      ],
+      "matches_guided_conditions": true
+    },
+    "B_revoked": {
+      "steps": 28,
+      "send": 21,
+      "stores": [
+        24,
+        25
+      ],
+      "worker_inputs": [
+        27,
+        28
+      ],
+      "matches_guided_conditions": true
+    }
+  }
+}

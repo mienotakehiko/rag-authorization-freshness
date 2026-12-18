@@ -1,0 +1,235 @@
+{
+  "atomic_normal": {
+    "group": "E1",
+    "model": "base/q_B.spthy",
+    "expected": {
+      "normal_both": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 180,
+    "heuristic": null,
+    "all": false
+  },
+  "atomic_fresh": {
+    "group": "E1",
+    "model": "base/q_B.spthy",
+    "expected": {
+      "Q_fresh": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    "seconds": 180,
+    "heuristic": null,
+    "all": false
+  },
+  "split_normal": {
+    "group": "E1",
+    "model": "models/q_split.spthy",
+    "expected": {
+      "normal_both": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 180,
+    "heuristic": null,
+    "all": false
+  },
+  "split_fresh": {
+    "group": "E1",
+    "model": "models/q_split.spthy",
+    "expected": {
+      "Q_fresh": [
+        "all-traces",
+        "falsified"
+      ]
+    },
+    "seconds": 180,
+    "heuristic": null,
+    "all": false
+  },
+  "split_interval": {
+    "group": "E1",
+    "model": "models/q_split.spthy",
+    "expected": {
+      "E1_interval": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 180,
+    "heuristic": null,
+    "all": false
+  },
+  "B_Q_fresh_S": {
+    "group": "E2",
+    "model": "base/combined_B.spthy",
+    "expected": {
+      "Q_fresh": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "B_Q_fresh_s": {
+    "group": "E2-control",
+    "model": "base/combined_B.spthy",
+    "expected": {
+      "Q_fresh": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "s",
+    "all": false
+  },
+  "B_Q_available_S": {
+    "group": "E2",
+    "model": "base/combined_B.spthy",
+    "expected": {
+      "Q_available": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "B_Q_available_s": {
+    "group": "E2-control",
+    "model": "base/combined_B.spthy",
+    "expected": {
+      "Q_available": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "s",
+    "all": false
+  },
+  "B_normal_guided": {
+    "group": "E3",
+    "model": "models/guided_B.spthy",
+    "expected": {
+      "P_path_both_guided": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "B_revoked_guided": {
+    "group": "E3",
+    "model": "models/guided_B.spthy",
+    "expected": {
+      "healed_cached_revoke_guided": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "A_Q_fresh_S": {
+    "group": "E2-A",
+    "model": "base/combined_A.spthy",
+    "expected": {
+      "Q_fresh": [
+        "all-traces",
+        "falsified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "A_Q_available_S": {
+    "group": "E2-A",
+    "model": "base/combined_A.spthy",
+    "expected": {
+      "Q_available": [
+        "all-traces",
+        "falsified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "A_normal_guided": {
+    "group": "E3",
+    "model": "models/guided_A.spthy",
+    "expected": {
+      "P_path_both_guided": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "A_revoked_guided": {
+    "group": "E3",
+    "model": "models/guided_A.spthy",
+    "expected": {
+      "healed_cached_revoke_guided": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "all": false
+  },
+  "B_Q_fresh_induct": {
+    "group": "E2-induction",
+    "model": "models/B_induct_Q_fresh.spthy",
+    "expected": {
+      "E2_removed_A": [
+        "all-traces",
+        "verified"
+      ],
+      "E2_removed_B": [
+        "all-traces",
+        "verified"
+      ],
+      "Q_fresh": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    "seconds": 1800,
+    "heuristic": "S",
+    "all": true
+  },
+  "B_Q_available_induct": {
+    "group": "E2-induction",
+    "model": "models/B_induct_Q_available.spthy",
+    "expected": {
+      "E2_down": [
+        "all-traces",
+        "verified"
+      ],
+      "Q_available": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    "seconds": 1800,
+    "heuristic": "S",
+    "all": true
+  }
+}

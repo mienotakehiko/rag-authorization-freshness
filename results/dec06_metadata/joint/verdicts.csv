@@ -1,0 +1,13 @@
+job,lemma,expected,observed,steps,old_steps,step_agreement,wf_marker,process_rc,status,wall_seconds,log
+A_P_path_both,P_path_both,verified,missing,,,,False,124,TIMEOUT,900.857,A_P_path_both.log
+B_P_path_both,P_path_both,verified,missing,,,,False,124,TIMEOUT,900.899,B_P_path_both.log
+A_healed_cached_revoke,healed_cached_revoke,verified,missing,,,,False,124,TIMEOUT,900.465,A_healed_cached_revoke.log
+B_healed_cached_revoke,healed_cached_revoke,verified,missing,,,,False,124,TIMEOUT,900.328,B_healed_cached_revoke.log
+A_Q_fresh,Q_fresh,falsified,missing,,,,False,124,TIMEOUT,900.547,A_Q_fresh.log
+B_Q_fresh,Q_fresh,verified,missing,,,,False,124,TIMEOUT,900.638,B_Q_fresh.log
+A_Q_available,Q_available,falsified,missing,,,,False,124,TIMEOUT,900.417,A_Q_available.log
+B_Q_available,Q_available,verified,missing,,,,False,124,TIMEOUT,900.476,B_Q_available.log
+A_P_new_payload,P_new_payload,verified,verified,6254,,,True,0,MATCH,415.721,A_P_new_payload.log
+B_P_new_payload,P_new_payload,verified,verified,6254,,,True,0,MATCH,409.045,B_P_new_payload.log
+A_P_reveal_control,P_reveal_control,falsified,falsified,31,,,True,0,MATCH,422.542,A_P_reveal_control.log
+B_P_reveal_control,P_reveal_control,falsified,falsified,31,,,True,0,MATCH,422.957,B_P_reveal_control.log

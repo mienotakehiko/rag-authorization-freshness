@@ -1,0 +1,100 @@
+{
+  "A_offline": {
+    "group": "E4",
+    "model": "models/replay_A_offline.spthy",
+    "expected": {
+      "offline_call_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "derivcheck": 60,
+    "all": false
+  },
+  "B_between": {
+    "group": "E4",
+    "model": "models/replay_B_between.spthy",
+    "expected": {
+      "between_workers_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "derivcheck": 60,
+    "all": false
+  },
+  "A_between": {
+    "group": "E4",
+    "model": "models/replay_A_between.spthy",
+    "expected": {
+      "between_workers_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "derivcheck": 60,
+    "all": false
+  },
+  "B_offline": {
+    "group": "E4",
+    "model": "models/replay_B_offline.spthy",
+    "expected": {
+      "offline_reject_replay": [
+        "exists-trace",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": "S",
+    "derivcheck": 60,
+    "all": false
+  },
+  "split_available": {
+    "group": "Split",
+    "model": "models/q_split.spthy",
+    "expected": {
+      "Q_available": [
+        "all-traces",
+        "falsified"
+      ]
+    },
+    "seconds": 180,
+    "heuristic": null,
+    "derivcheck": null,
+    "all": false
+  },
+  "A_clean_P": {
+    "group": "Clean",
+    "model": "base/combined_A.spthy",
+    "expected": {
+      "P_new_payload": [
+        "all-traces",
+        "verified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": null,
+    "derivcheck": null,
+    "all": false
+  },
+  "A_clean_control": {
+    "group": "Clean",
+    "model": "base/combined_A.spthy",
+    "expected": {
+      "P_reveal_control": [
+        "all-traces",
+        "falsified"
+      ]
+    },
+    "seconds": 900,
+    "heuristic": null,
+    "derivcheck": null,
+    "all": false
+  }
+}

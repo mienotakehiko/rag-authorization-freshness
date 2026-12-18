@@ -1,0 +1,46 @@
+{
+  "method": "static checks; no Tamarin invocation",
+  "source": "supplied_report_templates",
+  "models": {
+    "A_offline": {
+      "mode": "A",
+      "scenario": "offline",
+      "rule_steps": 28,
+      "W1": "AB",
+      "W2": "AB",
+      "control_edges": 27,
+      "public_inputs": 9,
+      "archived_trace_satisfies_formula": true
+    },
+    "B_between": {
+      "mode": "B",
+      "scenario": "between",
+      "rule_steps": 28,
+      "W1": "AB",
+      "W2": "B",
+      "control_edges": 27,
+      "public_inputs": 9,
+      "archived_trace_satisfies_formula": true
+    },
+    "A_between": {
+      "mode": "A",
+      "scenario": "between",
+      "rule_steps": 28,
+      "W1": "AB",
+      "W2": "AB",
+      "control_edges": 27,
+      "public_inputs": 9,
+      "archived_trace_satisfies_formula": true
+    },
+    "B_offline": {
+      "mode": "B",
+      "scenario": "offline",
+      "rule_steps": 28,
+      "W1": "-",
+      "W2": "-",
+      "control_edges": 27,
+      "public_inputs": 9,
+      "archived_trace_satisfies_formula": true
+    }
+  }
+}

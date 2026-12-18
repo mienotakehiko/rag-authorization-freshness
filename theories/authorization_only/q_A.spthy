@@ -1,0 +1,82 @@
+theory RAG_Q_A
+begin
+
+rule Search:
+  [ Fr(~r) ]
+  --[ Searched(~r,'reader') ]->
+  [ Policy(~r,'AB','up'), Epoch(~r,'e0'), Pending(~r,'W1'), Pending(~r,'W2') ]
+
+rule Store:
+  [ Pending(r,w) ]
+  --[ Stored(r,w) ]->
+  [ Cached(r,w) ]
+
+rule ChangeEpoch:
+  [ Epoch(r,'e0') ]
+  --[ Rekey(r) ]->
+  [ Epoch(r,'e1') ]
+
+rule RevokeA:
+  [ Policy(r,'AB','up') ]
+  --[ Revoked(r,'reader','A') ]->
+  [ Policy(r,'B','up') ]
+
+rule RevokeB:
+  [ Policy(r,'AB','up') ]
+  --[ Revoked(r,'reader','B') ]->
+  [ Policy(r,'A','up') ]
+
+rule LoseAuthority:
+  [ Policy(r,s,'up') ]
+  --[ Unavailable(r) ]->
+  [ Policy(r,s,'down') ]
+
+rule Use_AB_up:
+  [ Cached(r,w), Policy(r,'AB','up'), Epoch(r,e) ]
+  --[ Input(r,'reader','A',w), Input(r,'reader','B',w), GeneratorCalled(r,w), AttemptEpoch(r,w,e) ]->
+  [ Policy(r,'AB','up'), Epoch(r,e) ]
+
+rule Use_AB_down:
+  [ Cached(r,w), Policy(r,'AB','down'), Epoch(r,e) ]
+  --[ Input(r,'reader','A',w), Input(r,'reader','B',w), GeneratorCalled(r,w), AttemptEpoch(r,w,e) ]->
+  [ Policy(r,'AB','down'), Epoch(r,e) ]
+
+rule Use_A_up:
+  [ Cached(r,w), Policy(r,'A','up'), Epoch(r,e) ]
+  --[ Input(r,'reader','A',w), Input(r,'reader','B',w), GeneratorCalled(r,w), AttemptEpoch(r,w,e) ]->
+  [ Policy(r,'A','up'), Epoch(r,e) ]
+
+rule Use_A_down:
+  [ Cached(r,w), Policy(r,'A','down'), Epoch(r,e) ]
+  --[ Input(r,'reader','A',w), Input(r,'reader','B',w), GeneratorCalled(r,w), AttemptEpoch(r,w,e) ]->
+  [ Policy(r,'A','down'), Epoch(r,e) ]
+
+rule Use_B_up:
+  [ Cached(r,w), Policy(r,'B','up'), Epoch(r,e) ]
+  --[ Input(r,'reader','A',w), Input(r,'reader','B',w), GeneratorCalled(r,w), AttemptEpoch(r,w,e) ]->
+  [ Policy(r,'B','up'), Epoch(r,e) ]
+
+rule Use_B_down:
+  [ Cached(r,w), Policy(r,'B','down'), Epoch(r,e) ]
+  --[ Input(r,'reader','A',w), Input(r,'reader','B',w), GeneratorCalled(r,w), AttemptEpoch(r,w,e) ]->
+  [ Policy(r,'B','down'), Epoch(r,e) ]
+
+lemma normal_both: exists-trace
+  "Ex r #i #j. Input(r,'reader','A','W1') @ i & Input(r,'reader','B','W1') @ i & Input(r,'reader','A','W2') @ j & Input(r,'reader','B','W2') @ j & not (Ex f #v. Revoked(r,'reader',f) @ v) & not (Ex #d. Unavailable(r) @ d)"
+
+lemma use_after_revoke: exists-trace
+  "Ex r #i #j. Revoked(r,'reader','A') @ i & Input(r,'reader','A','W2') @ j & #i < #j"
+
+lemma revoke_between_workers: exists-trace
+  "Ex r #i #j #k. Input(r,'reader','A','W1') @ i & Revoked(r,'reader','A') @ j & Input(r,'reader','A','W2') @ k & #i < #j & #j < #k"
+
+lemma Q_fresh:
+  "All r u f w #i #j. Revoked(r,u,f) @ i & Input(r,u,f,w) @ j ==> not (#i < #j)"
+
+lemma Q_available:
+  "All r w #i #j. Unavailable(r) @ i & GeneratorCalled(r,w) @ j ==> not (#i < #j)"
+
+lemma use_after_rekey: exists-trace
+  "Ex r #i #j. Rekey(r) @ i & AttemptEpoch(r,'W2','e1') @ j & #i < #j"
+
+end

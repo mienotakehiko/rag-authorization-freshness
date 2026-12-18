@@ -1,0 +1,14 @@
+job,lemma,expected,observed,steps,old_steps,step_agreement,wf_marker,process_rc,status,wall_seconds,log
+A_normal_both,normal_both,verified,verified,12,,,True,0,MATCH,1.005,A_normal_both.log
+B_normal_both,normal_both,verified,verified,12,,,True,0,MATCH,0.433,B_normal_both.log
+A_use_after_revoke,use_after_revoke,verified,verified,8,,,True,0,MATCH,0.664,A_use_after_revoke.log
+B_use_after_revoke,use_after_revoke,verified,verified,8,,,True,0,MATCH,0.403,B_use_after_revoke.log
+A_revoke_between_workers,revoke_between_workers,verified,verified,12,,,True,0,MATCH,0.723,A_revoke_between_workers.log
+B_revoke_between_workers,revoke_between_workers,verified,verified,12,,,True,0,MATCH,0.474,B_revoke_between_workers.log
+A_Q_fresh,Q_fresh,falsified,falsified,8,,,True,0,MATCH,0.974,A_Q_fresh.log
+B_Q_fresh,Q_fresh,verified,verified,210,,,True,0,MATCH,1.324,B_Q_fresh.log
+A_Q_available,Q_available,falsified,falsified,7,,,True,0,MATCH,1.305,A_Q_available.log
+B_Q_available,Q_available,verified,verified,612,,,True,0,MATCH,3.995,B_Q_available.log
+B_deny_when_unavailable,deny_when_unavailable,verified,verified,7,,,True,0,MATCH,0.775,B_deny_when_unavailable.log
+A_use_after_rekey,use_after_rekey,verified,verified,7,,,True,0,MATCH,0.686,A_use_after_rekey.log
+B_use_after_rekey,use_after_rekey,verified,verified,7,,,True,0,MATCH,0.695,B_use_after_rekey.log

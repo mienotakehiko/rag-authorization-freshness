@@ -1,0 +1,3162 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory Combined_B_Induct_Q_fresh] Theory loaded
+[Theory Combined_B_Induct_Q_fresh] Theory translated
+[Theory Combined_B_Induct_Q_fresh] Derivation checks started
+[Theory Combined_B_Induct_Q_fresh] Derivation checks ended
+[Theory Combined_B_Induct_Q_fresh] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+theory Combined_B_Induct_Q_fresh
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, h/1, node_sk/1, pair/2, pk/1, sign/2,
+           snd/1, true/0, verify/3
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+/* looping facts with injective instances: Policy/3 */
+
+rule (modulo E) AS_Setup:
+   [ Fr( ~sk_as ) ]
+  --[ AS_Init( ~sk_as ) ]->
+   [ !AS( ~sk_as ), Out( pk(~sk_as) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Alice_LTK:
+   [ Fr( ~sk_alice ) ]
+  --[ AliceKey( ~sk_alice ) ]->
+   [ !AliceLTK( ~sk_alice ), !AlicePK( pk(~sk_alice) ), Out( pk(~sk_alice) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Bob_generates_kp:
+   [ Fr( ~sk_b ) ]
+  --[ BobKPgen( ~sk_b ) ]->
+   [ !Bob_KP( ~sk_b, pk(~sk_b) ), Out( <'kpg_b', pk(~sk_b)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Charlie_generates_kp:
+   [ Fr( ~sk_c ) ]
+  --[ CharlieKPgen( ~sk_c ) ]->
+   [ !Charlie_KP( ~sk_c, pk(~sk_c) ), Out( <'kpg_c', pk(~sk_c)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AS_validates_Bob_kp:
+   [ !AS( sk_as ), !Bob_KP( sk_b, pk_b ) ]
+  --[ AS_ValidatedKP( 'Bob', pk_b ) ]->
+   [ !ValidKP( 'Bob', pk_b ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AS_validates_Charlie_kp:
+   [ !AS( sk_as ), !Charlie_KP( sk_c, pk_c ) ]
+  --[ AS_ValidatedKP( 'Charlie', pk_c ) ]->
+   [ !ValidKP( 'Charlie', pk_c ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Alice_resolution_key:
+   [ Fr( ~sk_ra ) ]
+  --[ ResolutionKeyGen( 'Alice', pk(~sk_ra) ) ]->
+   [
+   !ResolutionKey( 'Alice', ~sk_ra, pk(~sk_ra) ),
+   !ResolutionPK( 'Alice', pk(~sk_ra) ), Out( pk(~sk_ra) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Bob_resolution_key:
+   [ Fr( ~sk_rb ) ]
+  --[ ResolutionKeyGen( 'Bob', pk(~sk_rb) ) ]->
+   [
+   !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb) ),
+   !ResolutionPK( 'Bob', pk(~sk_rb) ), Out( pk(~sk_rb) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S1_Alice_creates_group:
+   [ !AliceLTK( sk_alice ), Fr( ~g ), Fr( ~ps_a ), Fr( ~epoch0 ) ]
+  --[ S1_Create( ~g, ~ps_a ) ]->
+   [ Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0, sk_alice ), !Group( ~g ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S2_Alice_invites_Bob:
+   [
+   Alice_S1( g, ps_a, h(ps_a), epoch0, sk_alice ), !ValidKP( 'Bob', pk_b ),
+   In( <'kpg_b', pk_b> )
+   ]
+  --[ S2_Invite( g, 'Bob' ), Welcome( g, h(ps_a) ) ]->
+   [
+   Alice_S2( g, ps_a, h(ps_a), epoch0, sk_alice ),
+   Out( <aenc(<'Bob', h(ps_a), h(<epoch0, h(h(ps_a))>)>, pk_b), 
+         sign(<'Bob', h(ps_a), h(<epoch0, h(h(ps_a))>)>, sk_alice)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S2_Bob_joins:
+   [ !Bob_KP( sk_b, pk_b ), In( <cipher, sig> ), !AlicePK( pk_alice ) ]
+  --[
+  S2_Join( 'Bob', adec(cipher, sk_b) ),
+  Eq( verify(sig, adec(cipher, sk_b), pk_alice), true )
+  ]->
+   [ Bob_S2( adec(cipher, sk_b) ) ]
+
+  /*
+  rule (modulo AC) S2_Bob_joins:
+     [ !Bob_KP( sk_b, pk_b ), In( <cipher, sig> ), !AlicePK( pk_alice ) ]
+    --[ S2_Join( 'Bob', z ), Eq( z.1, true ) ]->
+     [ Bob_S2( z ) ]
+    variants (modulo AC)
+    1. cipher
+             = cipher.10
+       pk_alice
+             = pk_alice.11
+       sig   = sig.13
+       sk_b  = sk_b.14
+       z     = adec(cipher.10, sk_b.14)
+       z.1   = verify(sig.13, adec(cipher.10, sk_b.14), pk_alice.11)
+    
+    2. cipher
+             = cipher.13
+       pk_alice
+             = pk(x.22)
+       sig   = sign(adec(cipher.13, sk_b.17), x.22)
+       sk_b  = sk_b.17
+       z     = adec(cipher.13, sk_b.17)
+       z.1   = true
+    
+    3. cipher
+             = aenc(z.13, pk(sk_b.12))
+       pk_alice
+             = pk(x.18)
+       sig   = sign(z.13, x.18)
+       sk_b  = sk_b.12
+       z     = z.13
+       z.1   = true
+    
+    4. cipher
+             = aenc(z.16, pk(sk_b.15))
+       pk_alice
+             = pk_alice.12
+       sig   = sig.14
+       sk_b  = sk_b.15
+       z     = z.16
+       z.1   = verify(sig.14, z.16, pk_alice.12)
+  */
+
+rule (modulo E) S3_Bob_update:
+   [ Bob_S2( <'Bob', ps_x_old, joiner> ), Fr( ~ps_b ) ]
+  --[ S3_Update( 'Bob', ~ps_b, h(~ps_b) ) ]->
+   [
+   Bob_S3( ~ps_b, h(~ps_b) ),
+   Out( <'commit_bob', aenc(h(~ps_b), pk(node_sk(ps_x_old)))> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S3_Alice_receives_commit:
+   [
+   Alice_S2( g, ps_a, ps_x_old, epoch0, sk_alice ),
+   In( <'commit_bob', cipher> )
+   ]
+  --[ S3_Alice_sync( g, adec(cipher, node_sk(ps_x_old)) ) ]->
+   [ Alice_S3( g, adec(cipher, node_sk(ps_x_old)), sk_alice ) ]
+
+  /*
+  rule (modulo AC) S3_Alice_receives_commit:
+     [
+     Alice_S2( g, ps_a, ps_x_old, epoch0, sk_alice ),
+     In( <'commit_bob', cipher> )
+     ]
+    --[ S3_Alice_sync( g, z ) ]->
+     [ Alice_S3( g, z, sk_alice ) ]
+    variants (modulo AC)
+    1. cipher
+             = cipher.10
+       ps_x_old
+             = ps_x_old.14
+       z     = adec(cipher.10, node_sk(ps_x_old.14))
+    
+    2. cipher
+             = aenc(z.14, pk(node_sk(ps_x_old.11)))
+       ps_x_old
+             = ps_x_old.11
+       z     = z.14
+  */
+
+rule (modulo E) S4_Alice_invites_Charlie:
+   [
+   Alice_S3( g, ps_x_new, sk_alice ), !ValidKP( 'Charlie', pk_c ),
+   In( <'kpg_c', pk_c> )
+   ]
+  --[ S4_Invite( g, 'Charlie' ), Welcome_W( g, h(ps_x_new) ) ]->
+   [
+   Alice_S4( g, h(ps_x_new) ), !EpochNodeState( h(ps_x_new) ),
+   Out( <aenc(<'Charlie', h(ps_x_new), h(<'ep3', h(ps_x_new)>)>, pk_c), 
+         sign(<'Charlie', h(ps_x_new), h(<'ep3', h(ps_x_new)>)>, sk_alice)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S4_Charlie_joins:
+   [ !Charlie_KP( sk_c, pk_c ), In( <cipher, sig> ), !AlicePK( pk_alice ) ]
+  --[
+  S4_Join( 'Charlie', adec(cipher, sk_c) ),
+  Eq( verify(sig, adec(cipher, sk_c), pk_alice), true )
+  ]->
+   [ Charlie_S4( adec(cipher, sk_c) ) ]
+
+  /*
+  rule (modulo AC) S4_Charlie_joins:
+     [ !Charlie_KP( sk_c, pk_c ), In( <cipher, sig> ), !AlicePK( pk_alice ) ]
+    --[ S4_Join( 'Charlie', z ), Eq( z.1, true ) ]->
+     [ Charlie_S4( z ) ]
+    variants (modulo AC)
+    1. cipher
+             = cipher.10
+       pk_alice
+             = pk_alice.11
+       sig   = sig.13
+       sk_c  = sk_c.14
+       z     = adec(cipher.10, sk_c.14)
+       z.1   = verify(sig.13, adec(cipher.10, sk_c.14), pk_alice.11)
+    
+    2. cipher
+             = cipher.13
+       pk_alice
+             = pk(x.22)
+       sig   = sign(adec(cipher.13, sk_c.17), x.22)
+       sk_c  = sk_c.17
+       z     = adec(cipher.13, sk_c.17)
+       z.1   = true
+    
+    3. cipher
+             = aenc(z.13, pk(sk_c.12))
+       pk_alice
+             = pk(x.18)
+       sig   = sign(z.13, x.18)
+       sk_c  = sk_c.12
+       z     = z.13
+       z.1   = true
+    
+    4. cipher
+             = aenc(z.16, pk(sk_c.15))
+       pk_alice
+             = pk_alice.12
+       sig   = sig.14
+       sk_c  = sk_c.15
+       z     = z.16
+       z.1   = verify(sig.14, z.16, pk_alice.12)
+  */
+
+rule (modulo E) S4_Bob_syncs:
+   [ Bob_S3( ps_b, ps_x_new ) ]
+  --[ S4_Bob_syncW( h(ps_x_new) ) ]->
+   [ Bob_S4( h(ps_x_new) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S5_Charlie_update:
+   [
+   Charlie_S4( <'Charlie', ps_w_old, joiner> ),
+   !ResolutionPK( 'Alice', pk_ra ), !ResolutionPK( 'Bob', pk_rb ),
+   Fr( ~ps_c )
+   ]
+  --[
+  S5_Update( 'Charlie', ~ps_c, h(~ps_c) ), FS_Update( ps_w_old, h(~ps_c) )
+  ]->
+   [
+   Charlie_S5( h(~ps_c) ), !EpochNodeState( h(~ps_c) ),
+   Out( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), aenc(h(~ps_c), pk_ra), 
+         aenc(h(~ps_c), pk_rb)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S5_Alice_sync:
+   [
+   Alice_S4( g, ps_w_old ), !ResolutionKey( 'Alice', sk_ra, pk_ra ),
+   In( <'commit_charlie_v2', pk_w_new, ct_a, ct_b> )
+   ]
+  --[
+  Eq( pk(node_sk(adec(ct_a, sk_ra))), pk_w_new ),
+  S5_Alice_syncW( g, adec(ct_a, sk_ra) )
+  ]->
+   [ Alice_S5( g, adec(ct_a, sk_ra) ) ]
+
+  /*
+  rule (modulo AC) S5_Alice_sync:
+     [
+     Alice_S4( g, ps_w_old ), !ResolutionKey( 'Alice', sk_ra, pk_ra ),
+     In( <'commit_charlie_v2', pk_w_new, ct_a, ct_b> )
+     ]
+    --[ Eq( pk(node_sk(z)), pk_w_new ), S5_Alice_syncW( g, z ) ]->
+     [ Alice_S5( g, z ) ]
+    variants (modulo AC)
+    1. ct_a  = ct_a.18
+       sk_ra = sk_ra.24
+       z     = adec(ct_a.18, sk_ra.24)
+    
+    2. ct_a  = aenc(z.18, pk(sk_ra.15))
+       sk_ra = sk_ra.15
+       z     = z.18
+  */
+
+rule (modulo E) S5_Bob_sync:
+   [
+   Bob_S4( ps_w_old ), !ResolutionKey( 'Bob', sk_rb, pk_rb ),
+   In( <'commit_charlie_v2', pk_w_new, ct_a, ct_b> )
+   ]
+  --[
+  Eq( pk(node_sk(adec(ct_b, sk_rb))), pk_w_new ),
+  S5_Bob_syncW( adec(ct_b, sk_rb) )
+  ]->
+   [ Bob_S5( adec(ct_b, sk_rb) ) ]
+
+  /*
+  rule (modulo AC) S5_Bob_sync:
+     [
+     Bob_S4( ps_w_old ), !ResolutionKey( 'Bob', sk_rb, pk_rb ),
+     In( <'commit_charlie_v2', pk_w_new, ct_a, ct_b> )
+     ]
+    --[ Eq( pk(node_sk(z)), pk_w_new ), S5_Bob_syncW( z ) ]->
+     [ Bob_S5( z ) ]
+    variants (modulo AC)
+    1. ct_b  = ct_b.15
+       sk_rb = sk_rb.19
+       z     = adec(ct_b.15, sk_rb.19)
+    
+    2. ct_b  = aenc(z.17, pk(sk_rb.14))
+       sk_rb = sk_rb.14
+       z     = z.17
+  */
+
+rule (modulo E) FS_Send_epoch_probe:
+   [ !EpochNodeState( ps_w ), Fr( ~fs_msg ) ]
+  --[ FS_Send( ~fs_msg, ps_w ) ]->
+   [ Out( aenc(~fs_msg, pk(node_sk(ps_w))) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_NodeState:
+   [ !EpochNodeState( ps_w ) ] --[ RevealNode( ps_w ) ]-> [ Out( ps_w ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S6_Charlie_sends:
+   [ Charlie_S5( ps_w ), Fr( ~msg ) ]
+  --[ S6_Send( 'Charlie', ~msg ), Secret_MSG( ~msg ) ]->
+   [ Out( aenc(~msg, pk(node_sk(ps_w))) ), !SentMsg( ~msg ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S6_Alice_recv:
+   [ Alice_S5( g, ps_w ), In( cipher ) ]
+  --[ S6_Recv( 'Alice', adec(cipher, node_sk(ps_w)) ) ]->
+   [ ]
+
+  /*
+  rule (modulo AC) S6_Alice_recv:
+     [ Alice_S5( g, ps_w ), In( cipher ) ] --[ S6_Recv( 'Alice', z ) ]-> [ ]
+    variants (modulo AC)
+    1. cipher
+             = cipher.7
+       ps_w  = ps_w.9
+       z     = adec(cipher.7, node_sk(ps_w.9))
+    
+    2. cipher
+             = aenc(z.10, pk(node_sk(ps_w.8)))
+       ps_w  = ps_w.8
+       z     = z.10
+  */
+
+rule (modulo E) S6_Bob_recv:
+   [ Bob_S5( ps_w ), In( cipher ) ]
+  --[ S6_Recv( 'Bob', adec(cipher, node_sk(ps_w)) ) ]->
+   [ ]
+
+  /*
+  rule (modulo AC) S6_Bob_recv:
+     [ Bob_S5( ps_w ), In( cipher ) ] --[ S6_Recv( 'Bob', z ) ]-> [ ]
+    variants (modulo AC)
+    1. cipher
+             = cipher.6
+       ps_w  = ps_w.7
+       z     = adec(cipher.6, node_sk(ps_w.7))
+    
+    2. cipher
+             = aenc(z.9, pk(node_sk(ps_w.7)))
+       ps_w  = ps_w.7
+       z     = z.9
+  */
+
+restriction eq_check:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+rule (modulo E) RAG_Distribute:
+   [ Charlie_S5( ps ), Fr( ~r ), Fr( ~x ), Fr( ~y ) ]
+  --[
+  Searched( ~r, 'reader' ), RagPayload( ~r, ~x, ps ),
+  RagPayload( ~r, ~y, ps ), E2PolicyOut( ~r, 'AB', 'up' )
+  ]->
+   [
+   Policy( ~r, 'AB', 'up' ), !Issued( ~r, ps, ~x, ~y ),
+   Out( <~r, aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(ps)))> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RAG_Decode_W1:
+   [ Alice_S5( g, ps ), In( cipher ) ]
+  -->
+   [ Decoded( 'W1', ps, adec(cipher, node_sk(ps)) ) ]
+
+  /*
+  rule (modulo AC) RAG_Decode_W1:
+     [ Alice_S5( g, ps ), In( cipher ) ] --> [ Decoded( 'W1', ps, z ) ]
+    variants (modulo AC)
+    1. cipher
+             = cipher.7
+       ps    = ps.9
+       z     = adec(cipher.7, node_sk(ps.9))
+    
+    2. cipher
+             = aenc(z.10, pk(node_sk(ps.8)))
+       ps    = ps.8
+       z     = z.10
+  */
+
+rule (modulo E) RAG_Decode_W2:
+   [ Bob_S5( ps ), In( cipher ) ]
+  -->
+   [ Decoded( 'W2', ps, adec(cipher, node_sk(ps)) ) ]
+
+  /*
+  rule (modulo AC) RAG_Decode_W2:
+     [ Bob_S5( ps ), In( cipher ) ] --> [ Decoded( 'W2', ps, z ) ]
+    variants (modulo AC)
+    1. cipher
+             = cipher.6
+       ps    = ps.7
+       z     = adec(cipher.6, node_sk(ps.7))
+    
+    2. cipher
+             = aenc(z.9, pk(node_sk(ps.7)))
+       ps    = ps.7
+       z     = z.9
+  */
+
+rule (modulo E) RAG_Store:
+   [ Decoded( w, ps, <'rag', r, x, y> ), !Issued( r, ps, x, y ) ]
+  --[ Stored( r, w ) ]->
+   [ Cached( r, w ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevokeA:
+   [ Policy( r, 'AB', 'up' ) ]
+  --[ Revoked( r, 'reader', 'A' ), E2PolicyOut( r, 'B', 'up' ) ]->
+   [ Policy( r, 'B', 'up' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevokeB:
+   [ Policy( r, 'AB', 'up' ) ]
+  --[ Revoked( r, 'reader', 'B' ), E2PolicyOut( r, 'A', 'up' ) ]->
+   [ Policy( r, 'A', 'up' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) LoseAuthority:
+   [ Policy( r, s, 'up' ) ]
+  --[ Unavailable( r ), E2PolicyOut( r, s, 'down' ) ]->
+   [ Policy( r, s, 'down' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_AB_up:
+   [ Cached( r, w ), Policy( r, 'AB', 'up' ) ]
+  --[
+  Input( r, 'reader', 'A', w ), Input( r, 'reader', 'B', w ),
+  GeneratorCalled( r, w ), E2PolicyOut( r, 'AB', 'up' )
+  ]->
+   [ Policy( r, 'AB', 'up' ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_AB_down:
+   [ Cached( r, w ), Policy( r, 'AB', 'down' ) ]
+  --[ Rejected( r, w ), E2PolicyOut( r, 'AB', 'down' ) ]->
+   [ Policy( r, 'AB', 'down' ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_A_up:
+   [ Cached( r, w ), Policy( r, 'A', 'up' ) ]
+  --[
+  Input( r, 'reader', 'A', w ), GeneratorCalled( r, w ),
+  E2PolicyOut( r, 'A', 'up' )
+  ]->
+   [ Policy( r, 'A', 'up' ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_A_down:
+   [ Cached( r, w ), Policy( r, 'A', 'down' ) ]
+  --[ Rejected( r, w ), E2PolicyOut( r, 'A', 'down' ) ]->
+   [ Policy( r, 'A', 'down' ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_B_up:
+   [ Cached( r, w ), Policy( r, 'B', 'up' ) ]
+  --[
+  Input( r, 'reader', 'B', w ), GeneratorCalled( r, w ),
+  E2PolicyOut( r, 'B', 'up' )
+  ]->
+   [ Policy( r, 'B', 'up' ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_B_down:
+   [ Cached( r, w ), Policy( r, 'B', 'down' ) ]
+  --[ Rejected( r, w ), E2PolicyOut( r, 'B', 'down' ) ]->
+   [ Policy( r, 'B', 'down' ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+lemma E2_removed_A [use_induction, reuse]:
+  all-traces
+  "∀ r p a #i #j.
+    (((Revoked( r, 'reader', 'A' ) @ #i) ∧ (E2PolicyOut( r, p, a ) @ #j)) ∧
+     (#i < #j)) ⇒
+    (p = 'B')"
+/*
+guarded formula characterizing all counter-examples:
+"∃ r p a #i #j.
+  (Revoked( r, 'reader', 'A' ) @ #i) ∧ (E2PolicyOut( r, p, a ) @ #j)
+ ∧
+  (#i < #j) ∧ (¬(p = 'B'))"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#j))  ∥ (p = 'B') )
+    case case_1
+    solve( Revoked( r, 'reader', 'A' ) @ #i )
+      case RevokeA
+      solve( Policy( r, 'AB', 'up' ) ▶₀ #i )
+        case RAG_Distribute
+        solve( E2PolicyOut( ~r, p, a ) @ #j )
+          case LoseAuthority
+          solve( Policy( ~r, p, 'up' ) ▶₀ #j )
+            case RevokeA_case_1
+            by contradiction /* from formulas */
+          next
+            case RevokeA_case_2
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_3
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_A_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_A_up_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_B_up_case_1
+            by contradiction /* from formulas */
+          next
+            case Use_B_up_case_2
+            by contradiction /* from formulas */
+          qed
+        next
+          case RAG_Distribute
+          by contradiction /* cyclic */
+        next
+          case RevokeA
+          by contradiction /* from formulas */
+        next
+          case RevokeB
+          solve( Policy( ~r, 'AB', 'up' ) ▶₀ #j )
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          qed
+        next
+          case Use_AB_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+              case LoseAuthority_case_1
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_2
+              by contradiction /* cyclic */
+            next
+              case Use_AB_down_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_AB_down_case_2
+              by contradiction /* cyclic */
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+              case LoseAuthority_case_1
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_2
+              by contradiction /* cyclic */
+            next
+              case Use_AB_down_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_AB_down_case_2
+              by contradiction /* cyclic */
+            qed
+          qed
+        next
+          case Use_AB_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+              case Use_AB_up_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_AB_up_case_2
+              by contradiction /* cyclic */
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+              case Use_AB_up_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_AB_up_case_2
+              by contradiction /* cyclic */
+            qed
+          qed
+        next
+          case Use_A_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+              case LoseAuthority_case_1
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_2
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_3
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_4
+              by contradiction /* cyclic */
+            next
+              case Use_A_down_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_A_down_case_2
+              by contradiction /* cyclic */
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+              case LoseAuthority_case_1
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_2
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_3
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_4
+              by contradiction /* cyclic */
+            next
+              case Use_A_down_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_A_down_case_2
+              by contradiction /* cyclic */
+            qed
+          qed
+        next
+          case Use_A_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+              case RevokeB_case_1
+              by contradiction /* cyclic */
+            next
+              case RevokeB_case_2
+              by contradiction /* cyclic */
+            next
+              case Use_A_up_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_A_up_case_2
+              by contradiction /* cyclic */
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+              case RevokeB_case_1
+              by contradiction /* cyclic */
+            next
+              case RevokeB_case_2
+              by contradiction /* cyclic */
+            next
+              case Use_A_up_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_A_up_case_2
+              by contradiction /* cyclic */
+            qed
+          qed
+        next
+          case Use_B_down
+          by contradiction /* from formulas */
+        next
+          case Use_B_up
+          by contradiction /* from formulas */
+        qed
+      next
+        case Use_AB_up_case_1
+        solve( E2PolicyOut( ~r, p, a ) @ #j )
+          case LoseAuthority
+          solve( Policy( ~r, p, 'up' ) ▶₀ #j )
+            case RAG_Distribute
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_2
+            by contradiction /* from formulas */
+          next
+            case RevokeA_case_3
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_2
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_3
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_A_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_A_up_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_B_up_case_1
+            by contradiction /* from formulas */
+          next
+            case Use_B_up_case_2
+            by contradiction /* from formulas */
+          qed
+        next
+          case RAG_Distribute
+          by contradiction /* cyclic */
+        next
+          case RevokeA
+          by contradiction /* from formulas */
+        next
+          case RevokeB
+          solve( Policy( ~r, 'AB', 'up' ) ▶₀ #j )
+            case RAG_Distribute
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          qed
+        next
+          case Use_AB_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_AB_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_A_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_A_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_B_down
+          by contradiction /* from formulas */
+        next
+          case Use_B_up
+          by contradiction /* from formulas */
+        qed
+      next
+        case Use_AB_up_case_2
+        solve( E2PolicyOut( ~r, p, a ) @ #j )
+          case LoseAuthority
+          solve( Policy( ~r, p, 'up' ) ▶₀ #j )
+            case RAG_Distribute
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_2
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_3
+            by contradiction /* from formulas */
+          next
+            case RevokeB_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_2
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_3
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_A_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_A_up_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_B_up_case_1
+            by contradiction /* from formulas */
+          next
+            case Use_B_up_case_2
+            by contradiction /* from formulas */
+          qed
+        next
+          case RAG_Distribute
+          by contradiction /* cyclic */
+        next
+          case RevokeA
+          by contradiction /* from formulas */
+        next
+          case RevokeB
+          solve( Policy( ~r, 'AB', 'up' ) ▶₀ #j )
+            case RAG_Distribute
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          qed
+        next
+          case Use_AB_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_AB_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_A_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'A', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_A_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'A', 'up' ) ▶₁ #j )
+                case RevokeB_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeB_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_A_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_B_down
+          by contradiction /* from formulas */
+        next
+          case Use_B_up
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma E2_removed_B [use_induction, reuse]:
+  all-traces
+  "∀ r p a #i #j.
+    (((Revoked( r, 'reader', 'B' ) @ #i) ∧ (E2PolicyOut( r, p, a ) @ #j)) ∧
+     (#i < #j)) ⇒
+    (p = 'A')"
+/*
+guarded formula characterizing all counter-examples:
+"∃ r p a #i #j.
+  (Revoked( r, 'reader', 'B' ) @ #i) ∧ (E2PolicyOut( r, p, a ) @ #j)
+ ∧
+  (#i < #j) ∧ (¬(p = 'A'))"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#j))  ∥ (p = 'A') )
+    case case_1
+    solve( Revoked( r, 'reader', 'B' ) @ #i )
+      case RevokeB
+      solve( Policy( r, 'AB', 'up' ) ▶₀ #i )
+        case RAG_Distribute
+        solve( E2PolicyOut( ~r, p, a ) @ #j )
+          case LoseAuthority
+          solve( Policy( ~r, p, 'up' ) ▶₀ #j )
+            case RevokeA_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_2
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_1
+            by contradiction /* from formulas */
+          next
+            case RevokeB_case_2
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_3
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_A_up_case_1
+            by contradiction /* from formulas */
+          next
+            case Use_A_up_case_2
+            by contradiction /* from formulas */
+          next
+            case Use_B_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_B_up_case_2
+            by contradiction /* cyclic */
+          qed
+        next
+          case RAG_Distribute
+          by contradiction /* cyclic */
+        next
+          case RevokeA
+          solve( Policy( ~r, 'AB', 'up' ) ▶₀ #j )
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          qed
+        next
+          case RevokeB
+          by contradiction /* from formulas */
+        next
+          case Use_AB_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+              case LoseAuthority_case_1
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_2
+              by contradiction /* cyclic */
+            next
+              case Use_AB_down_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_AB_down_case_2
+              by contradiction /* cyclic */
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+              case LoseAuthority_case_1
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_2
+              by contradiction /* cyclic */
+            next
+              case Use_AB_down_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_AB_down_case_2
+              by contradiction /* cyclic */
+            qed
+          qed
+        next
+          case Use_AB_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+              case Use_AB_up_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_AB_up_case_2
+              by contradiction /* cyclic */
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+              case Use_AB_up_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_AB_up_case_2
+              by contradiction /* cyclic */
+            qed
+          qed
+        next
+          case Use_A_down
+          by contradiction /* from formulas */
+        next
+          case Use_A_up
+          by contradiction /* from formulas */
+        next
+          case Use_B_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+              case LoseAuthority_case_1
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_2
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_3
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_4
+              by contradiction /* cyclic */
+            next
+              case Use_B_down_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_B_down_case_2
+              by contradiction /* cyclic */
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+              case LoseAuthority_case_1
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_2
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_3
+              by contradiction /* cyclic */
+            next
+              case LoseAuthority_case_4
+              by contradiction /* cyclic */
+            next
+              case Use_B_down_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_B_down_case_2
+              by contradiction /* cyclic */
+            qed
+          qed
+        next
+          case Use_B_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+              case RevokeA_case_1
+              by contradiction /* cyclic */
+            next
+              case RevokeA_case_2
+              by contradiction /* cyclic */
+            next
+              case Use_B_up_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_B_up_case_2
+              by contradiction /* cyclic */
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+              case RevokeA_case_1
+              by contradiction /* cyclic */
+            next
+              case RevokeA_case_2
+              by contradiction /* cyclic */
+            next
+              case Use_B_up_case_1
+              by contradiction /* cyclic */
+            next
+              case Use_B_up_case_2
+              by contradiction /* cyclic */
+            qed
+          qed
+        qed
+      next
+        case Use_AB_up_case_1
+        solve( E2PolicyOut( ~r, p, a ) @ #j )
+          case LoseAuthority
+          solve( Policy( ~r, p, 'up' ) ▶₀ #j )
+            case RAG_Distribute
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_2
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_3
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_2
+            by contradiction /* from formulas */
+          next
+            case RevokeB_case_3
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_A_up_case_1
+            by contradiction /* from formulas */
+          next
+            case Use_A_up_case_2
+            by contradiction /* from formulas */
+          next
+            case Use_B_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_B_up_case_2
+            by contradiction /* cyclic */
+          qed
+        next
+          case RAG_Distribute
+          by contradiction /* cyclic */
+        next
+          case RevokeA
+          solve( Policy( ~r, 'AB', 'up' ) ▶₀ #j )
+            case RAG_Distribute
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          qed
+        next
+          case RevokeB
+          by contradiction /* from formulas */
+        next
+          case Use_AB_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_AB_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_A_down
+          by contradiction /* from formulas */
+        next
+          case Use_A_up
+          by contradiction /* from formulas */
+        next
+          case Use_B_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_B_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        qed
+      next
+        case Use_AB_up_case_2
+        solve( E2PolicyOut( ~r, p, a ) @ #j )
+          case LoseAuthority
+          solve( Policy( ~r, p, 'up' ) ▶₀ #j )
+            case RAG_Distribute
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_2
+            by contradiction /* cyclic */
+          next
+            case RevokeA_case_3
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_1
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_2
+            by contradiction /* cyclic */
+          next
+            case RevokeB_case_3
+            by contradiction /* from formulas */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          next
+            case Use_A_up_case_1
+            by contradiction /* from formulas */
+          next
+            case Use_A_up_case_2
+            by contradiction /* from formulas */
+          next
+            case Use_B_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_B_up_case_2
+            by contradiction /* cyclic */
+          qed
+        next
+          case RAG_Distribute
+          by contradiction /* cyclic */
+        next
+          case RevokeA
+          solve( Policy( ~r, 'AB', 'up' ) ▶₀ #j )
+            case RAG_Distribute
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_1
+            by contradiction /* cyclic */
+          next
+            case Use_AB_up_case_2
+            by contradiction /* cyclic */
+          qed
+        next
+          case RevokeB
+          by contradiction /* from formulas */
+        next
+          case Use_AB_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_AB_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'AB', 'up' ) ▶₁ #j )
+                case RAG_Distribute
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_AB_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_A_down
+          by contradiction /* from formulas */
+        next
+          case Use_A_up
+          by contradiction /* from formulas */
+        next
+          case Use_B_down
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'B', 'down' ) ▶₁ #j )
+                case LoseAuthority_case_1
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_2
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_3
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_4
+                by contradiction /* cyclic */
+              next
+                case LoseAuthority_case_5
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_down_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        next
+          case Use_B_up
+          solve( Cached( ~r, w ) ▶₀ #j )
+            case RAG_Store_case_1
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          next
+            case RAG_Store_case_2
+            solve( Policy( ~r, 'AB', 'up' ) ▶₁ #vr )
+              case RAG_Distribute
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_1
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            next
+              case Use_AB_up_case_2
+              solve( Policy( ~r, 'B', 'up' ) ▶₁ #j )
+                case RevokeA_case_1
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_2
+                by contradiction /* cyclic */
+              next
+                case RevokeA_case_3
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_1
+                by contradiction /* cyclic */
+              next
+                case Use_B_up_case_2
+                by contradiction /* cyclic */
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma Q_fresh:
+  all-traces
+  "∀ r u f w #i #j.
+    ((Revoked( r, u, f ) @ #i) ∧ (Input( r, u, f, w ) @ #j)) ⇒ (¬(#i < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ r u f w #i #j.
+  (Revoked( r, u, f ) @ #i) ∧ (Input( r, u, f, w ) @ #j) ∧ #i < #j"
+*/
+simplify
+solve( Revoked( r, u, f ) @ #i )
+  case RevokeA
+  solve( Policy( r, 'AB', 'up' ) ▶₀ #i )
+    case RAG_Distribute
+    solve( Input( ~r, 'reader', 'A', w ) @ #j )
+      case Use_AB_up
+      by contradiction /* from formulas */
+    next
+      case Use_A_up
+      by contradiction /* from formulas */
+    qed
+  next
+    case Use_AB_up_case_1
+    solve( Input( ~r, 'reader', 'A', w ) @ #j )
+      case Use_AB_up
+      by contradiction /* from formulas */
+    next
+      case Use_A_up
+      by contradiction /* from formulas */
+    qed
+  next
+    case Use_AB_up_case_2
+    solve( Input( ~r, 'reader', 'A', w ) @ #j )
+      case Use_AB_up
+      by contradiction /* from formulas */
+    next
+      case Use_A_up
+      by contradiction /* from formulas */
+    qed
+  qed
+next
+  case RevokeB
+  solve( Policy( r, 'AB', 'up' ) ▶₀ #i )
+    case RAG_Distribute
+    solve( Input( ~r, 'reader', 'B', w ) @ #j )
+      case Use_AB_up
+      by contradiction /* from formulas */
+    next
+      case Use_B_up
+      by contradiction /* from formulas */
+    qed
+  next
+    case Use_AB_up_case_1
+    solve( Input( ~r, 'reader', 'B', w ) @ #j )
+      case Use_AB_up
+      by contradiction /* from formulas */
+    next
+      case Use_B_up
+      by contradiction /* from formulas */
+    qed
+  next
+    case Use_AB_up_case_2
+    solve( Input( ~r, 'reader', 'B', w ) @ #j )
+      case Use_AB_up
+      by contradiction /* from formulas */
+    next
+      case Use_B_up
+      by contradiction /* from formulas */
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c, branch: HEAD
+Compiled at: 2026-08-21 06:15:16.651364526 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/mieno/springer-book2026-2/rag-ch8/run_UqkgzA/rag_ch8/models/B_induct_Q_fresh.spthy
+
+  processing time: 21.41s
+  
+  E2_removed_A (all-traces): verified (414 steps)
+  E2_removed_B (all-traces): verified (414 steps)
+  Q_fresh (all-traces): verified (22 steps)
+
+==============================================================================

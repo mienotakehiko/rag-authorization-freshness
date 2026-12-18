@@ -1,2 +1,4 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Keep every file byte for byte. The SHA-256 values in SHA256SUMS, in metadata/
+# and in the run records refer to these exact bytes, so no line-ending
+# conversion may be applied on checkout or commit.
+* -text

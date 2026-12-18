@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these theories, scripts or run records, please cite this repository."
+title: "rag-authorization-freshness: Tamarin theories, replay checker and run records for authorization freshness at the generation boundary of distributed retrieval-augmented generation"
+authors:
+  - family-names: Mieno
+    given-names: Takehiko
+    orcid: "https://orcid.org/0009-0002-1646-2333"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/mienotakehiko/rag-authorization-freshness"
+type: software
+keywords:
+  - retrieval-augmented generation
+  - access control
+  - authorization freshness
+  - revocation
+  - Messaging Layer Security
+  - Tamarin prover
+  - symbolic verification

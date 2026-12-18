@@ -1,0 +1,2884 @@
+[
+ {
+  "i": 1,
+  "rule": "AS_Setup",
+  "substitution": {
+   "~sk_as": "fresh-1"
+  },
+  "premises": [
+   [
+    "Fr",
+    "fresh-1"
+   ]
+  ],
+  "actions": [
+   [
+    "AS_Init",
+    "fresh-1"
+   ]
+  ],
+  "results": [
+   [
+    "!AS",
+    "fresh-1"
+   ],
+   [
+    "Out",
+    [
+     "pk",
+     "fresh-1"
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 2,
+  "rule": "Alice_LTK",
+  "substitution": {
+   "~sk_alice": "fresh-2"
+  },
+  "premises": [
+   [
+    "Fr",
+    "fresh-2"
+   ]
+  ],
+  "actions": [
+   [
+    "AliceKey",
+    "fresh-2"
+   ]
+  ],
+  "results": [
+   [
+    "!AliceLTK",
+    "fresh-2"
+   ],
+   [
+    "!AlicePK",
+    [
+     "pk",
+     "fresh-2"
+    ]
+   ],
+   [
+    "Out",
+    [
+     "pk",
+     "fresh-2"
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 3,
+  "rule": "Bob_generates_kp",
+  "substitution": {
+   "~sk_b": "fresh-3"
+  },
+  "premises": [
+   [
+    "Fr",
+    "fresh-3"
+   ]
+  ],
+  "actions": [
+   [
+    "BobKPgen",
+    "fresh-3"
+   ]
+  ],
+  "results": [
+   [
+    "!Bob_KP",
+    "fresh-3",
+    [
+     "pk",
+     "fresh-3"
+    ]
+   ],
+   [
+    "Out",
+    [
+     "pair",
+     "'kpg_b'",
+     [
+      "pk",
+      "fresh-3"
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 4,
+  "rule": "Charlie_generates_kp",
+  "substitution": {
+   "~sk_c": "fresh-4"
+  },
+  "premises": [
+   [
+    "Fr",
+    "fresh-4"
+   ]
+  ],
+  "actions": [
+   [
+    "CharlieKPgen",
+    "fresh-4"
+   ]
+  ],
+  "results": [
+   [
+    "!Charlie_KP",
+    "fresh-4",
+    [
+     "pk",
+     "fresh-4"
+    ]
+   ],
+   [
+    "Out",
+    [
+     "pair",
+     "'kpg_c'",
+     [
+      "pk",
+      "fresh-4"
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 5,
+  "rule": "AS_validates_Bob_kp",
+  "substitution": {
+   "sk_as": "fresh-1",
+   "sk_b": "fresh-3",
+   "pk_b": [
+    "pk",
+    "fresh-3"
+   ]
+  },
+  "premises": [
+   [
+    "!AS",
+    "fresh-1"
+   ],
+   [
+    "!Bob_KP",
+    "fresh-3",
+    [
+     "pk",
+     "fresh-3"
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "AS_ValidatedKP",
+    "'Bob'",
+    [
+     "pk",
+     "fresh-3"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "!ValidKP",
+    "'Bob'",
+    [
+     "pk",
+     "fresh-3"
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 6,
+  "rule": "AS_validates_Charlie_kp",
+  "substitution": {
+   "sk_as": "fresh-1",
+   "sk_c": "fresh-4",
+   "pk_c": [
+    "pk",
+    "fresh-4"
+   ]
+  },
+  "premises": [
+   [
+    "!AS",
+    "fresh-1"
+   ],
+   [
+    "!Charlie_KP",
+    "fresh-4",
+    [
+     "pk",
+     "fresh-4"
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "AS_ValidatedKP",
+    "'Charlie'",
+    [
+     "pk",
+     "fresh-4"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "!ValidKP",
+    "'Charlie'",
+    [
+     "pk",
+     "fresh-4"
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 7,
+  "rule": "Alice_resolution_key",
+  "substitution": {
+   "~sk_ra": "fresh-5"
+  },
+  "premises": [
+   [
+    "Fr",
+    "fresh-5"
+   ]
+  ],
+  "actions": [
+   [
+    "ResolutionKeyGen",
+    "'Alice'",
+    [
+     "pk",
+     "fresh-5"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "!ResolutionKey",
+    "'Alice'",
+    "fresh-5",
+    [
+     "pk",
+     "fresh-5"
+    ]
+   ],
+   [
+    "!ResolutionPK",
+    "'Alice'",
+    [
+     "pk",
+     "fresh-5"
+    ]
+   ],
+   [
+    "Out",
+    [
+     "pk",
+     "fresh-5"
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 8,
+  "rule": "Bob_resolution_key",
+  "substitution": {
+   "~sk_rb": "fresh-6"
+  },
+  "premises": [
+   [
+    "Fr",
+    "fresh-6"
+   ]
+  ],
+  "actions": [
+   [
+    "ResolutionKeyGen",
+    "'Bob'",
+    [
+     "pk",
+     "fresh-6"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "!ResolutionKey",
+    "'Bob'",
+    "fresh-6",
+    [
+     "pk",
+     "fresh-6"
+    ]
+   ],
+   [
+    "!ResolutionPK",
+    "'Bob'",
+    [
+     "pk",
+     "fresh-6"
+    ]
+   ],
+   [
+    "Out",
+    [
+     "pk",
+     "fresh-6"
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 9,
+  "rule": "S1_Alice_creates_group",
+  "substitution": {
+   "sk_alice": "fresh-2",
+   "~g": "fresh-7",
+   "~ps_a": "fresh-8",
+   "~epoch0": "fresh-9"
+  },
+  "premises": [
+   [
+    "!AliceLTK",
+    "fresh-2"
+   ],
+   [
+    "Fr",
+    "fresh-7"
+   ],
+   [
+    "Fr",
+    "fresh-8"
+   ],
+   [
+    "Fr",
+    "fresh-9"
+   ]
+  ],
+  "actions": [
+   [
+    "S1_Create",
+    "fresh-7",
+    "fresh-8"
+   ]
+  ],
+  "results": [
+   [
+    "Alice_S1",
+    "fresh-7",
+    "fresh-8",
+    [
+     "h",
+     "fresh-8"
+    ],
+    "fresh-9",
+    "fresh-2"
+   ],
+   [
+    "!Group",
+    "fresh-7"
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 10,
+  "rule": "S2_Alice_invites_Bob",
+  "substitution": {
+   "g": "fresh-7",
+   "ps_a": "fresh-8",
+   "epoch0": "fresh-9",
+   "sk_alice": "fresh-2",
+   "pk_b": [
+    "pk",
+    "fresh-3"
+   ]
+  },
+  "premises": [
+   [
+    "Alice_S1",
+    "fresh-7",
+    "fresh-8",
+    [
+     "h",
+     "fresh-8"
+    ],
+    "fresh-9",
+    "fresh-2"
+   ],
+   [
+    "!ValidKP",
+    "'Bob'",
+    [
+     "pk",
+     "fresh-3"
+    ]
+   ],
+   [
+    "In",
+    [
+     "pair",
+     "'kpg_b'",
+     [
+      "pk",
+      "fresh-3"
+     ]
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "S2_Invite",
+    "fresh-7",
+    "'Bob'"
+   ],
+   [
+    "Welcome",
+    "fresh-7",
+    [
+     "h",
+     "fresh-8"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Alice_S2",
+    "fresh-7",
+    "fresh-8",
+    [
+     "h",
+     "fresh-8"
+    ],
+    "fresh-9",
+    "fresh-2"
+   ],
+   [
+    "Out",
+    [
+     "pair",
+     [
+      "aenc",
+      [
+       "pair",
+       "'Bob'",
+       [
+        "pair",
+        [
+         "h",
+         "fresh-8"
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "fresh-9",
+          [
+           "h",
+           [
+            "h",
+            "fresh-8"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "pk",
+       "fresh-3"
+      ]
+     ],
+     [
+      "sign",
+      [
+       "pair",
+       "'Bob'",
+       [
+        "pair",
+        [
+         "h",
+         "fresh-8"
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "fresh-9",
+          [
+           "h",
+           [
+            "h",
+            "fresh-8"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      "fresh-2"
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": [
+   {
+    "out_step": 3,
+    "projection": [],
+    "value": [
+     "pair",
+     "'kpg_b'",
+     [
+      "pk",
+      "fresh-3"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "rule": "S2_Bob_joins",
+  "substitution": {
+   "sk_b": "fresh-3",
+   "pk_b": [
+    "pk",
+    "fresh-3"
+   ],
+   "cipher": [
+    "aenc",
+    [
+     "pair",
+     "'Bob'",
+     [
+      "pair",
+      [
+       "h",
+       "fresh-8"
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "fresh-9",
+        [
+         "h",
+         [
+          "h",
+          "fresh-8"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "pk",
+     "fresh-3"
+    ]
+   ],
+   "sig": [
+    "sign",
+    [
+     "pair",
+     "'Bob'",
+     [
+      "pair",
+      [
+       "h",
+       "fresh-8"
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "fresh-9",
+        [
+         "h",
+         [
+          "h",
+          "fresh-8"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "fresh-2"
+   ],
+   "pk_alice": [
+    "pk",
+    "fresh-2"
+   ]
+  },
+  "premises": [
+   [
+    "!Bob_KP",
+    "fresh-3",
+    [
+     "pk",
+     "fresh-3"
+    ]
+   ],
+   [
+    "In",
+    [
+     "pair",
+     [
+      "aenc",
+      [
+       "pair",
+       "'Bob'",
+       [
+        "pair",
+        [
+         "h",
+         "fresh-8"
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "fresh-9",
+          [
+           "h",
+           [
+            "h",
+            "fresh-8"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "pk",
+       "fresh-3"
+      ]
+     ],
+     [
+      "sign",
+      [
+       "pair",
+       "'Bob'",
+       [
+        "pair",
+        [
+         "h",
+         "fresh-8"
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "fresh-9",
+          [
+           "h",
+           [
+            "h",
+            "fresh-8"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      "fresh-2"
+     ]
+    ]
+   ],
+   [
+    "!AlicePK",
+    [
+     "pk",
+     "fresh-2"
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "S2_Join",
+    "'Bob'",
+    [
+     "pair",
+     "'Bob'",
+     [
+      "pair",
+      [
+       "h",
+       "fresh-8"
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "fresh-9",
+        [
+         "h",
+         [
+          "h",
+          "fresh-8"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "Eq",
+    "true",
+    "true"
+   ]
+  ],
+  "results": [
+   [
+    "Bob_S2",
+    [
+     "pair",
+     "'Bob'",
+     [
+      "pair",
+      [
+       "h",
+       "fresh-8"
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "fresh-9",
+        [
+         "h",
+         [
+          "h",
+          "fresh-8"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": [
+   {
+    "out_step": 10,
+    "projection": [],
+    "value": [
+     "pair",
+     [
+      "aenc",
+      [
+       "pair",
+       "'Bob'",
+       [
+        "pair",
+        [
+         "h",
+         "fresh-8"
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "fresh-9",
+          [
+           "h",
+           [
+            "h",
+            "fresh-8"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "pk",
+       "fresh-3"
+      ]
+     ],
+     [
+      "sign",
+      [
+       "pair",
+       "'Bob'",
+       [
+        "pair",
+        [
+         "h",
+         "fresh-8"
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "fresh-9",
+          [
+           "h",
+           [
+            "h",
+            "fresh-8"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      "fresh-2"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "rule": "S3_Bob_update",
+  "substitution": {
+   "ps_x_old": [
+    "h",
+    "fresh-8"
+   ],
+   "joiner": [
+    "h",
+    [
+     "pair",
+     "fresh-9",
+     [
+      "h",
+      [
+       "h",
+       "fresh-8"
+      ]
+     ]
+    ]
+   ],
+   "~ps_b": "fresh-10"
+  },
+  "premises": [
+   [
+    "Bob_S2",
+    [
+     "pair",
+     "'Bob'",
+     [
+      "pair",
+      [
+       "h",
+       "fresh-8"
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "fresh-9",
+        [
+         "h",
+         [
+          "h",
+          "fresh-8"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "Fr",
+    "fresh-10"
+   ]
+  ],
+  "actions": [
+   [
+    "S3_Update",
+    "'Bob'",
+    "fresh-10",
+    [
+     "h",
+     "fresh-10"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Bob_S3",
+    "fresh-10",
+    [
+     "h",
+     "fresh-10"
+    ]
+   ],
+   [
+    "Out",
+    [
+     "pair",
+     "'commit_bob'",
+     [
+      "aenc",
+      [
+       "h",
+       "fresh-10"
+      ],
+      [
+       "pk",
+       [
+        "node_sk",
+        [
+         "h",
+         "fresh-8"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 13,
+  "rule": "S3_Alice_receives_commit",
+  "substitution": {
+   "g": "fresh-7",
+   "ps_a": "fresh-8",
+   "ps_x_old": [
+    "h",
+    "fresh-8"
+   ],
+   "epoch0": "fresh-9",
+   "sk_alice": "fresh-2",
+   "cipher": [
+    "aenc",
+    [
+     "h",
+     "fresh-10"
+    ],
+    [
+     "pk",
+     [
+      "node_sk",
+      [
+       "h",
+       "fresh-8"
+      ]
+     ]
+    ]
+   ]
+  },
+  "premises": [
+   [
+    "Alice_S2",
+    "fresh-7",
+    "fresh-8",
+    [
+     "h",
+     "fresh-8"
+    ],
+    "fresh-9",
+    "fresh-2"
+   ],
+   [
+    "In",
+    [
+     "pair",
+     "'commit_bob'",
+     [
+      "aenc",
+      [
+       "h",
+       "fresh-10"
+      ],
+      [
+       "pk",
+       [
+        "node_sk",
+        [
+         "h",
+         "fresh-8"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "S3_Alice_sync",
+    "fresh-7",
+    [
+     "h",
+     "fresh-10"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Alice_S3",
+    "fresh-7",
+    [
+     "h",
+     "fresh-10"
+    ],
+    "fresh-2"
+   ]
+  ],
+  "public_inputs": [
+   {
+    "out_step": 12,
+    "projection": [],
+    "value": [
+     "pair",
+     "'commit_bob'",
+     [
+      "aenc",
+      [
+       "h",
+       "fresh-10"
+      ],
+      [
+       "pk",
+       [
+        "node_sk",
+        [
+         "h",
+         "fresh-8"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "rule": "S4_Alice_invites_Charlie",
+  "substitution": {
+   "g": "fresh-7",
+   "ps_x_new": [
+    "h",
+    "fresh-10"
+   ],
+   "sk_alice": "fresh-2",
+   "pk_c": [
+    "pk",
+    "fresh-4"
+   ]
+  },
+  "premises": [
+   [
+    "Alice_S3",
+    "fresh-7",
+    [
+     "h",
+     "fresh-10"
+    ],
+    "fresh-2"
+   ],
+   [
+    "!ValidKP",
+    "'Charlie'",
+    [
+     "pk",
+     "fresh-4"
+    ]
+   ],
+   [
+    "In",
+    [
+     "pair",
+     "'kpg_c'",
+     [
+      "pk",
+      "fresh-4"
+     ]
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "S4_Invite",
+    "fresh-7",
+    "'Charlie'"
+   ],
+   [
+    "Welcome_W",
+    "fresh-7",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Alice_S4",
+    "fresh-7",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ],
+   [
+    "!EpochNodeState",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ],
+   [
+    "Out",
+    [
+     "pair",
+     [
+      "aenc",
+      [
+       "pair",
+       "'Charlie'",
+       [
+        "pair",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "'ep3'",
+          [
+           "h",
+           [
+            "h",
+            "fresh-10"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "pk",
+       "fresh-4"
+      ]
+     ],
+     [
+      "sign",
+      [
+       "pair",
+       "'Charlie'",
+       [
+        "pair",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "'ep3'",
+          [
+           "h",
+           [
+            "h",
+            "fresh-10"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      "fresh-2"
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": [
+   {
+    "out_step": 4,
+    "projection": [],
+    "value": [
+     "pair",
+     "'kpg_c'",
+     [
+      "pk",
+      "fresh-4"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "rule": "S4_Charlie_joins",
+  "substitution": {
+   "sk_c": "fresh-4",
+   "pk_c": [
+    "pk",
+    "fresh-4"
+   ],
+   "cipher": [
+    "aenc",
+    [
+     "pair",
+     "'Charlie'",
+     [
+      "pair",
+      [
+       "h",
+       [
+        "h",
+        "fresh-10"
+       ]
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "'ep3'",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "pk",
+     "fresh-4"
+    ]
+   ],
+   "sig": [
+    "sign",
+    [
+     "pair",
+     "'Charlie'",
+     [
+      "pair",
+      [
+       "h",
+       [
+        "h",
+        "fresh-10"
+       ]
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "'ep3'",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    "fresh-2"
+   ],
+   "pk_alice": [
+    "pk",
+    "fresh-2"
+   ]
+  },
+  "premises": [
+   [
+    "!Charlie_KP",
+    "fresh-4",
+    [
+     "pk",
+     "fresh-4"
+    ]
+   ],
+   [
+    "In",
+    [
+     "pair",
+     [
+      "aenc",
+      [
+       "pair",
+       "'Charlie'",
+       [
+        "pair",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "'ep3'",
+          [
+           "h",
+           [
+            "h",
+            "fresh-10"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "pk",
+       "fresh-4"
+      ]
+     ],
+     [
+      "sign",
+      [
+       "pair",
+       "'Charlie'",
+       [
+        "pair",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "'ep3'",
+          [
+           "h",
+           [
+            "h",
+            "fresh-10"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      "fresh-2"
+     ]
+    ]
+   ],
+   [
+    "!AlicePK",
+    [
+     "pk",
+     "fresh-2"
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "S4_Join",
+    "'Charlie'",
+    [
+     "pair",
+     "'Charlie'",
+     [
+      "pair",
+      [
+       "h",
+       [
+        "h",
+        "fresh-10"
+       ]
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "'ep3'",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "Eq",
+    "true",
+    "true"
+   ]
+  ],
+  "results": [
+   [
+    "Charlie_S4",
+    [
+     "pair",
+     "'Charlie'",
+     [
+      "pair",
+      [
+       "h",
+       [
+        "h",
+        "fresh-10"
+       ]
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "'ep3'",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": [
+   {
+    "out_step": 14,
+    "projection": [],
+    "value": [
+     "pair",
+     [
+      "aenc",
+      [
+       "pair",
+       "'Charlie'",
+       [
+        "pair",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "'ep3'",
+          [
+           "h",
+           [
+            "h",
+            "fresh-10"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "pk",
+       "fresh-4"
+      ]
+     ],
+     [
+      "sign",
+      [
+       "pair",
+       "'Charlie'",
+       [
+        "pair",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ],
+        [
+         "h",
+         [
+          "pair",
+          "'ep3'",
+          [
+           "h",
+           [
+            "h",
+            "fresh-10"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ],
+      "fresh-2"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "rule": "S4_Bob_syncs",
+  "substitution": {
+   "ps_b": "fresh-10",
+   "ps_x_new": [
+    "h",
+    "fresh-10"
+   ]
+  },
+  "premises": [
+   [
+    "Bob_S3",
+    "fresh-10",
+    [
+     "h",
+     "fresh-10"
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "S4_Bob_syncW",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Bob_S4",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 17,
+  "rule": "Reveal_NodeState",
+  "substitution": {
+   "ps_w": [
+    "h",
+    [
+     "h",
+     "fresh-10"
+    ]
+   ]
+  },
+  "premises": [
+   [
+    "!EpochNodeState",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "RevealNode",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Out",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 18,
+  "rule": "S5_Charlie_update",
+  "substitution": {
+   "ps_w_old": [
+    "h",
+    [
+     "h",
+     "fresh-10"
+    ]
+   ],
+   "joiner": [
+    "h",
+    [
+     "pair",
+     "'ep3'",
+     [
+      "h",
+      [
+       "h",
+       "fresh-10"
+      ]
+     ]
+    ]
+   ],
+   "pk_ra": [
+    "pk",
+    "fresh-5"
+   ],
+   "pk_rb": [
+    "pk",
+    "fresh-6"
+   ],
+   "~ps_c": "fresh-11"
+  },
+  "premises": [
+   [
+    "Charlie_S4",
+    [
+     "pair",
+     "'Charlie'",
+     [
+      "pair",
+      [
+       "h",
+       [
+        "h",
+        "fresh-10"
+       ]
+      ],
+      [
+       "h",
+       [
+        "pair",
+        "'ep3'",
+        [
+         "h",
+         [
+          "h",
+          "fresh-10"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "!ResolutionPK",
+    "'Alice'",
+    [
+     "pk",
+     "fresh-5"
+    ]
+   ],
+   [
+    "!ResolutionPK",
+    "'Bob'",
+    [
+     "pk",
+     "fresh-6"
+    ]
+   ],
+   [
+    "Fr",
+    "fresh-11"
+   ]
+  ],
+  "actions": [
+   [
+    "S5_Update",
+    "'Charlie'",
+    "fresh-11",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ],
+   [
+    "FS_Update",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ],
+    [
+     "h",
+     "fresh-11"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Charlie_S5",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ],
+   [
+    "!EpochNodeState",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ],
+   [
+    "Out",
+    [
+     "pair",
+     "'commit_charlie_v2'",
+     [
+      "pair",
+      [
+       "pk",
+       [
+        "node_sk",
+        [
+         "h",
+         "fresh-11"
+        ]
+       ]
+      ],
+      [
+       "pair",
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-5"
+        ]
+       ],
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-6"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 19,
+  "rule": "S5_Alice_sync",
+  "substitution": {
+   "g": "fresh-7",
+   "ps_w_old": [
+    "h",
+    [
+     "h",
+     "fresh-10"
+    ]
+   ],
+   "sk_ra": "fresh-5",
+   "pk_ra": [
+    "pk",
+    "fresh-5"
+   ],
+   "pk_w_new": [
+    "pk",
+    [
+     "node_sk",
+     [
+      "h",
+      "fresh-11"
+     ]
+    ]
+   ],
+   "ct_a": [
+    "aenc",
+    [
+     "h",
+     "fresh-11"
+    ],
+    [
+     "pk",
+     "fresh-5"
+    ]
+   ],
+   "ct_b": [
+    "aenc",
+    [
+     "h",
+     "fresh-11"
+    ],
+    [
+     "pk",
+     "fresh-6"
+    ]
+   ]
+  },
+  "premises": [
+   [
+    "Alice_S4",
+    "fresh-7",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ],
+   [
+    "!ResolutionKey",
+    "'Alice'",
+    "fresh-5",
+    [
+     "pk",
+     "fresh-5"
+    ]
+   ],
+   [
+    "In",
+    [
+     "pair",
+     "'commit_charlie_v2'",
+     [
+      "pair",
+      [
+       "pk",
+       [
+        "node_sk",
+        [
+         "h",
+         "fresh-11"
+        ]
+       ]
+      ],
+      [
+       "pair",
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-5"
+        ]
+       ],
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-6"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "Eq",
+    [
+     "pk",
+     [
+      "node_sk",
+      [
+       "h",
+       "fresh-11"
+      ]
+     ]
+    ],
+    [
+     "pk",
+     [
+      "node_sk",
+      [
+       "h",
+       "fresh-11"
+      ]
+     ]
+    ]
+   ],
+   [
+    "S5_Alice_syncW",
+    "fresh-7",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Alice_S5",
+    "fresh-7",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ]
+  ],
+  "public_inputs": [
+   {
+    "out_step": 18,
+    "projection": [],
+    "value": [
+     "pair",
+     "'commit_charlie_v2'",
+     [
+      "pair",
+      [
+       "pk",
+       [
+        "node_sk",
+        [
+         "h",
+         "fresh-11"
+        ]
+       ]
+      ],
+      [
+       "pair",
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-5"
+        ]
+       ],
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-6"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "rule": "S5_Bob_sync",
+  "substitution": {
+   "ps_w_old": [
+    "h",
+    [
+     "h",
+     "fresh-10"
+    ]
+   ],
+   "sk_rb": "fresh-6",
+   "pk_rb": [
+    "pk",
+    "fresh-6"
+   ],
+   "pk_w_new": [
+    "pk",
+    [
+     "node_sk",
+     [
+      "h",
+      "fresh-11"
+     ]
+    ]
+   ],
+   "ct_a": [
+    "aenc",
+    [
+     "h",
+     "fresh-11"
+    ],
+    [
+     "pk",
+     "fresh-5"
+    ]
+   ],
+   "ct_b": [
+    "aenc",
+    [
+     "h",
+     "fresh-11"
+    ],
+    [
+     "pk",
+     "fresh-6"
+    ]
+   ]
+  },
+  "premises": [
+   [
+    "Bob_S4",
+    [
+     "h",
+     [
+      "h",
+      "fresh-10"
+     ]
+    ]
+   ],
+   [
+    "!ResolutionKey",
+    "'Bob'",
+    "fresh-6",
+    [
+     "pk",
+     "fresh-6"
+    ]
+   ],
+   [
+    "In",
+    [
+     "pair",
+     "'commit_charlie_v2'",
+     [
+      "pair",
+      [
+       "pk",
+       [
+        "node_sk",
+        [
+         "h",
+         "fresh-11"
+        ]
+       ]
+      ],
+      [
+       "pair",
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-5"
+        ]
+       ],
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-6"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "actions": [
+   [
+    "Eq",
+    [
+     "pk",
+     [
+      "node_sk",
+      [
+       "h",
+       "fresh-11"
+      ]
+     ]
+    ],
+    [
+     "pk",
+     [
+      "node_sk",
+      [
+       "h",
+       "fresh-11"
+      ]
+     ]
+    ]
+   ],
+   [
+    "S5_Bob_syncW",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Bob_S5",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ]
+  ],
+  "public_inputs": [
+   {
+    "out_step": 18,
+    "projection": [],
+    "value": [
+     "pair",
+     "'commit_charlie_v2'",
+     [
+      "pair",
+      [
+       "pk",
+       [
+        "node_sk",
+        [
+         "h",
+         "fresh-11"
+        ]
+       ]
+      ],
+      [
+       "pair",
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-5"
+        ]
+       ],
+       [
+        "aenc",
+        [
+         "h",
+         "fresh-11"
+        ],
+        [
+         "pk",
+         "fresh-6"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "rule": "RAG_Distribute",
+  "substitution": {
+   "ps": [
+    "h",
+    "fresh-11"
+   ],
+   "~r": "fresh-12",
+   "~x": "fresh-13",
+   "~y": "fresh-14"
+  },
+  "premises": [
+   [
+    "Charlie_S5",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ],
+   [
+    "Fr",
+    "fresh-12"
+   ],
+   [
+    "Fr",
+    "fresh-13"
+   ],
+   [
+    "Fr",
+    "fresh-14"
+   ]
+  ],
+  "actions": [
+   [
+    "Searched",
+    "fresh-12",
+    "'reader'"
+   ],
+   [
+    "RagPayload",
+    "fresh-12",
+    "fresh-13",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ],
+   [
+    "RagPayload",
+    "fresh-12",
+    "fresh-14",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ]
+  ],
+  "results": [
+   [
+    "Policy",
+    "fresh-12",
+    "'AB'",
+    "'up'"
+   ],
+   [
+    "!Issued",
+    "fresh-12",
+    [
+     "h",
+     "fresh-11"
+    ],
+    "fresh-13",
+    "fresh-14"
+   ],
+   [
+    "Out",
+    [
+     "pair",
+     "fresh-12",
+     [
+      "aenc",
+      [
+       "pair",
+       "'rag'",
+       [
+        "pair",
+        "fresh-12",
+        [
+         "pair",
+         "fresh-13",
+         "fresh-14"
+        ]
+       ]
+      ],
+      [
+       "pk",
+       [
+        "node_sk",
+        [
+         "h",
+         "fresh-11"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 22,
+  "rule": "RAG_Decode_W1",
+  "substitution": {
+   "g": "fresh-7",
+   "ps": [
+    "h",
+    "fresh-11"
+   ],
+   "cipher": [
+    "aenc",
+    [
+     "pair",
+     "'rag'",
+     [
+      "pair",
+      "fresh-12",
+      [
+       "pair",
+       "fresh-13",
+       "fresh-14"
+      ]
+     ]
+    ],
+    [
+     "pk",
+     [
+      "node_sk",
+      [
+       "h",
+       "fresh-11"
+      ]
+     ]
+    ]
+   ]
+  },
+  "premises": [
+   [
+    "Alice_S5",
+    "fresh-7",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ],
+   [
+    "In",
+    [
+     "aenc",
+     [
+      "pair",
+      "'rag'",
+      [
+       "pair",
+       "fresh-12",
+       [
+        "pair",
+        "fresh-13",
+        "fresh-14"
+       ]
+      ]
+     ],
+     [
+      "pk",
+      [
+       "node_sk",
+       [
+        "h",
+        "fresh-11"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "actions": [],
+  "results": [
+   [
+    "Decoded",
+    "'W1'",
+    [
+     "h",
+     "fresh-11"
+    ],
+    [
+     "pair",
+     "'rag'",
+     [
+      "pair",
+      "fresh-12",
+      [
+       "pair",
+       "fresh-13",
+       "fresh-14"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": [
+   {
+    "out_step": 21,
+    "projection": [
+     2
+    ],
+    "value": [
+     "aenc",
+     [
+      "pair",
+      "'rag'",
+      [
+       "pair",
+       "fresh-12",
+       [
+        "pair",
+        "fresh-13",
+        "fresh-14"
+       ]
+      ]
+     ],
+     [
+      "pk",
+      [
+       "node_sk",
+       [
+        "h",
+        "fresh-11"
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "rule": "RAG_Decode_W2",
+  "substitution": {
+   "ps": [
+    "h",
+    "fresh-11"
+   ],
+   "cipher": [
+    "aenc",
+    [
+     "pair",
+     "'rag'",
+     [
+      "pair",
+      "fresh-12",
+      [
+       "pair",
+       "fresh-13",
+       "fresh-14"
+      ]
+     ]
+    ],
+    [
+     "pk",
+     [
+      "node_sk",
+      [
+       "h",
+       "fresh-11"
+      ]
+     ]
+    ]
+   ]
+  },
+  "premises": [
+   [
+    "Bob_S5",
+    [
+     "h",
+     "fresh-11"
+    ]
+   ],
+   [
+    "In",
+    [
+     "aenc",
+     [
+      "pair",
+      "'rag'",
+      [
+       "pair",
+       "fresh-12",
+       [
+        "pair",
+        "fresh-13",
+        "fresh-14"
+       ]
+      ]
+     ],
+     [
+      "pk",
+      [
+       "node_sk",
+       [
+        "h",
+        "fresh-11"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "actions": [],
+  "results": [
+   [
+    "Decoded",
+    "'W2'",
+    [
+     "h",
+     "fresh-11"
+    ],
+    [
+     "pair",
+     "'rag'",
+     [
+      "pair",
+      "fresh-12",
+      [
+       "pair",
+       "fresh-13",
+       "fresh-14"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "public_inputs": [
+   {
+    "out_step": 21,
+    "projection": [
+     2
+    ],
+    "value": [
+     "aenc",
+     [
+      "pair",
+      "'rag'",
+      [
+       "pair",
+       "fresh-12",
+       [
+        "pair",
+        "fresh-13",
+        "fresh-14"
+       ]
+      ]
+     ],
+     [
+      "pk",
+      [
+       "node_sk",
+       [
+        "h",
+        "fresh-11"
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "rule": "RAG_Store",
+  "substitution": {
+   "w": "'W1'",
+   "ps": [
+    "h",
+    "fresh-11"
+   ],
+   "r": "fresh-12",
+   "x": "fresh-13",
+   "y": "fresh-14"
+  },
+  "premises": [
+   [
+    "Decoded",
+    "'W1'",
+    [
+     "h",
+     "fresh-11"
+    ],
+    [
+     "pair",
+     "'rag'",
+     [
+      "pair",
+      "fresh-12",
+      [
+       "pair",
+       "fresh-13",
+       "fresh-14"
+      ]
+     ]
+    ]
+   ],
+   [
+    "!Issued",
+    "fresh-12",
+    [
+     "h",
+     "fresh-11"
+    ],
+    "fresh-13",
+    "fresh-14"
+   ]
+  ],
+  "actions": [
+   [
+    "Stored",
+    "fresh-12",
+    "'W1'"
+   ]
+  ],
+  "results": [
+   [
+    "Cached",
+    "fresh-12",
+    "'W1'"
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 25,
+  "rule": "RAG_Store",
+  "substitution": {
+   "w": "'W2'",
+   "ps": [
+    "h",
+    "fresh-11"
+   ],
+   "r": "fresh-12",
+   "x": "fresh-13",
+   "y": "fresh-14"
+  },
+  "premises": [
+   [
+    "Decoded",
+    "'W2'",
+    [
+     "h",
+     "fresh-11"
+    ],
+    [
+     "pair",
+     "'rag'",
+     [
+      "pair",
+      "fresh-12",
+      [
+       "pair",
+       "fresh-13",
+       "fresh-14"
+      ]
+     ]
+    ]
+   ],
+   [
+    "!Issued",
+    "fresh-12",
+    [
+     "h",
+     "fresh-11"
+    ],
+    "fresh-13",
+    "fresh-14"
+   ]
+  ],
+  "actions": [
+   [
+    "Stored",
+    "fresh-12",
+    "'W2'"
+   ]
+  ],
+  "results": [
+   [
+    "Cached",
+    "fresh-12",
+    "'W2'"
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 26,
+  "rule": "Use_AB_up",
+  "substitution": {
+   "w": "'W1'",
+   "r": "fresh-12"
+  },
+  "premises": [
+   [
+    "Cached",
+    "fresh-12",
+    "'W1'"
+   ],
+   [
+    "Policy",
+    "fresh-12",
+    "'AB'",
+    "'up'"
+   ]
+  ],
+  "actions": [
+   [
+    "Input",
+    "fresh-12",
+    "'reader'",
+    "'A'",
+    "'W1'"
+   ],
+   [
+    "Input",
+    "fresh-12",
+    "'reader'",
+    "'B'",
+    "'W1'"
+   ],
+   [
+    "GeneratorCalled",
+    "fresh-12",
+    "'W1'"
+   ]
+  ],
+  "results": [
+   [
+    "Policy",
+    "fresh-12",
+    "'AB'",
+    "'up'"
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 27,
+  "rule": "RevokeA",
+  "substitution": {
+   "r": "fresh-12"
+  },
+  "premises": [
+   [
+    "Policy",
+    "fresh-12",
+    "'AB'",
+    "'up'"
+   ]
+  ],
+  "actions": [
+   [
+    "Revoked",
+    "fresh-12",
+    "'reader'",
+    "'A'"
+   ]
+  ],
+  "results": [
+   [
+    "Policy",
+    "fresh-12",
+    "'B'",
+    "'up'"
+   ]
+  ],
+  "public_inputs": []
+ },
+ {
+  "i": 28,
+  "rule": "Use_B_up",
+  "substitution": {
+   "w": "'W2'",
+   "r": "fresh-12"
+  },
+  "premises": [
+   [
+    "Cached",
+    "fresh-12",
+    "'W2'"
+   ],
+   [
+    "Policy",
+    "fresh-12",
+    "'B'",
+    "'up'"
+   ]
+  ],
+  "actions": [
+   [
+    "Input",
+    "fresh-12",
+    "'reader'",
+    "'B'",
+    "'W2'"
+   ],
+   [
+    "GeneratorCalled",
+    "fresh-12",
+    "'W2'"
+   ]
+  ],
+  "results": [
+   [
+    "Policy",
+    "fresh-12",
+    "'B'",
+    "'up'"
+   ]
+  ],
+  "public_inputs": []
+ }
+]

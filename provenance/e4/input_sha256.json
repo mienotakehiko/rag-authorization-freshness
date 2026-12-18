@@ -1,0 +1,18 @@
+{
+  "base/combined_A.spthy": "0b43eabec578d12097deb7b0a9c5d79d28a13bc4dd9d44df4f7ba44ce313f4dc",
+  "base/combined_B.spthy": "b872896104a6f25b8dd019673ce40dc7255556701f8f9df0e05954a5b0b63ccd",
+  "jobs.json": "1b705d84026498628b45134e23ffc29825f5f6cd41d0c16fd3c994efd7cf4693",
+  "models/q_split.spthy": "2d7d4e59cc6c3e9a3967078ae79d24e138bc02301cff3057fd3b4e326f505341",
+  "models/replay_A_between.spthy": "1795188d18cd5696dd2b9e3b2373ab5776022ea2697b610a4799b173481e5b09",
+  "models/replay_A_offline.spthy": "21e1d17d9006fa3bb55f86cb6f84e44668eeafe8e24da8d7b7e3cd6aa464580b",
+  "models/replay_B_between.spthy": "41cf5efbaad2719d2a88890811b68847118e0e0afe0fa6ef7be2e041c89839eb",
+  "models/replay_B_offline.spthy": "9deb303b6f5e2f945d2e7192a2875072b9703619b78572914805b09b083086b5",
+  "reference/README_E4.txt": "df195e924f3cea94c291c20d8a0043a2bfaf4cf0cc513cf9d143271a8cab70ba",
+  "reference/replay_reference.py": "e20e92da9b9cbb16e7c220bc191753a43d10dc05363da74b774833e90d016781",
+  "reference/sources.json": "080cbca006632c9d9a239a7f7343d4c175e9143f998d7f29f44a1de316a43131",
+  "reference/trace_A_between.json": "78e51c9ac1ba5755bb8f164514ed9b4564967dffcfe979deed1a1e87517b6e7f",
+  "reference/trace_A_offline.json": "8bd0f66b7be4f64a761be87e42c2604dcad4aa2862748dcbdc0c4417b9353cb5",
+  "reference/trace_B_between.json": "a4c99125cf0c4722ffaa978e710662f1f90914f6da226606ac74a30b5ff93fc6",
+  "reference/trace_B_offline.json": "d78a6b335dddaa5ffabcba1f5e82dfceaef54d749dcb303b2ed65e1644d72c27",
+  "verify_inputs.py": "8fd2c8255fc11cb987bd4e857b5075f70b2f865d2a2ad1ce18813cf9f9ac6225"
+}

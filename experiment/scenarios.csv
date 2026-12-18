@@ -1,0 +1,7 @@
+case,change,when,A_W1,A_W2,B_W1,B_W2
+normal,none,never,AB,AB,AB,AB
+revoke_A_before,A,before,AB,AB,B,B
+revoke_B_before,B,before,AB,AB,A,A
+revoke_A_after,A,after,AB,AB,AB,AB
+policy_down,down,before,AB,AB,-,-
+between_workers,A,between,AB,AB,AB,B

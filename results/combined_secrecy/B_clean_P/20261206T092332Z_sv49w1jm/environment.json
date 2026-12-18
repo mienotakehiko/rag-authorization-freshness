@@ -1,0 +1,29 @@
+{
+  "group": "single",
+  "job": "B_clean_P",
+  "start_utc": "2026-12-06T09:23:32.125695+00:00",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "model": "models/combined_B.spthy",
+  "model_sha256": "b872896104a6f25b8dd019673ce40dc7255556701f8f9df0e05954a5b0b63ccd",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/mieno/springer-book2026-2/rag_9HBJae/rag_mls_candidate1/runs/followup_dec06/jobs/B_clean_P/20261206T092332Z_sv49w1jm/time.txt",
+    "timeout",
+    "-k",
+    "30s",
+    "900s",
+    "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+    "--quit-on-warning",
+    "--prove=P_new_payload",
+    "/home/mieno/springer-book2026-2/rag_9HBJae/rag_mls_candidate1/models/combined_B.spthy"
+  ],
+  "budget_s": 900,
+  "tamarin": "/home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean",
+  "tamarin_sha256": "39cfd71ce7cd9028badbcf22729c807a78040ebc9665207d52f140994bf596a0",
+  "maude": "/home/linuxbrew/.linuxbrew/bin/maude",
+  "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+  "GHCRTS": "",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [GCC 13.3.0]"
+}

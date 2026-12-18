@@ -1,0 +1,23 @@
+	Command being timed: "timeout -k 30s 900s /home/mieno/tamarin-clean-1.12.0/bin/tamarin-prover-1.12.0-clean --quit-on-warning --prove=P_premise_only /home/mieno/springer-book2026-2/rag_9HBJae/rag_mls_candidate1/runs/followup_dec06/models/premise_B.spthy"
+	User time (seconds): 18.71
+	System time (seconds): 2.75
+	Percent of CPU this job got: 236%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 407740
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 100890
+	Voluntary context switches: 170299
+	Involuntary context switches: 124
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

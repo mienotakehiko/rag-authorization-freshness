@@ -1,0 +1,27 @@
+{
+  "start_utc": "2026-12-06T02:33:32.906695+00:00",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "tools": {
+    "tamarin": "/home/mieno/.local/bin/tamarin-prover-1.12.0",
+    "maude": "/home/linuxbrew/.linuxbrew/bin/maude",
+    "timeout": "/usr/bin/timeout"
+  },
+  "budget_seconds": 180,
+  "phase": "q",
+  "argv": [
+    "prove.py",
+    "q",
+    "runs/symbolic"
+  ],
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [GCC 13.3.0]",
+  "models": {
+    "q_A.spthy": "8adbbd51b773511bec582a82e307ee6e2d16096f56b07753aebfb55d8ba9e3dd",
+    "q_B.spthy": "2a9b1c4e23042429a82224a30d867df06435076fe5e27c6c22cecc6c3a5427d2"
+  },
+  "runner_sha256": "cab58fa4054e85729054da78197a9746be408ec02cc6a3afd1b9b3f4a7b5e17f",
+  "tool_sha256": {
+    "tamarin": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9",
+    "maude": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+    "timeout": "12690a043dfd555a6c14ccc1564f5649c18f1762c0d6ff66729948130898ec52"
+  }
+}

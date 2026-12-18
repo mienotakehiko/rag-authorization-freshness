@@ -1,0 +1,36 @@
+job	family	theory	tamarin_args	budget_s	expect_status	expect	ref_wall_s	ref_maxrss_gb
+ratchet_tree_full	ratchet_tree	theories/ratchet_tree/mls_ratchet_tree_semantic_final.spthy	--prove	3600	MATCH	exec_normal_flow_alice_recv:exists-trace:verified:22;exec_normal_flow_bob_recv:exists-trace:verified:18;L1_baseline_secrecy:all-traces:verified:52;exec_fs_current_compromise:exists-trace:verified:14;L2_forward_secrecy:all-traces:verified:1347;L2_same_epoch_reveal_control:all-traces:falsified:12;exec_pcs_healing:exists-trace:verified:30;L3_post_compromise_security:all-traces:verified:4336;L3_healed_epoch_reveal_control:all-traces:falsified:30	476.26	11.53
+ratchet_tree_L2	ratchet_tree	theories/ratchet_tree/mls_ratchet_tree_semantic_final.spthy	--prove=L2_forward_secrecy	3600	MATCH	L2_forward_secrecy:all-traces:verified:1347	54.741	0.92
+ratchet_tree_L3	ratchet_tree	theories/ratchet_tree/mls_ratchet_tree_semantic_final.spthy	--prove=L3_post_compromise_security	3600	MATCH	L3_post_compromise_security:all-traces:verified:4336	212.161	4.62
+earlier_stage1	ratchet_tree_earlier	theories/ratchet_tree/earlier_versions/stage1_private_kdf.spthy	--prove=L1_baseline_secrecy	3600	MATCH	L1_baseline_secrecy:all-traces:verified:3	0.61	0.08
+earlier_stage1c	ratchet_tree_earlier	theories/ratchet_tree/earlier_versions/stage1c_public_kdf_control.spthy	--prove=L1_baseline_secrecy	3600	MATCH	L1_baseline_secrecy:all-traces:falsified:10	50.65	2.55
+earlier_stage2	ratchet_tree_earlier	theories/ratchet_tree/earlier_versions/stage2_private_fs.spthy	--prove=L2_forward_secrecy	3600	MATCH	L2_forward_secrecy:all-traces:verified:18	1.17	0.1
+earlier_stage3	ratchet_tree_earlier	theories/ratchet_tree/earlier_versions/stage3_private_pcs.spthy	--prove=L3_post_compromise_security	3600	MATCH	L3_post_compromise_security:all-traces:verified:18	1.342	0.1
+earlier_stage4_p1	ratchet_tree_earlier	theories/ratchet_tree/earlier_versions/stage4_p1_public_unauth_kp.spthy	--prove=L1_baseline_secrecy	3600	MATCH	L1_baseline_secrecy:all-traces:falsified:16	1.4	0.11
+earlier_stage4_p2	ratchet_tree_earlier	theories/ratchet_tree/earlier_versions/stage4_p2_public_valid_kp.spthy	--prove=L1_baseline_secrecy	3600	MATCH	L1_baseline_secrecy:all-traces:verified:244	5.31	0.18
+earlier_stage5	ratchet_tree_earlier	theories/ratchet_tree/earlier_versions/stage5_public_fs.spthy	--prove=L2_forward_secrecy	3600	MATCH	L2_forward_secrecy:all-traces:verified:1686	52.94	1.02
+earlier_stage6_v1	ratchet_tree_earlier	theories/ratchet_tree/earlier_versions/stage6_v1_simplified_pcs.spthy	--prove=L3_post_compromise_security	3600	MATCH	L3_post_compromise_security:all-traces:falsified:17	11.25	0.45
+atomic_fresh	authorization_only	theories/authorization_only/q_B.spthy	--quit-on-warning --prove=Q_fresh	180	MATCH	Q_fresh:all-traces:verified:210	1.254	0.08
+atomic_normal	authorization_only	theories/authorization_only/q_B.spthy	--quit-on-warning --prove=normal_both	180	MATCH	normal_both:exists-trace:verified:12	0.455	0.06
+split_available	authorization_only	theories/authorization_only/q_split.spthy	--quit-on-warning --prove=Q_available	180	MATCH	Q_available:all-traces:falsified:8	0.595	0.08
+split_fresh	authorization_only	theories/authorization_only/q_split.spthy	--quit-on-warning --prove=Q_fresh	180	MATCH	Q_fresh:all-traces:falsified:8	0.474	0.06
+split_interval	authorization_only	theories/authorization_only/q_split.spthy	--quit-on-warning --prove=E1_interval	180	MATCH	E1_interval:exists-trace:verified:11	0.454	0.06
+split_normal	authorization_only	theories/authorization_only/q_split.spthy	--quit-on-warning --prove=normal_both	180	MATCH	normal_both:exists-trace:verified:12	0.474	0.06
+A_clean_P	combined_secrecy	theories/combined/combined_A.spthy	--quit-on-warning --prove=P_new_payload	900	MATCH	P_new_payload:all-traces:verified:6254	387.666	7.57
+A_clean_control	combined_secrecy	theories/combined/combined_A.spthy	--quit-on-warning --prove=P_reveal_control	900	MATCH	P_reveal_control:all-traces:falsified:31	427.671	5.22
+B_Q_available_S	combined_direct	theories/combined/combined_B.spthy	--quit-on-warning --heuristic=S --prove=Q_available	900	TIMEOUT		901.092	50.01
+B_Q_fresh_S	combined_direct	theories/combined/combined_B.spthy	--quit-on-warning --heuristic=S --prove=Q_fresh	900	TIMEOUT		900.361	18.4
+A_normal_guided	combined_guided	theories/guided/guided_A.spthy	--quit-on-warning --heuristic=S --prove=P_path_both_guided	900	TIMEOUT		900.177	8.55
+A_revoked_guided	combined_guided	theories/guided/guided_A.spthy	--quit-on-warning --heuristic=S --prove=healed_cached_revoke_guided	900	TIMEOUT		900.293	10.35
+B_normal_guided	combined_guided	theories/guided/guided_B.spthy	--quit-on-warning --heuristic=S --prove=P_path_both_guided	900	TIMEOUT		900.213	9.49
+B_revoked_guided	combined_guided	theories/guided/guided_B.spthy	--quit-on-warning --heuristic=S --prove=healed_cached_revoke_guided	900	TIMEOUT		900.17	6.64
+B_Q_available_induct	combined_invariants	theories/invariants/B_induct_Q_available.spthy	--quit-on-warning --heuristic=S --prove	1800	MATCH	E2_down:all-traces:verified:1526;Q_available:all-traces:verified:54	45.97	3.33
+B_Q_fresh_induct	combined_invariants	theories/invariants/B_induct_Q_fresh.spthy	--quit-on-warning --heuristic=S --prove	1800	MATCH	E2_removed_A:all-traces:verified:414;E2_removed_B:all-traces:verified:414;Q_fresh:all-traces:verified:22	21.532	1.92
+A_between	combined_replay	theories/replay/replay_A_between.spthy	--quit-on-warning --derivcheck-timeout=60 --heuristic=S --prove=between_workers_replay	900	MATCH	between_workers_replay:exists-trace:verified:41	109.727	6.99
+A_normal	combined_replay	theories/replay/replay_A_normal.spthy	--quit-on-warning --derivcheck-timeout=60 --heuristic=S --prove=P_path_both_replay	900	MATCH	P_path_both_replay:exists-trace:verified:40	95.742	7.24
+A_offline	combined_replay	theories/replay/replay_A_offline.spthy	--quit-on-warning --derivcheck-timeout=60 --heuristic=S --prove=offline_call_replay	900	MATCH	offline_call_replay:exists-trace:verified:40	116.406	6.91
+A_revoked	combined_replay	theories/replay/replay_A_revoked.spthy	--quit-on-warning --derivcheck-timeout=60 --heuristic=S --prove=healed_cached_revoke_replay	900	MATCH	healed_cached_revoke_replay:exists-trace:verified:40	106.017	6.73
+B_between	combined_replay	theories/replay/replay_B_between.spthy	--quit-on-warning --derivcheck-timeout=60 --heuristic=S --prove=between_workers_replay	900	MATCH	between_workers_replay:exists-trace:verified:40	107.254	6.95
+B_normal	combined_replay	theories/replay/replay_B_normal.spthy	--quit-on-warning --derivcheck-timeout=60 --heuristic=S --prove=P_path_both_replay	900	MATCH	P_path_both_replay:exists-trace:verified:40	89.641	6.55
+B_offline	combined_replay	theories/replay/replay_B_offline.spthy	--quit-on-warning --derivcheck-timeout=60 --heuristic=S --prove=offline_reject_replay	900	MATCH	offline_reject_replay:exists-trace:verified:40	103.948	6.87
+B_revoked	combined_replay	theories/replay/replay_B_revoked.spthy	--quit-on-warning --derivcheck-timeout=60 --heuristic=S --prove=healed_cached_revoke_replay	900	MATCH	healed_cached_revoke_replay:exists-trace:verified:40	116.711	6.82

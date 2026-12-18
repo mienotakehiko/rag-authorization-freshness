@@ -1,0 +1,3544 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory RAG_Composed_B] Theory loaded
+[Theory RAG_Composed_B] Theory translated
+[Theory RAG_Composed_B] Derivation checks started
+[Theory RAG_Composed_B] Derivation checks ended
+[Theory RAG_Composed_B] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+Simplifier iteration 11:
+
+The reduction-rules for unique (linear) edges (DG2 and DG3)
+were applied to the following constraint system.
+
+  nodes:
+    #i: instance (modulo AC) RevokeA:
+           [ Policy( ~r, 'AB', 'up' ) ]
+          --[ Revoked( ~r, 'reader', 'A' ) ]->
+           [ Policy( ~r, 'B', 'up' ) ]
+    #j: instance (modulo AC) Use_AB_up:
+           [ Cached( ~r, 'W2' ), Policy( ~r, 'AB', 'up' ) ]
+          --[
+          Input( ~r, 'reader', 'A', 'W2' ), Input( ~r, 'reader', 'B', 'W2' ),
+          GeneratorCalled( ~r, 'W2' )
+          ]->
+           [ Policy( ~r, 'AB', 'up' ) ]
+    #vf: instance (modulo AC) isend:
+            [ !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) ]
+           --[ K( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) ]->
+            [ In( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) ]
+    #vk: instance (modulo AC) coerce:
+            [
+            !KD( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      ~sk_alice)
+            )
+            ]
+           --[
+           !KU( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                      h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                     ~sk_alice)
+           )
+           ]->
+            [
+            !KU( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      ~sk_alice)
+            )
+            ]
+    #vl: instance (modulo AC) irecv:
+            [
+            Out( <
+                  aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       pk(~sk_c)), 
+                  sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       ~sk_alice)
+                 >
+            )
+            ]
+           -->
+            [
+            !KD( <
+                  aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       pk(~sk_c)), 
+                  sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       ~sk_alice)
+                 >
+            )
+            ]
+    #vf.1: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~r ) ]
+    #vk.1: instance (modulo AC) coerce:
+              [
+              !KD( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        ~sk_alice.1)
+              )
+              ]
+             --[
+             !KU( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                       ~sk_alice.1)
+             )
+             ]->
+              [
+              !KU( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        ~sk_alice.1)
+              )
+              ]
+    #vl.1: instance (modulo AC) irecv:
+              [
+              Out( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+              )
+              ]
+             -->
+              [
+              !KD( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+              )
+              ]
+    #vr.1: instance (modulo AC) RAG_Store:
+              [
+              Decoded( 'W2', h(~ps_c), <'rag', ~r, ~x, ~y> ),
+              !Issued( ~r, h(~ps_c), ~x, ~y )
+              ]
+             --[ Stored( ~r, 'W2' ) ]->
+              [ Cached( ~r, 'W2' ) ]
+    #vf.2: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~x ) ]
+    #vr.2: instance (modulo AC) RAG_Decode_W2:
+              [
+              Bob_S5( h(~ps_c) ),
+              In( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) )
+              ]
+             -->
+              [ Decoded( 'W2', h(~ps_c), <'rag', ~r, ~x, ~y> ) ]
+    #vf.3: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~y ) ]
+    #vk.3: instance (modulo AC) coerce:
+              [ !KD( aenc(h(~ps_c), pk(~sk_rb)) ) ]
+             --[ !KU( aenc(h(~ps_c), pk(~sk_rb)) ) ]->
+              [ !KU( aenc(h(~ps_c), pk(~sk_rb)) ) ]
+    #vl.3: instance (modulo AC) irecv:
+              [
+              Out( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                    aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+             -->
+              [
+              !KD( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                    aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+    #vr.3: instance (modulo AC) RAG_Distribute:
+              [ Charlie_S5( h(~ps_c) ), Fr( ~r ), Fr( ~x ), Fr( ~y ) ]
+             --[
+             Searched( ~r, 'reader' ), RagPayload( ~r, ~x, h(~ps_c) ),
+             RagPayload( ~r, ~y, h(~ps_c) )
+             ]->
+              [
+              Policy( ~r, 'AB', 'up' ), !Issued( ~r, h(~ps_c), ~x, ~y ),
+              Out( <~r, aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c))))> )
+              ]
+    #vf.4: instance (modulo AC) isend:
+              [
+              !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                    aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+             --[
+             K( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                 aenc(h(~ps_c), pk(~sk_rb))>
+             )
+             ]->
+              [
+              In( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                   aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+    #vk.4: instance (modulo AC) coerce:
+              [
+              !KD( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c))
+              )
+              ]
+             --[
+             !KU( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       pk(~sk_c))
+             )
+             ]->
+              [
+              !KU( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c))
+              )
+              ]
+    #vr.4: instance (modulo AC) S5_Bob_sync:
+              [
+              Bob_S4( h(h(~ps_b)) ), !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb) ),
+              In( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                   aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+             --[
+             Eq( pk(node_sk(h(~ps_c))), pk(node_sk(h(~ps_c))) ),
+             S5_Bob_syncW( h(~ps_c) )
+             ]->
+              [ Bob_S5( h(~ps_c) ) ]
+    #vf.5: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~ps_c ) ]
+    #vk.5: instance (modulo AC) coerce:
+              [
+              !KD( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        pk(~sk_b))
+              )
+              ]
+             --[
+             !KU( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                       pk(~sk_b))
+             )
+             ]->
+              [
+              !KU( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        pk(~sk_b))
+              )
+              ]
+    #vr.5: instance (modulo AC) S5_Charlie_update:
+              [
+              Charlie_S4( <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+              ),
+              !ResolutionPK( 'Alice', pk(~sk_ra) ),
+              !ResolutionPK( 'Bob', pk(~sk_rb) ), Fr( ~ps_c )
+              ]
+             --[
+             S5_Update( 'Charlie', ~ps_c, h(~ps_c) ),
+             FS_Update( h(adec(cipher, node_sk(h(~ps_a)))), h(~ps_c) )
+             ]->
+              [
+              Charlie_S5( h(~ps_c) ), !EpochNodeState( h(~ps_c) ),
+              Out( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                    aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+    #vf.6: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~sk_rb ) ]
+    #vr.6: instance (modulo AC) S4_Bob_syncs:
+              [ Bob_S3( ~ps_b, h(~ps_b) ) ]
+             --[ S4_Bob_syncW( h(h(~ps_b)) ) ]->
+              [ Bob_S4( h(h(~ps_b)) ) ]
+    #vf.7: instance (modulo AC) isend:
+              [
+              !KU( <
+                    aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         pk(~sk_c)), 
+                    sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         ~sk_alice)
+                   >
+              )
+              ]
+             --[
+             K( <
+                 aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      pk(~sk_c)), 
+                 sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      ~sk_alice)
+                >
+             )
+             ]->
+              [
+              In( <
+                   aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c)), 
+                   sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        ~sk_alice)
+                  >
+              )
+              ]
+    #vr.7: instance (modulo AC) Bob_resolution_key:
+              [ Fr( ~sk_rb ) ]
+             --[ ResolutionKeyGen( 'Bob', pk(~sk_rb) ) ]->
+              [
+              !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb) ),
+              !ResolutionPK( 'Bob', pk(~sk_rb) ), Out( pk(~sk_rb) )
+              ]
+    #vf.8: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~sk_ra ) ]
+    #vr.8: instance (modulo AC) S4_Charlie_joins:
+              [
+              !Charlie_KP( ~sk_c, pk(~sk_c) ),
+              In( <
+                   aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c)), 
+                   sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        ~sk_alice)
+                  >
+              ),
+              !AlicePK( pk(~sk_alice) )
+              ]
+             --[
+             S4_Join( 'Charlie',
+                      <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+             ),
+             Eq( true, true )
+             ]->
+              [
+              Charlie_S4( <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+              )
+              ]
+    #vf.9: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~ps_b ) ]
+    #vr.9: instance (modulo AC) Alice_resolution_key:
+              [ Fr( ~sk_ra ) ]
+             --[ ResolutionKeyGen( 'Alice', pk(~sk_ra) ) ]->
+              [
+              !ResolutionKey( 'Alice', ~sk_ra, pk(~sk_ra) ),
+              !ResolutionPK( 'Alice', pk(~sk_ra) ), Out( pk(~sk_ra) )
+              ]
+    #vf.10: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_c ) ]
+    #vr.10: instance (modulo AC) S3_Bob_update:
+               [
+               Bob_S2( <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)> ),
+               Fr( ~ps_b )
+               ]
+              --[ S3_Update( 'Bob', ~ps_b, h(~ps_b) ) ]->
+               [
+               Bob_S3( ~ps_b, h(~ps_b) ),
+               Out( <'commit_bob', aenc(h(~ps_b), pk(node_sk(h(~ps_a.1))))> )
+               ]
+    #vf.11: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_alice ) ]
+    #vr.11: instance (modulo AC) Charlie_generates_kp:
+               [ Fr( ~sk_c ) ]
+              --[ CharlieKPgen( ~sk_c ) ]->
+               [ !Charlie_KP( ~sk_c, pk(~sk_c) ), Out( <'kpg_c', pk(~sk_c)> ) ]
+    #vf.12: instance (modulo AC) isend:
+               [
+               !KU( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+              --[
+              K( <
+                  aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                  sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                 >
+              )
+              ]->
+               [
+               In( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+               )
+               ]
+    #vr.12: instance (modulo AC) Alice_LTK:
+               [ Fr( ~sk_alice ) ]
+              --[ AliceKey( ~sk_alice ) ]->
+               [
+               !AliceLTK( ~sk_alice ), !AlicePK( pk(~sk_alice) ),
+               Out( pk(~sk_alice) )
+               ]
+    #vf.13: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_b ) ]
+    #vr.13: instance (modulo AC) S2_Bob_joins:
+               [
+               !Bob_KP( ~sk_b, pk(~sk_b) ),
+               In( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+               ),
+               !AlicePK( pk(~sk_alice.1) )
+               ]
+              --[
+              S2_Join( 'Bob', <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)> ),
+              Eq( true, true )
+              ]->
+               [ Bob_S2( <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)> ) ]
+    #vf.14: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_alice.1 ) ]
+    #vr.14: instance (modulo AC) Bob_generates_kp:
+               [ Fr( ~sk_b ) ]
+              --[ BobKPgen( ~sk_b ) ]->
+               [ !Bob_KP( ~sk_b, pk(~sk_b) ), Out( <'kpg_b', pk(~sk_b)> ) ]
+    #vr.15: instance (modulo AC) Alice_LTK:
+               [ Fr( ~sk_alice.1 ) ]
+              --[ AliceKey( ~sk_alice.1 ) ]->
+               [
+               !AliceLTK( ~sk_alice.1 ), !AlicePK( pk(~sk_alice.1) ),
+               Out( pk(~sk_alice.1) )
+               ]
+    #vf.21: instance (modulo AC) isend:
+               [ !KU( <'kpg_c', pk(~sk_c)> ) ]
+              --[ K( <'kpg_c', pk(~sk_c)> ) ]->
+               [ In( <'kpg_c', pk(~sk_c)> ) ]
+    #vf.22: instance (modulo AC) isend:
+               [ !KU( <'commit_bob', cipher> ) ]
+              --[ K( <'commit_bob', cipher> ) ]->
+               [ In( <'commit_bob', cipher> ) ]
+    #vf.23: instance (modulo AC) isend:
+               [ !KU( <'kpg_b', pk(~sk_b.2)> ) ]
+              --[ K( <'kpg_b', pk(~sk_b.2)> ) ]->
+               [ In( <'kpg_b', pk(~sk_b.2)> ) ]
+    #vf.24: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as ) ]
+    #vr.24: instance (modulo AC) S4_Alice_invites_Charlie:
+               [
+               Alice_S3( ~g, adec(cipher, node_sk(h(~ps_a))), ~sk_alice ),
+               !ValidKP( 'Charlie', pk(~sk_c) ), In( <'kpg_c', pk(~sk_c)> )
+               ]
+              --[
+              S4_Invite( ~g, 'Charlie' ),
+              Welcome_W( ~g, h(adec(cipher, node_sk(h(~ps_a)))) )
+              ]->
+               [
+               Alice_S4( ~g, h(adec(cipher, node_sk(h(~ps_a)))) ),
+               !EpochNodeState( h(adec(cipher, node_sk(h(~ps_a)))) ),
+               Out( <
+                     aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          pk(~sk_c)), 
+                     sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          ~sk_alice)
+                    >
+               )
+               ]
+    #vf.25: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~g ) ]
+    #vr.25: instance (modulo AC) d_0_snd:
+               [
+               !KD( <
+                     aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          pk(~sk_c)), 
+                     sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          ~sk_alice)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         ~sk_alice)
+               )
+               ]
+    #vf.26: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~ps_a ) ]
+    #vr.26: instance (modulo AC) S3_Alice_receives_commit:
+               [
+               Alice_S2( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ),
+               In( <'commit_bob', cipher> )
+               ]
+              --[ S3_Alice_sync( ~g, adec(cipher, node_sk(h(~ps_a))) ) ]->
+               [ Alice_S3( ~g, adec(cipher, node_sk(h(~ps_a))), ~sk_alice ) ]
+    #vf.27: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~epoch0.2 ) ]
+    #vr.27: instance (modulo AC) AS_validates_Charlie_kp:
+               [ !AS( ~sk_as ), !Charlie_KP( ~sk_c, pk(~sk_c) ) ]
+              --[ AS_ValidatedKP( 'Charlie', pk(~sk_c) ) ]->
+               [ !ValidKP( 'Charlie', pk(~sk_c) ) ]
+    #vf.28: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as.1 ) ]
+    #vr.28: instance (modulo AC) S2_Alice_invites_Bob:
+               [
+               Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ),
+               !ValidKP( 'Bob', pk(~sk_b.2) ), In( <'kpg_b', pk(~sk_b.2)> )
+               ]
+              --[ S2_Invite( ~g, 'Bob' ), Welcome( ~g, h(~ps_a) ) ]->
+               [
+               Alice_S2( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ),
+               Out( <
+                     aenc(<'Bob', h(~ps_a), h(<~epoch0.2, h(h(~ps_a))>)>, pk(~sk_b.2)), 
+                     sign(<'Bob', h(~ps_a), h(<~epoch0.2, h(h(~ps_a))>)>, ~sk_alice)>
+               )
+               ]
+    #vf.29: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_b.2 ) ]
+    #vr.29: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as ) ]
+              --[ AS_Init( ~sk_as ) ]->
+               [ !AS( ~sk_as ), Out( pk(~sk_as) ) ]
+    #vf.30: instance (modulo AC) isend:
+               [ !KU( <'kpg_b', pk(~sk_b)> ) ]
+              --[ K( <'kpg_b', pk(~sk_b)> ) ]->
+               [ In( <'kpg_b', pk(~sk_b)> ) ]
+    #vr.30: instance (modulo AC) S1_Alice_creates_group:
+               [ !AliceLTK( ~sk_alice ), Fr( ~g ), Fr( ~ps_a ), Fr( ~epoch0.2 ) ]
+              --[ S1_Create( ~g, ~ps_a ) ]->
+               [
+               Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ), !Group( ~g )
+               ]
+    #vf.31: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~g.1 ) ]
+    #vr.31: instance (modulo AC) AS_validates_Bob_kp:
+               [ !AS( ~sk_as.1 ), !Bob_KP( ~sk_b.2, pk(~sk_b.2) ) ]
+              --[ AS_ValidatedKP( 'Bob', pk(~sk_b.2) ) ]->
+               [ !ValidKP( 'Bob', pk(~sk_b.2) ) ]
+    #vf.32: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~ps_a.1 ) ]
+    #vr.32: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as.1 ) ]
+              --[ AS_Init( ~sk_as.1 ) ]->
+               [ !AS( ~sk_as.1 ), Out( pk(~sk_as.1) ) ]
+    #vf.33: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~epoch0 ) ]
+    #vr.33: instance (modulo AC) Bob_generates_kp:
+               [ Fr( ~sk_b.2 ) ]
+              --[ BobKPgen( ~sk_b.2 ) ]->
+               [ !Bob_KP( ~sk_b.2, pk(~sk_b.2) ), Out( <'kpg_b', pk(~sk_b.2)> ) ]
+    #vf.34: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as.2 ) ]
+    #vr.34: instance (modulo AC) S2_Alice_invites_Bob:
+               [
+               Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               !ValidKP( 'Bob', pk(~sk_b) ), In( <'kpg_b', pk(~sk_b)> )
+               ]
+              --[ S2_Invite( ~g.1, 'Bob' ), Welcome( ~g.1, h(~ps_a.1) ) ]->
+               [
+               Alice_S2( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               Out( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+    #vf.35: instance (modulo AC) isend:
+               [ !KU( <'kpg_b', pk(~sk_b)> ) ]
+              --[ K( <'kpg_b', pk(~sk_b)> ) ]->
+               [ In( <'kpg_b', pk(~sk_b)> ) ]
+    #vr.35: instance (modulo AC) d_0_snd:
+               [
+               !KD( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                         ~sk_alice.1)
+               )
+               ]
+    #vf.36: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~g.1 ) ]
+    #vr.36: instance (modulo AC) S1_Alice_creates_group:
+               [
+               !AliceLTK( ~sk_alice.1 ), Fr( ~g.1 ), Fr( ~ps_a.1 ), Fr( ~epoch0 )
+               ]
+              --[ S1_Create( ~g.1, ~ps_a.1 ) ]->
+               [
+               Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               !Group( ~g.1 )
+               ]
+    #vr.37: instance (modulo AC) AS_validates_Bob_kp:
+               [ !AS( ~sk_as.2 ), !Bob_KP( ~sk_b, pk(~sk_b) ) ]
+              --[ AS_ValidatedKP( 'Bob', pk(~sk_b) ) ]->
+               [ !ValidKP( 'Bob', pk(~sk_b) ) ]
+    #vr.38: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as.2 ) ]
+              --[ AS_Init( ~sk_as.2 ) ]->
+               [ !AS( ~sk_as.2 ), Out( pk(~sk_as.2) ) ]
+    #vf.39: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as.3 ) ]
+    #vr.39: instance (modulo AC) S2_Alice_invites_Bob:
+               [
+               Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               !ValidKP( 'Bob', pk(~sk_b) ), In( <'kpg_b', pk(~sk_b)> )
+               ]
+              --[ S2_Invite( ~g.1, 'Bob' ), Welcome( ~g.1, h(~ps_a.1) ) ]->
+               [
+               Alice_S2( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               Out( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+    #vr.42: instance (modulo AC) AS_validates_Bob_kp:
+               [ !AS( ~sk_as.3 ), !Bob_KP( ~sk_b, pk(~sk_b) ) ]
+              --[ AS_ValidatedKP( 'Bob', pk(~sk_b) ) ]->
+               [ !ValidKP( 'Bob', pk(~sk_b) ) ]
+    #vr.43: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as.3 ) ]
+              --[ AS_Init( ~sk_as.3 ) ]->
+               [ !AS( ~sk_as.3 ), Out( pk(~sk_as.3) ) ]
+    #vr.44: instance (modulo AC) d_0_snd:
+               [
+               !KD( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                     aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+               )
+               ]
+              -->
+               [
+               !KD( <pk(node_sk(h(~ps_c))), aenc(h(~ps_c), pk(~sk_ra)), 
+                     aenc(h(~ps_c), pk(~sk_rb))>
+               )
+               ]
+    #vr.45: instance (modulo AC) d_0_snd:
+               [
+               !KD( <pk(node_sk(h(~ps_c))), aenc(h(~ps_c), pk(~sk_ra)), 
+                     aenc(h(~ps_c), pk(~sk_rb))>
+               )
+               ]
+              -->
+               [ !KD( <aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))> ) ]
+    #vr.46: instance (modulo AC) d_0_snd:
+               [ !KD( <aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))> ) ]
+              -->
+               [ !KD( aenc(h(~ps_c), pk(~sk_rb)) ) ]
+    #vr.47: instance (modulo AC) d_0_fst:
+               [
+               !KD( <
+                     aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          pk(~sk_c)), 
+                     sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          ~sk_alice)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         pk(~sk_c))
+               )
+               ]
+    #vr.48: instance (modulo AC) d_0_fst:
+               [
+               !KD( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                         pk(~sk_b))
+               )
+               ]
+  actions:
+    !KU( <
+          aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               pk(~sk_c)), 
+          sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               ~sk_alice)
+         >
+    ) @ #vk.7,
+    !KU( <
+          aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+          sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+         >
+    ) @ #vk.8,
+    !KU( <ct_a, aenc(h(~ps_c), pk(~sk_rb))> ) @ #vk.10,
+    !KU( <pk(node_sk(h(~ps_c))), ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.12,
+    !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+          aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.14,
+    !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) @ #vk.16,
+    !KU( 'commit_charlie_v2' ) @ #vk.17,
+    !KU( pk(node_sk(h(~ps_c))) ) @ #vk.18, !KU( ct_a ) @ #vk.19,
+    !KU( <'kpg_c', pk(~sk_c)> ) @ #vk.21, !KU( 'kpg_c' ) @ #vk.22,
+    !KU( pk(~sk_c) ) @ #vk.23, !KU( <'commit_bob', cipher> ) @ #vk.24,
+    !KU( 'commit_bob' ) @ #vk.25, !KU( cipher ) @ #vk.26,
+    !KU( <'kpg_b', pk(~sk_b.2)> ) @ #vk.27, !KU( 'kpg_b' ) @ #vk.28,
+    !KU( <'kpg_b', pk(~sk_b)> ) @ #vk.29, !KU( pk(~sk_b.2) ) @ #vk.31,
+    !KU( pk(~sk_b) ) @ #vk.32
+  edges:
+    (#j, 0) >--> (#i, 0), (#vf, 0) >--> (#vr.2, 1),
+    (#vl, 0) >--> (#vr.25, 0), (#vl, 0) >--> (#vr.47, 0),
+    (#vf.1, 0) >--> (#vr.3, 1), (#vl.1, 0) >--> (#vr.35, 0),
+    (#vl.1, 0) >--> (#vr.48, 0), (#vr.1, 0) >--> (#j, 0),
+    (#vf.2, 0) >--> (#vr.3, 2), (#vr.2, 0) >--> (#vr.1, 0),
+    (#vf.3, 0) >--> (#vr.3, 3), (#vl.3, 0) >--> (#vr.44, 0),
+    (#vr.3, 0) >--> (#j, 1), (#vr.3, 1) >--> (#vr.1, 1),
+    (#vf.4, 0) >--> (#vr.4, 2), (#vr.4, 0) >--> (#vr.2, 0),
+    (#vf.5, 0) >--> (#vr.5, 3), (#vr.5, 0) >--> (#vr.3, 0),
+    (#vr.5, 2) >--> (#vl.3, 0), (#vf.6, 0) >--> (#vr.7, 0),
+    (#vr.6, 0) >--> (#vr.4, 0), (#vf.7, 0) >--> (#vr.8, 1),
+    (#vr.7, 0) >--> (#vr.4, 1), (#vr.7, 1) >--> (#vr.5, 2),
+    (#vf.8, 0) >--> (#vr.9, 0), (#vr.8, 0) >--> (#vr.5, 0),
+    (#vf.9, 0) >--> (#vr.10, 1), (#vr.9, 1) >--> (#vr.5, 1),
+    (#vf.10, 0) >--> (#vr.11, 0), (#vr.10, 0) >--> (#vr.6, 0),
+    (#vf.11, 0) >--> (#vr.12, 0), (#vr.11, 0) >--> (#vr.8, 0),
+    (#vr.11, 0) >--> (#vr.27, 1), (#vf.12, 0) >--> (#vr.13, 1),
+    (#vr.12, 0) >--> (#vr.30, 0), (#vr.12, 1) >--> (#vr.8, 2),
+    (#vf.13, 0) >--> (#vr.14, 0), (#vr.13, 0) >--> (#vr.10, 0),
+    (#vf.14, 0) >--> (#vr.15, 0), (#vr.14, 0) >--> (#vr.13, 0),
+    (#vr.14, 0) >--> (#vr.37, 1), (#vr.14, 0) >--> (#vr.42, 1),
+    (#vr.15, 0) >--> (#vr.36, 0), (#vr.15, 1) >--> (#vr.13, 2),
+    (#vf.21, 0) >--> (#vr.24, 2), (#vf.22, 0) >--> (#vr.26, 1),
+    (#vf.23, 0) >--> (#vr.28, 2), (#vf.24, 0) >--> (#vr.29, 0),
+    (#vr.24, 2) >--> (#vl, 0), (#vf.25, 0) >--> (#vr.30, 1),
+    (#vr.25, 0) >--> (#vk, 0), (#vf.26, 0) >--> (#vr.30, 2),
+    (#vr.26, 0) >--> (#vr.24, 0), (#vf.27, 0) >--> (#vr.30, 3),
+    (#vr.27, 0) >--> (#vr.24, 1), (#vf.28, 0) >--> (#vr.32, 0),
+    (#vr.28, 0) >--> (#vr.26, 0), (#vf.29, 0) >--> (#vr.33, 0),
+    (#vr.29, 0) >--> (#vr.27, 0), (#vf.30, 0) >--> (#vr.34, 2),
+    (#vr.30, 0) >--> (#vr.28, 0), (#vf.31, 0) >--> (#vr.36, 1),
+    (#vr.31, 0) >--> (#vr.28, 1), (#vf.32, 0) >--> (#vr.36, 2),
+    (#vr.32, 0) >--> (#vr.31, 0), (#vf.33, 0) >--> (#vr.36, 3),
+    (#vr.33, 0) >--> (#vr.31, 1), (#vf.34, 0) >--> (#vr.38, 0),
+    (#vr.34, 1) >--> (#vl.1, 0), (#vf.35, 0) >--> (#vr.39, 2),
+    (#vr.35, 0) >--> (#vk.1, 0), (#vf.36, 0) >--> (#vr.36, 1),
+    (#vr.36, 0) >--> (#vr.34, 0), (#vr.36, 0) >--> (#vr.39, 0),
+    (#vr.37, 0) >--> (#vr.34, 1), (#vr.38, 0) >--> (#vr.37, 0),
+    (#vf.39, 0) >--> (#vr.43, 0), (#vr.39, 1) >--> (#vl.1, 0),
+    (#vr.42, 0) >--> (#vr.39, 1), (#vr.43, 0) >--> (#vr.42, 0),
+    (#vr.44, 0) >--> (#vr.45, 0), (#vr.45, 0) >--> (#vr.46, 0),
+    (#vr.46, 0) >--> (#vk.3, 0), (#vr.47, 0) >--> (#vk.4, 0),
+    (#vr.48, 0) >--> (#vk.5, 0)
+  less:
+    #i < #j: induced by formula, #vk < #vk.7: induced by adversary,
+    #vl < #vk.7: induced by normal form condition,
+    #vk.1 < #vk.8: induced by adversary,
+    #vl.1 < #vk.8: induced by normal form condition,
+    #vk.3 < #vk.10: induced by adversary,
+    #vr.3 < #i: induced by fresh value,
+    #vr.3 < #j: induced by fresh value,
+    #vr.3 < #vf: induced by fresh value,
+    #vr.3 < #vr.1: induced by fresh value,
+    #vr.3 < #vr.2: induced by fresh value,
+    #vk.4 < #vk.7: induced by adversary,
+    #vk.5 < #vk.8: induced by adversary,
+    #vr.5 < #vf: induced by fresh value,
+    #vr.5 < #vr.1: induced by fresh value,
+    #vr.5 < #vr.2: induced by fresh value,
+    #vr.5 < #vk.3: induced by fresh value,
+    #vr.5 < #vl.3: induced by fresh value,
+    #vr.5 < #vr.3: induced by fresh value,
+    #vr.5 < #vf.4: induced by fresh value,
+    #vr.5 < #vr.4: induced by fresh value,
+    #vr.5 < #vr.44: induced by fresh value,
+    #vr.5 < #vr.45: induced by fresh value,
+    #vr.5 < #vr.46: induced by fresh value,
+    #vk.7 < #vf.7: induced by adversary,
+    #vr.7 < #vk.3: induced by fresh value,
+    #vr.7 < #vl.3: induced by fresh value,
+    #vr.7 < #vf.4: induced by fresh value,
+    #vr.7 < #vr.4: induced by fresh value,
+    #vr.7 < #vr.5: induced by fresh value,
+    #vr.7 < #vr.44: induced by fresh value,
+    #vr.7 < #vr.45: induced by fresh value,
+    #vr.7 < #vr.46: induced by fresh value,
+    #vk.8 < #vf.12: induced by adversary,
+    #vr.9 < #vl.3: induced by fresh value,
+    #vr.9 < #vr.5: induced by fresh value,
+    #vr.9 < #vr.44: induced by fresh value,
+    #vr.9 < #vr.45: induced by fresh value,
+    #vr.9 < #vr.46: induced by fresh value,
+    #vk.10 < #vk.12: induced by adversary,
+    #vr.10 < #vr.4: induced by fresh value,
+    #vr.10 < #vr.6: induced by fresh value,
+    #vr.11 < #vl: induced by fresh value,
+    #vr.11 < #vk.4: induced by fresh value,
+    #vr.11 < #vf.7: induced by fresh value,
+    #vr.11 < #vr.8: induced by fresh value,
+    #vr.11 < #vf.21: induced by fresh value,
+    #vr.11 < #vr.24: induced by fresh value,
+    #vr.11 < #vr.25: induced by fresh value,
+    #vr.11 < #vr.27: induced by fresh value,
+    #vr.11 < #vr.47: induced by fresh value,
+    #vk.12 < #vk.14: induced by adversary,
+    #vr.12 < #vk: induced by fresh value,
+    #vr.12 < #vl: induced by fresh value,
+    #vr.12 < #vf.7: induced by fresh value,
+    #vr.12 < #vr.8: induced by fresh value,
+    #vr.12 < #vr.24: induced by fresh value,
+    #vr.12 < #vr.25: induced by fresh value,
+    #vr.12 < #vr.26: induced by fresh value,
+    #vr.12 < #vr.28: induced by fresh value,
+    #vr.12 < #vr.30: induced by fresh value,
+    #vr.12 < #vr.47: induced by fresh value,
+    #vk.14 < #vf.4: induced by adversary,
+    #vr.14 < #vl.1: induced by fresh value,
+    #vr.14 < #vk.5: induced by fresh value,
+    #vr.14 < #vf.12: induced by fresh value,
+    #vr.14 < #vr.13: induced by fresh value,
+    #vr.14 < #vf.30: induced by fresh value,
+    #vr.14 < #vr.34: induced by fresh value,
+    #vr.14 < #vf.35: induced by fresh value,
+    #vr.14 < #vr.35: induced by fresh value,
+    #vr.14 < #vr.37: induced by fresh value,
+    #vr.14 < #vr.39: induced by fresh value,
+    #vr.14 < #vr.42: induced by fresh value,
+    #vr.14 < #vr.48: induced by fresh value,
+    #vr.15 < #vk.1: induced by fresh value,
+    #vr.15 < #vl.1: induced by fresh value,
+    #vr.15 < #vf.12: induced by fresh value,
+    #vr.15 < #vr.13: induced by fresh value,
+    #vr.15 < #vr.34: induced by fresh value,
+    #vr.15 < #vr.35: induced by fresh value,
+    #vr.15 < #vr.36: induced by fresh value,
+    #vr.15 < #vr.39: induced by fresh value,
+    #vr.15 < #vr.48: induced by fresh value,
+    #vk.16 < #vf: induced by adversary,
+    #vk.17 < #vk.14: induced by adversary,
+    #vk.18 < #vk.12: induced by adversary,
+    #vk.19 < #vk.10: induced by adversary,
+    #vk.21 < #vf.21: induced by adversary,
+    #vk.22 < #vk.21: induced by adversary,
+    #vk.23 < #vk.21: induced by adversary,
+    #vk.24 < #vf.22: induced by adversary,
+    #vk.25 < #vk.24: induced by adversary,
+    #vr.25 < #vk: induced by normal form condition,
+    #vk.26 < #vk.24: induced by adversary,
+    #vk.27 < #vf.23: induced by adversary,
+    #vk.28 < #vk.27: induced by adversary,
+    #vk.28 < #vk.29: induced by adversary,
+    #vk.29 < #vf.30: induced by adversary,
+    #vk.29 < #vf.35: induced by adversary,
+    #vr.29 < #vr.27: induced by fresh value,
+    #vr.30 < #vr.24: induced by fresh value,
+    #vr.30 < #vr.26: induced by fresh value,
+    #vr.30 < #vr.28: induced by fresh value,
+    #vk.31 < #vk.27: induced by adversary,
+    #vk.32 < #vk.29: induced by adversary,
+    #vr.32 < #vr.31: induced by fresh value,
+    #vr.33 < #vf.23: induced by fresh value,
+    #vr.33 < #vr.28: induced by fresh value,
+    #vr.33 < #vr.31: induced by fresh value,
+    #vr.35 < #vk.1: induced by normal form condition,
+    #vr.36 < #vk.1: induced by fresh value,
+    #vr.36 < #vl.1: induced by fresh value,
+    #vr.36 < #vk.5: induced by fresh value,
+    #vr.36 < #vr.10: induced by fresh value,
+    #vr.36 < #vf.12: induced by fresh value,
+    #vr.36 < #vr.13: induced by fresh value,
+    #vr.36 < #vr.34: induced by fresh value,
+    #vr.36 < #vr.35: induced by fresh value,
+    #vr.36 < #vr.39: induced by fresh value,
+    #vr.36 < #vr.48: induced by fresh value,
+    #vr.38 < #vr.37: induced by fresh value,
+    #vr.43 < #vr.42: induced by fresh value,
+    #vr.46 < #vk.3: induced by normal form condition,
+    #vr.47 < #vk.4: induced by normal form condition,
+    #vr.48 < #vk.5: induced by normal form condition
+  unsolved constraints:
+    !KU( <
+          aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               pk(~sk_c)), 
+          sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               ~sk_alice)
+         >
+    ) @ #vk.7 // nr: 12" (currently deducible)"
+    
+    !KU( <
+          aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+          sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+         >
+    ) @ #vk.8 // nr: 15" (currently deducible)"
+    
+    !KU( <ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.10 // nr: 9" (useful2)"
+    
+    !KU( <pk(node_sk(h(~ps_c))), ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.12 // nr: 7" (useful2)"
+    
+    !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+          aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.14 // nr: 5" (useful2)"
+    
+    !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c))))
+    ) @ #vk.16 // nr: 4" (currently deducible)"
+    
+    !KU( 'commit_charlie_v2'
+    ) @ #vk.17 // nr: 6" (currently deducible)"
+    
+    !KU( pk(node_sk(h(~ps_c)))
+    ) @ #vk.18 // nr: 8" (currently deducible)"
+    
+    !KU( ct_a ) @ #vk.19 // nr: 10" (probably constructible)"
+    
+    !KU( <'kpg_c', pk(~sk_c)>
+    ) @ #vk.21 // nr: 70" (currently deducible)"
+    
+    !KU( 'kpg_c' ) @ #vk.22 // nr: 71" (currently deducible)"
+    
+    !KU( pk(~sk_c) ) @ #vk.23 // nr: 72" (currently deducible)"
+    
+    !KU( <'commit_bob', cipher>
+    ) @ #vk.24 // nr: 73" (probably constructible)"
+    
+    !KU( 'commit_bob' ) @ #vk.25 // nr: 74" (currently deducible)"
+    
+    !KU( cipher ) @ #vk.26 // nr: 139" (probably constructible)"
+    
+    !KU( <'kpg_b', pk(~sk_b.2)>
+    ) @ #vk.27 // nr: 76" (currently deducible)"
+    
+    !KU( 'kpg_b' ) @ #vk.28 // nr: 77" (currently deducible)"
+    
+    !KU( <'kpg_b', pk(~sk_b)>
+    ) @ #vk.29 // nr: 92" (currently deducible)"
+    
+    !KU( pk(~sk_b.2) ) @ #vk.31 // nr: 78" (currently deducible)"
+    
+    !KU( pk(~sk_b) ) @ #vk.32 // nr: 94" (currently deducible)"
+  last: none
+  
+  formulas:
+  
+  subterms:
+  
+  equations:
+    subst:
+      ~epoch0  <~ {~epoch0.1}
+      ~ps_b  <~ {~ps_b.1}
+      ~ps_c  <~ {~ps_c.51}
+      ~sk_alice  <~ {~sk_alice.65}
+      ~sk_b  <~ {~sk_b.1}
+      ~sk_c  <~ {~sk_c.64}
+      ~sk_ra  <~ {~sk_ra.60}
+      ~sk_rb  <~ {~sk_rb.61}
+      ~x  <~ {~x.52}
+      ~y  <~ {~y.53}
+      ct_a  <~ {ct_a.1}
+      #j  <~ {#vr}
+      #vf  <~ {#vf.15}
+      #vk  <~ {#vk.77}
+      ~g.1  <~ {~g.2}
+      ~ps_a.1  <~ {~ps_a.2}
+      ~sk_alice.1  <~ {~sk_alice.2}
+      #vf.1  <~ {#vf.54}
+      #vk.1  <~ {#vk.2}
+      #vl.1  <~ {#vl.2}
+      #vr.1  <~ {#vr.16}
+      #vf.2  <~ {#vf.55}
+      #vr.2  <~ {#vr.17}
+      #vf.3  <~ {#vf.56}
+      #vr.3  <~ {#vr.50}
+      #vf.4  <~ {#vf.16}
+      #vk.4  <~ {#vk.76}
+      #vr.4  <~ {#vr.18}
+      #vf.5  <~ {#vf.62}
+      #vk.5  <~ {#vk.6}
+      #vr.5  <~ {#vr.57}
+      #vf.6  <~ {#vf.70}
+      #vr.6  <~ {#vr.19}
+      #vf.7  <~ {#vf.66}
+      #vk.7  <~ {#vk.75}
+      #vr.7  <~ {#vr.69}
+      #vf.8  <~ {#vf.68}
+      #vk.8  <~ {#vk.9}
+      #vr.8  <~ {#vr.63}
+      #vf.9  <~ {#vf.17}
+      #vr.9  <~ {#vr.67}
+      #vf.10  <~ {#vf.72}
+      #vk.10  <~ {#vk.11}
+      #vr.10  <~ {#vr.20}
+      #vf.11  <~ {#vf.74}
+      #vr.11  <~ {#vr.71}
+      #vf.12  <~ {#vf.18}
+      #vk.12  <~ {#vk.13}
+      #vr.12  <~ {#vr.73}
+      #vf.13  <~ {#vf.19}
+      #vr.13  <~ {#vr.21}
+      #vf.14  <~ {#vf.20}
+      #vk.14  <~ {#vk.15}
+      #vr.14  <~ {#vr.22}
+      #vr.15  <~ {#vr.23}
+      #vk.19  <~ {#vk.20}
+      #vk.29  <~ {#vk.30}
+      #vf.31  <~ {#vf.36}
+      #vf.32  <~ {#vf.37}
+      #vk.32  <~ {#vk.33}
+      #vf.33  <~ {#vf.38}
+      #vr.34  <~ {#vr.39}
+      #vr.35  <~ {#vr.40}
+      #vr.36  <~ {#vr.41}
+      #vr.48  <~ {#vr.49}
+      h(adec(cipher, node_sk(h(~ps_a))))  <~ {ps_w_old.58}
+      h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)  <~ {joiner.59}
+    conj:
+  
+  lemmas: ∀ x y #i. (Eq( x, y ) @ #i) ⇒ x = y
+  
+  allowed cases: refined
+  
+  solved formulas:
+    pk(node_sk(h(~ps_c))) = pk(node_sk(h(~ps_c)))
+    
+    true = true
+    
+    ∃ r u f w #i #j.
+     (Revoked( r, u, f ) @ #i) ∧ (Input( r, u, f, w ) @ #j) ∧ #i < #j
+  
+  unsolved constraints:
+    !KU( <
+          aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               pk(~sk_c)), 
+          sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               ~sk_alice)
+         >
+    ) @ #vk.7 // nr: 12" (currently deducible)"
+    
+    !KU( <
+          aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+          sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+         >
+    ) @ #vk.8 // nr: 15" (currently deducible)"
+    
+    !KU( <ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.10 // nr: 9" (useful2)"
+    
+    !KU( <pk(node_sk(h(~ps_c))), ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.12 // nr: 7" (useful2)"
+    
+    !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+          aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.14 // nr: 5" (useful2)"
+    
+    !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c))))
+    ) @ #vk.16 // nr: 4" (currently deducible)"
+    
+    !KU( 'commit_charlie_v2'
+    ) @ #vk.17 // nr: 6" (currently deducible)"
+    
+    !KU( pk(node_sk(h(~ps_c)))
+    ) @ #vk.18 // nr: 8" (currently deducible)"
+    
+    !KU( ct_a ) @ #vk.19 // nr: 10" (probably constructible)"
+    
+    !KU( <'kpg_c', pk(~sk_c)>
+    ) @ #vk.21 // nr: 70" (currently deducible)"
+    
+    !KU( 'kpg_c' ) @ #vk.22 // nr: 71" (currently deducible)"
+    
+    !KU( pk(~sk_c) ) @ #vk.23 // nr: 72" (currently deducible)"
+    
+    !KU( <'commit_bob', cipher>
+    ) @ #vk.24 // nr: 73" (probably constructible)"
+    
+    !KU( 'commit_bob' ) @ #vk.25 // nr: 74" (currently deducible)"
+    
+    !KU( cipher ) @ #vk.26 // nr: 139" (probably constructible)"
+    
+    !KU( <'kpg_b', pk(~sk_b.2)>
+    ) @ #vk.27 // nr: 76" (currently deducible)"
+    
+    !KU( 'kpg_b' ) @ #vk.28 // nr: 77" (currently deducible)"
+    
+    !KU( <'kpg_b', pk(~sk_b)>
+    ) @ #vk.29 // nr: 92" (currently deducible)"
+    
+    !KU( pk(~sk_b.2) ) @ #vk.31 // nr: 78" (currently deducible)"
+    
+    !KU( pk(~sk_b) ) @ #vk.32 // nr: 94" (currently deducible)"
+  
+  solved constraints:
+    Revoked( ~r, 'reader', 'A'
+    ) @ #i // nr: 0 (from rule RevokeA)" (useful2)"
+    
+    Input( ~r, 'reader', 'A', 'W2'
+    ) @ #j // nr: 1 (from rule Use_AB_up)" (useful2)"
+    
+    !KU( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+               h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+              ~sk_alice)
+    ) @ #vk // nr: 14 (from rule Coerce)" (currently deducible)"
+    
+    !KU( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+              ~sk_alice.1)
+    ) @ #vk.1 // nr: 17 (from rule Coerce)" (currently deducible)"
+    
+    !KU( aenc(h(~ps_c), pk(~sk_rb))
+    ) @ #vk.3 // nr: 11 (from rule Coerce)" (currently deducible)"
+    
+    !KU( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+               h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+              pk(~sk_c))
+    ) @ #vk.4 // nr: 13 (from rule Coerce)" (currently deducible)"
+    
+    !KU( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+              pk(~sk_b))
+    ) @ #vk.5 // nr: 16 (from rule Coerce)" (currently deducible)"
+    
+    Policy( ~r, 'AB', 'up'
+    ) ▶₀ #i // nr: 3 (from rule RevokeA)" (useful2)"
+    
+    Cached( ~r, 'W2'
+    ) ▶₀ #j // nr: 19 (from rule Use_AB_up)" (useful2)"
+    
+    Policy( ~r, 'AB', 'up'
+    ) ▶₀ #j // nr: 171 (from rule Use_AB_up)" (useful2)"
+    
+    Policy( ~r, 'AB', 'up'
+    ) ▶₁ #j // nr: 20 (from rule Use_AB_up) (loop breaker)" (loop breaker)"
+    
+    Decoded( 'W2', h(~ps_c), <'rag', ~r, ~x, ~y>
+    ) ▶₀ #vr.1 // nr: 21 (from rule RAG_Store)" (useful2)"
+    
+    !Issued( ~r, h(~ps_c), ~x, ~y
+    ) ▶₁ #vr.1 // nr: 22 (from rule RAG_Store)" (useful2)"
+    
+    Bob_S5( h(~ps_c)
+    ) ▶₀ #vr.2 // nr: 23 (from rule RAG_Decode_W2)" (useful2)"
+    
+    Charlie_S5( h(~ps_c)
+    ) ▶₀ #vr.3 // nr: 24 (from rule RAG_Distribute)" (useful2)"
+    
+    Bob_S4( h(h(~ps_b))
+    ) ▶₀ #vr.4 // nr: 25 (from rule S5_Bob_sync)" (useful2)"
+    
+    !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb)
+    ) ▶₁ #vr.4 // nr: 26 (from rule S5_Bob_sync)" (useful2)"
+    
+    Charlie_S4( <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                 h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+    ) ▶₀ #vr.5 // nr: 27 (from rule S5_Charlie_update)" (useful2)"
+    
+    !ResolutionPK( 'Alice', pk(~sk_ra)
+    ) ▶₁ #vr.5 // nr: 28 (from rule S5_Charlie_update)" (useful2)"
+    
+    !ResolutionPK( 'Bob', pk(~sk_rb)
+    ) ▶₂ #vr.5 // nr: 29 (from rule S5_Charlie_update)" (useful2)"
+    
+    Bob_S3( ~ps_b, h(~ps_b)
+    ) ▶₀ #vr.6 // nr: 30 (from rule S4_Bob_syncs)" (useful2)"
+    
+    !Charlie_KP( ~sk_c, pk(~sk_c)
+    ) ▶₀ #vr.8 // nr: 31 (from rule S4_Charlie_joins)" (useful2)"
+    
+    !AlicePK( pk(~sk_alice)
+    ) ▶₂ #vr.8 // nr: 32 (from rule S4_Charlie_joins)" (useful2)"
+    
+    Bob_S2( <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>
+    ) ▶₀ #vr.10 // nr: 33 (from rule S3_Bob_update)" (useful2)"
+    
+    !Bob_KP( ~sk_b, pk(~sk_b)
+    ) ▶₀ #vr.13 // nr: 34 (from rule S2_Bob_joins)" (useful2)"
+    
+    !AlicePK( pk(~sk_alice.1)
+    ) ▶₂ #vr.13 // nr: 35 (from rule S2_Bob_joins)" (useful2)"
+    
+    Alice_S3( ~g, adec(cipher, node_sk(h(~ps_a))), ~sk_alice
+    ) ▶₀ #vr.24 // nr: 79 (from rule S4_Alice_invites_Charlie)" (useful2)"
+    
+    !ValidKP( 'Charlie', pk(~sk_c)
+    ) ▶₁ #vr.24 // nr: 80 (from rule S4_Alice_invites_Charlie)" (useful2)"
+    
+    Alice_S2( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice
+    ) ▶₀ #vr.26 // nr: 81 (from rule S3_Alice_receives_commit)" (useful2)"
+    
+    !AS( ~sk_as
+    ) ▶₀ #vr.27 // nr: 82 (from rule AS_validates_Charlie_kp)" (useful2)"
+    
+    !Charlie_KP( ~sk_c, pk(~sk_c)
+    ) ▶₁ #vr.27 // nr: 83 (from rule AS_validates_Charlie_kp)" (useful2)"
+    
+    Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice
+    ) ▶₀ #vr.28 // nr: 84 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !ValidKP( 'Bob', pk(~sk_b.2)
+    ) ▶₁ #vr.28 // nr: 85 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !AliceLTK( ~sk_alice
+    ) ▶₀ #vr.30 // nr: 86 (from rule S1_Alice_creates_group)" (useful2)"
+    
+    !AS( ~sk_as.1
+    ) ▶₀ #vr.31 // nr: 87 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    !Bob_KP( ~sk_b.2, pk(~sk_b.2)
+    ) ▶₁ #vr.31 // nr: 88 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1
+    ) ▶₀ #vr.34 // nr: 95 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !ValidKP( 'Bob', pk(~sk_b)
+    ) ▶₁ #vr.34 // nr: 96 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !AliceLTK( ~sk_alice.1
+    ) ▶₀ #vr.36 // nr: 97 (from rule S1_Alice_creates_group)" (useful2)"
+    
+    !AS( ~sk_as.2
+    ) ▶₀ #vr.37 // nr: 98 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    !Bob_KP( ~sk_b, pk(~sk_b)
+    ) ▶₁ #vr.37 // nr: 99 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1
+    ) ▶₀ #vr.39 // nr: 104 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !ValidKP( 'Bob', pk(~sk_b)
+    ) ▶₁ #vr.39 // nr: 105 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !AS( ~sk_as.3
+    ) ▶₀ #vr.42 // nr: 107 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    !Bob_KP( ~sk_b, pk(~sk_b)
+    ) ▶₁ #vr.42 // nr: 108 (from rule AS_validates_Bob_kp)" (useful2)"
+Simplifier iteration 12:
+
+The reduction-rules for unique fresh instances (DG4),
+unique (linear) edges (DG2 and DG3)
+were applied to the following constraint system.
+
+  nodes:
+    #i: instance (modulo AC) RevokeA:
+           [ Policy( ~r, 'AB', 'up' ) ]
+          --[ Revoked( ~r, 'reader', 'A' ) ]->
+           [ Policy( ~r, 'B', 'up' ) ]
+    #j: instance (modulo AC) Use_AB_up:
+           [ Cached( ~r, 'W2' ), Policy( ~r, 'AB', 'up' ) ]
+          --[
+          Input( ~r, 'reader', 'A', 'W2' ), Input( ~r, 'reader', 'B', 'W2' ),
+          GeneratorCalled( ~r, 'W2' )
+          ]->
+           [ Policy( ~r, 'AB', 'up' ) ]
+    #vf: instance (modulo AC) isend:
+            [ !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) ]
+           --[ K( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) ]->
+            [ In( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) ]
+    #vk: instance (modulo AC) coerce:
+            [
+            !KD( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      ~sk_alice)
+            )
+            ]
+           --[
+           !KU( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                      h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                     ~sk_alice)
+           )
+           ]->
+            [
+            !KU( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      ~sk_alice)
+            )
+            ]
+    #vl: instance (modulo AC) irecv:
+            [
+            Out( <
+                  aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       pk(~sk_c)), 
+                  sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       ~sk_alice)
+                 >
+            )
+            ]
+           -->
+            [
+            !KD( <
+                  aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       pk(~sk_c)), 
+                  sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       ~sk_alice)
+                 >
+            )
+            ]
+    #vf.1: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~r ) ]
+    #vk.1: instance (modulo AC) coerce:
+              [
+              !KD( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        ~sk_alice.1)
+              )
+              ]
+             --[
+             !KU( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                       ~sk_alice.1)
+             )
+             ]->
+              [
+              !KU( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        ~sk_alice.1)
+              )
+              ]
+    #vl.1: instance (modulo AC) irecv:
+              [
+              Out( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+              )
+              ]
+             -->
+              [
+              !KD( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+              )
+              ]
+    #vr.1: instance (modulo AC) RAG_Store:
+              [
+              Decoded( 'W2', h(~ps_c), <'rag', ~r, ~x, ~y> ),
+              !Issued( ~r, h(~ps_c), ~x, ~y )
+              ]
+             --[ Stored( ~r, 'W2' ) ]->
+              [ Cached( ~r, 'W2' ) ]
+    #vf.2: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~x ) ]
+    #vr.2: instance (modulo AC) RAG_Decode_W2:
+              [
+              Bob_S5( h(~ps_c) ),
+              In( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) )
+              ]
+             -->
+              [ Decoded( 'W2', h(~ps_c), <'rag', ~r, ~x, ~y> ) ]
+    #vf.3: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~y ) ]
+    #vk.3: instance (modulo AC) coerce:
+              [ !KD( aenc(h(~ps_c), pk(~sk_rb)) ) ]
+             --[ !KU( aenc(h(~ps_c), pk(~sk_rb)) ) ]->
+              [ !KU( aenc(h(~ps_c), pk(~sk_rb)) ) ]
+    #vl.3: instance (modulo AC) irecv:
+              [
+              Out( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                    aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+             -->
+              [
+              !KD( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                    aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+    #vr.3: instance (modulo AC) RAG_Distribute:
+              [ Charlie_S5( h(~ps_c) ), Fr( ~r ), Fr( ~x ), Fr( ~y ) ]
+             --[
+             Searched( ~r, 'reader' ), RagPayload( ~r, ~x, h(~ps_c) ),
+             RagPayload( ~r, ~y, h(~ps_c) )
+             ]->
+              [
+              Policy( ~r, 'AB', 'up' ), !Issued( ~r, h(~ps_c), ~x, ~y ),
+              Out( <~r, aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c))))> )
+              ]
+    #vf.4: instance (modulo AC) isend:
+              [
+              !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                    aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+             --[
+             K( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                 aenc(h(~ps_c), pk(~sk_rb))>
+             )
+             ]->
+              [
+              In( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                   aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+    #vk.4: instance (modulo AC) coerce:
+              [
+              !KD( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c))
+              )
+              ]
+             --[
+             !KU( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       pk(~sk_c))
+             )
+             ]->
+              [
+              !KU( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c))
+              )
+              ]
+    #vr.4: instance (modulo AC) S5_Bob_sync:
+              [
+              Bob_S4( h(h(~ps_b)) ), !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb) ),
+              In( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                   aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+             --[
+             Eq( pk(node_sk(h(~ps_c))), pk(node_sk(h(~ps_c))) ),
+             S5_Bob_syncW( h(~ps_c) )
+             ]->
+              [ Bob_S5( h(~ps_c) ) ]
+    #vf.5: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~ps_c ) ]
+    #vk.5: instance (modulo AC) coerce:
+              [
+              !KD( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        pk(~sk_b))
+              )
+              ]
+             --[
+             !KU( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                       pk(~sk_b))
+             )
+             ]->
+              [
+              !KU( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        pk(~sk_b))
+              )
+              ]
+    #vr.5: instance (modulo AC) S5_Charlie_update:
+              [
+              Charlie_S4( <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+              ),
+              !ResolutionPK( 'Alice', pk(~sk_ra) ),
+              !ResolutionPK( 'Bob', pk(~sk_rb) ), Fr( ~ps_c )
+              ]
+             --[
+             S5_Update( 'Charlie', ~ps_c, h(~ps_c) ),
+             FS_Update( h(adec(cipher, node_sk(h(~ps_a)))), h(~ps_c) )
+             ]->
+              [
+              Charlie_S5( h(~ps_c) ), !EpochNodeState( h(~ps_c) ),
+              Out( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                    aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+    #vf.6: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~sk_rb ) ]
+    #vr.6: instance (modulo AC) S4_Bob_syncs:
+              [ Bob_S3( ~ps_b, h(~ps_b) ) ]
+             --[ S4_Bob_syncW( h(h(~ps_b)) ) ]->
+              [ Bob_S4( h(h(~ps_b)) ) ]
+    #vf.7: instance (modulo AC) isend:
+              [
+              !KU( <
+                    aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         pk(~sk_c)), 
+                    sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         ~sk_alice)
+                   >
+              )
+              ]
+             --[
+             K( <
+                 aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      pk(~sk_c)), 
+                 sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      ~sk_alice)
+                >
+             )
+             ]->
+              [
+              In( <
+                   aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c)), 
+                   sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        ~sk_alice)
+                  >
+              )
+              ]
+    #vr.7: instance (modulo AC) Bob_resolution_key:
+              [ Fr( ~sk_rb ) ]
+             --[ ResolutionKeyGen( 'Bob', pk(~sk_rb) ) ]->
+              [
+              !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb) ),
+              !ResolutionPK( 'Bob', pk(~sk_rb) ), Out( pk(~sk_rb) )
+              ]
+    #vf.8: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~sk_ra ) ]
+    #vr.8: instance (modulo AC) S4_Charlie_joins:
+              [
+              !Charlie_KP( ~sk_c, pk(~sk_c) ),
+              In( <
+                   aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c)), 
+                   sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        ~sk_alice)
+                  >
+              ),
+              !AlicePK( pk(~sk_alice) )
+              ]
+             --[
+             S4_Join( 'Charlie',
+                      <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+             ),
+             Eq( true, true )
+             ]->
+              [
+              Charlie_S4( <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+              )
+              ]
+    #vf.9: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~ps_b ) ]
+    #vr.9: instance (modulo AC) Alice_resolution_key:
+              [ Fr( ~sk_ra ) ]
+             --[ ResolutionKeyGen( 'Alice', pk(~sk_ra) ) ]->
+              [
+              !ResolutionKey( 'Alice', ~sk_ra, pk(~sk_ra) ),
+              !ResolutionPK( 'Alice', pk(~sk_ra) ), Out( pk(~sk_ra) )
+              ]
+    #vf.10: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_c ) ]
+    #vr.10: instance (modulo AC) S3_Bob_update:
+               [
+               Bob_S2( <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)> ),
+               Fr( ~ps_b )
+               ]
+              --[ S3_Update( 'Bob', ~ps_b, h(~ps_b) ) ]->
+               [
+               Bob_S3( ~ps_b, h(~ps_b) ),
+               Out( <'commit_bob', aenc(h(~ps_b), pk(node_sk(h(~ps_a.1))))> )
+               ]
+    #vf.11: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_alice ) ]
+    #vr.11: instance (modulo AC) Charlie_generates_kp:
+               [ Fr( ~sk_c ) ]
+              --[ CharlieKPgen( ~sk_c ) ]->
+               [ !Charlie_KP( ~sk_c, pk(~sk_c) ), Out( <'kpg_c', pk(~sk_c)> ) ]
+    #vf.12: instance (modulo AC) isend:
+               [
+               !KU( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+              --[
+              K( <
+                  aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                  sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                 >
+              )
+              ]->
+               [
+               In( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+               )
+               ]
+    #vr.12: instance (modulo AC) Alice_LTK:
+               [ Fr( ~sk_alice ) ]
+              --[ AliceKey( ~sk_alice ) ]->
+               [
+               !AliceLTK( ~sk_alice ), !AlicePK( pk(~sk_alice) ),
+               Out( pk(~sk_alice) )
+               ]
+    #vf.13: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_b ) ]
+    #vr.13: instance (modulo AC) S2_Bob_joins:
+               [
+               !Bob_KP( ~sk_b, pk(~sk_b) ),
+               In( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+               ),
+               !AlicePK( pk(~sk_alice.1) )
+               ]
+              --[
+              S2_Join( 'Bob', <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)> ),
+              Eq( true, true )
+              ]->
+               [ Bob_S2( <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)> ) ]
+    #vf.14: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_alice.1 ) ]
+    #vr.14: instance (modulo AC) Bob_generates_kp:
+               [ Fr( ~sk_b ) ]
+              --[ BobKPgen( ~sk_b ) ]->
+               [ !Bob_KP( ~sk_b, pk(~sk_b) ), Out( <'kpg_b', pk(~sk_b)> ) ]
+    #vr.15: instance (modulo AC) Alice_LTK:
+               [ Fr( ~sk_alice.1 ) ]
+              --[ AliceKey( ~sk_alice.1 ) ]->
+               [
+               !AliceLTK( ~sk_alice.1 ), !AlicePK( pk(~sk_alice.1) ),
+               Out( pk(~sk_alice.1) )
+               ]
+    #vf.21: instance (modulo AC) isend:
+               [ !KU( <'kpg_c', pk(~sk_c)> ) ]
+              --[ K( <'kpg_c', pk(~sk_c)> ) ]->
+               [ In( <'kpg_c', pk(~sk_c)> ) ]
+    #vf.22: instance (modulo AC) isend:
+               [ !KU( <'commit_bob', cipher> ) ]
+              --[ K( <'commit_bob', cipher> ) ]->
+               [ In( <'commit_bob', cipher> ) ]
+    #vf.23: instance (modulo AC) isend:
+               [ !KU( <'kpg_b', pk(~sk_b.2)> ) ]
+              --[ K( <'kpg_b', pk(~sk_b.2)> ) ]->
+               [ In( <'kpg_b', pk(~sk_b.2)> ) ]
+    #vf.24: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as ) ]
+    #vr.24: instance (modulo AC) S4_Alice_invites_Charlie:
+               [
+               Alice_S3( ~g, adec(cipher, node_sk(h(~ps_a))), ~sk_alice ),
+               !ValidKP( 'Charlie', pk(~sk_c) ), In( <'kpg_c', pk(~sk_c)> )
+               ]
+              --[
+              S4_Invite( ~g, 'Charlie' ),
+              Welcome_W( ~g, h(adec(cipher, node_sk(h(~ps_a)))) )
+              ]->
+               [
+               Alice_S4( ~g, h(adec(cipher, node_sk(h(~ps_a)))) ),
+               !EpochNodeState( h(adec(cipher, node_sk(h(~ps_a)))) ),
+               Out( <
+                     aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          pk(~sk_c)), 
+                     sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          ~sk_alice)
+                    >
+               )
+               ]
+    #vf.25: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~g ) ]
+    #vr.25: instance (modulo AC) d_0_snd:
+               [
+               !KD( <
+                     aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          pk(~sk_c)), 
+                     sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          ~sk_alice)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         ~sk_alice)
+               )
+               ]
+    #vf.26: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~ps_a ) ]
+    #vr.26: instance (modulo AC) S3_Alice_receives_commit:
+               [
+               Alice_S2( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ),
+               In( <'commit_bob', cipher> )
+               ]
+              --[ S3_Alice_sync( ~g, adec(cipher, node_sk(h(~ps_a))) ) ]->
+               [ Alice_S3( ~g, adec(cipher, node_sk(h(~ps_a))), ~sk_alice ) ]
+    #vf.27: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~epoch0.2 ) ]
+    #vr.27: instance (modulo AC) AS_validates_Charlie_kp:
+               [ !AS( ~sk_as ), !Charlie_KP( ~sk_c, pk(~sk_c) ) ]
+              --[ AS_ValidatedKP( 'Charlie', pk(~sk_c) ) ]->
+               [ !ValidKP( 'Charlie', pk(~sk_c) ) ]
+    #vf.28: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as.1 ) ]
+    #vr.28: instance (modulo AC) S2_Alice_invites_Bob:
+               [
+               Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ),
+               !ValidKP( 'Bob', pk(~sk_b.2) ), In( <'kpg_b', pk(~sk_b.2)> )
+               ]
+              --[ S2_Invite( ~g, 'Bob' ), Welcome( ~g, h(~ps_a) ) ]->
+               [
+               Alice_S2( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ),
+               Out( <
+                     aenc(<'Bob', h(~ps_a), h(<~epoch0.2, h(h(~ps_a))>)>, pk(~sk_b.2)), 
+                     sign(<'Bob', h(~ps_a), h(<~epoch0.2, h(h(~ps_a))>)>, ~sk_alice)>
+               )
+               ]
+    #vf.29: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_b.2 ) ]
+    #vr.29: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as ) ]
+              --[ AS_Init( ~sk_as ) ]->
+               [ !AS( ~sk_as ), Out( pk(~sk_as) ) ]
+    #vf.30: instance (modulo AC) isend:
+               [ !KU( <'kpg_b', pk(~sk_b)> ) ]
+              --[ K( <'kpg_b', pk(~sk_b)> ) ]->
+               [ In( <'kpg_b', pk(~sk_b)> ) ]
+    #vr.30: instance (modulo AC) S1_Alice_creates_group:
+               [ !AliceLTK( ~sk_alice ), Fr( ~g ), Fr( ~ps_a ), Fr( ~epoch0.2 ) ]
+              --[ S1_Create( ~g, ~ps_a ) ]->
+               [
+               Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ), !Group( ~g )
+               ]
+    #vf.31: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~g.1 ) ]
+    #vr.31: instance (modulo AC) AS_validates_Bob_kp:
+               [ !AS( ~sk_as.1 ), !Bob_KP( ~sk_b.2, pk(~sk_b.2) ) ]
+              --[ AS_ValidatedKP( 'Bob', pk(~sk_b.2) ) ]->
+               [ !ValidKP( 'Bob', pk(~sk_b.2) ) ]
+    #vf.32: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~ps_a.1 ) ]
+    #vr.32: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as.1 ) ]
+              --[ AS_Init( ~sk_as.1 ) ]->
+               [ !AS( ~sk_as.1 ), Out( pk(~sk_as.1) ) ]
+    #vf.33: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~epoch0 ) ]
+    #vr.33: instance (modulo AC) Bob_generates_kp:
+               [ Fr( ~sk_b.2 ) ]
+              --[ BobKPgen( ~sk_b.2 ) ]->
+               [ !Bob_KP( ~sk_b.2, pk(~sk_b.2) ), Out( <'kpg_b', pk(~sk_b.2)> ) ]
+    #vf.34: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as.2 ) ]
+    #vr.34: instance (modulo AC) S2_Alice_invites_Bob:
+               [
+               Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               !ValidKP( 'Bob', pk(~sk_b) ), In( <'kpg_b', pk(~sk_b)> )
+               ]
+              --[ S2_Invite( ~g.1, 'Bob' ), Welcome( ~g.1, h(~ps_a.1) ) ]->
+               [
+               Alice_S2( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               Out( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+    #vf.35: instance (modulo AC) isend:
+               [ !KU( <'kpg_b', pk(~sk_b)> ) ]
+              --[ K( <'kpg_b', pk(~sk_b)> ) ]->
+               [ In( <'kpg_b', pk(~sk_b)> ) ]
+    #vr.35: instance (modulo AC) d_0_snd:
+               [
+               !KD( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                         ~sk_alice.1)
+               )
+               ]
+    #vr.36: instance (modulo AC) S1_Alice_creates_group:
+               [
+               !AliceLTK( ~sk_alice.1 ), Fr( ~g.1 ), Fr( ~ps_a.1 ), Fr( ~epoch0 )
+               ]
+              --[ S1_Create( ~g.1, ~ps_a.1 ) ]->
+               [
+               Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               !Group( ~g.1 )
+               ]
+    #vr.37: instance (modulo AC) AS_validates_Bob_kp:
+               [ !AS( ~sk_as.2 ), !Bob_KP( ~sk_b, pk(~sk_b) ) ]
+              --[ AS_ValidatedKP( 'Bob', pk(~sk_b) ) ]->
+               [ !ValidKP( 'Bob', pk(~sk_b) ) ]
+    #vr.38: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as.2 ) ]
+              --[ AS_Init( ~sk_as.2 ) ]->
+               [ !AS( ~sk_as.2 ), Out( pk(~sk_as.2) ) ]
+    #vf.39: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as.3 ) ]
+    #vr.42: instance (modulo AC) AS_validates_Bob_kp:
+               [ !AS( ~sk_as.3 ), !Bob_KP( ~sk_b, pk(~sk_b) ) ]
+              --[ AS_ValidatedKP( 'Bob', pk(~sk_b) ) ]->
+               [ !ValidKP( 'Bob', pk(~sk_b) ) ]
+    #vr.43: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as.3 ) ]
+              --[ AS_Init( ~sk_as.3 ) ]->
+               [ !AS( ~sk_as.3 ), Out( pk(~sk_as.3) ) ]
+    #vr.44: instance (modulo AC) d_0_snd:
+               [
+               !KD( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                     aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+               )
+               ]
+              -->
+               [
+               !KD( <pk(node_sk(h(~ps_c))), aenc(h(~ps_c), pk(~sk_ra)), 
+                     aenc(h(~ps_c), pk(~sk_rb))>
+               )
+               ]
+    #vr.45: instance (modulo AC) d_0_snd:
+               [
+               !KD( <pk(node_sk(h(~ps_c))), aenc(h(~ps_c), pk(~sk_ra)), 
+                     aenc(h(~ps_c), pk(~sk_rb))>
+               )
+               ]
+              -->
+               [ !KD( <aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))> ) ]
+    #vr.46: instance (modulo AC) d_0_snd:
+               [ !KD( <aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))> ) ]
+              -->
+               [ !KD( aenc(h(~ps_c), pk(~sk_rb)) ) ]
+    #vr.47: instance (modulo AC) d_0_fst:
+               [
+               !KD( <
+                     aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          pk(~sk_c)), 
+                     sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          ~sk_alice)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         pk(~sk_c))
+               )
+               ]
+    #vr.48: instance (modulo AC) d_0_fst:
+               [
+               !KD( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                         pk(~sk_b))
+               )
+               ]
+  actions:
+    !KU( <
+          aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               pk(~sk_c)), 
+          sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               ~sk_alice)
+         >
+    ) @ #vk.7,
+    !KU( <
+          aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+          sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+         >
+    ) @ #vk.8,
+    !KU( <ct_a, aenc(h(~ps_c), pk(~sk_rb))> ) @ #vk.10,
+    !KU( <pk(node_sk(h(~ps_c))), ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.12,
+    !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+          aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.14,
+    !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) @ #vk.16,
+    !KU( 'commit_charlie_v2' ) @ #vk.17,
+    !KU( pk(node_sk(h(~ps_c))) ) @ #vk.18, !KU( ct_a ) @ #vk.19,
+    !KU( <'kpg_c', pk(~sk_c)> ) @ #vk.21, !KU( 'kpg_c' ) @ #vk.22,
+    !KU( pk(~sk_c) ) @ #vk.23, !KU( <'commit_bob', cipher> ) @ #vk.24,
+    !KU( 'commit_bob' ) @ #vk.25, !KU( cipher ) @ #vk.26,
+    !KU( <'kpg_b', pk(~sk_b.2)> ) @ #vk.27, !KU( 'kpg_b' ) @ #vk.28,
+    !KU( <'kpg_b', pk(~sk_b)> ) @ #vk.29, !KU( pk(~sk_b.2) ) @ #vk.31,
+    !KU( pk(~sk_b) ) @ #vk.32
+  edges:
+    (#j, 0) >--> (#i, 0), (#vf, 0) >--> (#vr.2, 1),
+    (#vl, 0) >--> (#vr.25, 0), (#vl, 0) >--> (#vr.47, 0),
+    (#vf.1, 0) >--> (#vr.3, 1), (#vl.1, 0) >--> (#vr.35, 0),
+    (#vl.1, 0) >--> (#vr.48, 0), (#vr.1, 0) >--> (#j, 0),
+    (#vf.2, 0) >--> (#vr.3, 2), (#vr.2, 0) >--> (#vr.1, 0),
+    (#vf.3, 0) >--> (#vr.3, 3), (#vl.3, 0) >--> (#vr.44, 0),
+    (#vr.3, 0) >--> (#j, 1), (#vr.3, 1) >--> (#vr.1, 1),
+    (#vf.4, 0) >--> (#vr.4, 2), (#vr.4, 0) >--> (#vr.2, 0),
+    (#vf.5, 0) >--> (#vr.5, 3), (#vr.5, 0) >--> (#vr.3, 0),
+    (#vr.5, 2) >--> (#vl.3, 0), (#vf.6, 0) >--> (#vr.7, 0),
+    (#vr.6, 0) >--> (#vr.4, 0), (#vf.7, 0) >--> (#vr.8, 1),
+    (#vr.7, 0) >--> (#vr.4, 1), (#vr.7, 1) >--> (#vr.5, 2),
+    (#vf.8, 0) >--> (#vr.9, 0), (#vr.8, 0) >--> (#vr.5, 0),
+    (#vf.9, 0) >--> (#vr.10, 1), (#vr.9, 1) >--> (#vr.5, 1),
+    (#vf.10, 0) >--> (#vr.11, 0), (#vr.10, 0) >--> (#vr.6, 0),
+    (#vf.11, 0) >--> (#vr.12, 0), (#vr.11, 0) >--> (#vr.8, 0),
+    (#vr.11, 0) >--> (#vr.27, 1), (#vf.12, 0) >--> (#vr.13, 1),
+    (#vr.12, 0) >--> (#vr.30, 0), (#vr.12, 1) >--> (#vr.8, 2),
+    (#vf.13, 0) >--> (#vr.14, 0), (#vr.13, 0) >--> (#vr.10, 0),
+    (#vf.14, 0) >--> (#vr.15, 0), (#vr.14, 0) >--> (#vr.13, 0),
+    (#vr.14, 0) >--> (#vr.37, 1), (#vr.14, 0) >--> (#vr.42, 1),
+    (#vr.15, 0) >--> (#vr.36, 0), (#vr.15, 1) >--> (#vr.13, 2),
+    (#vf.21, 0) >--> (#vr.24, 2), (#vf.22, 0) >--> (#vr.26, 1),
+    (#vf.23, 0) >--> (#vr.28, 2), (#vf.24, 0) >--> (#vr.29, 0),
+    (#vr.24, 2) >--> (#vl, 0), (#vf.25, 0) >--> (#vr.30, 1),
+    (#vr.25, 0) >--> (#vk, 0), (#vf.26, 0) >--> (#vr.30, 2),
+    (#vr.26, 0) >--> (#vr.24, 0), (#vf.27, 0) >--> (#vr.30, 3),
+    (#vr.27, 0) >--> (#vr.24, 1), (#vf.28, 0) >--> (#vr.32, 0),
+    (#vr.28, 0) >--> (#vr.26, 0), (#vf.29, 0) >--> (#vr.33, 0),
+    (#vr.29, 0) >--> (#vr.27, 0), (#vf.30, 0) >--> (#vr.34, 2),
+    (#vr.30, 0) >--> (#vr.28, 0), (#vf.31, 0) >--> (#vr.36, 1),
+    (#vr.31, 0) >--> (#vr.28, 1), (#vf.32, 0) >--> (#vr.36, 2),
+    (#vr.32, 0) >--> (#vr.31, 0), (#vf.33, 0) >--> (#vr.36, 3),
+    (#vr.33, 0) >--> (#vr.31, 1), (#vf.34, 0) >--> (#vr.38, 0),
+    (#vr.34, 1) >--> (#vl.1, 0), (#vf.35, 0) >--> (#vr.34, 2),
+    (#vr.35, 0) >--> (#vk.1, 0), (#vr.36, 0) >--> (#vr.34, 0),
+    (#vr.37, 0) >--> (#vr.34, 1), (#vr.38, 0) >--> (#vr.37, 0),
+    (#vf.39, 0) >--> (#vr.43, 0), (#vr.42, 0) >--> (#vr.34, 1),
+    (#vr.43, 0) >--> (#vr.42, 0), (#vr.44, 0) >--> (#vr.45, 0),
+    (#vr.45, 0) >--> (#vr.46, 0), (#vr.46, 0) >--> (#vk.3, 0),
+    (#vr.47, 0) >--> (#vk.4, 0), (#vr.48, 0) >--> (#vk.5, 0)
+  less:
+    #i < #j: induced by formula, #vk < #vk.7: induced by adversary,
+    #vl < #vk.7: induced by normal form condition,
+    #vk.1 < #vk.8: induced by adversary,
+    #vl.1 < #vk.8: induced by normal form condition,
+    #vk.3 < #vk.10: induced by adversary,
+    #vr.3 < #i: induced by fresh value,
+    #vr.3 < #j: induced by fresh value,
+    #vr.3 < #vf: induced by fresh value,
+    #vr.3 < #vr.1: induced by fresh value,
+    #vr.3 < #vr.2: induced by fresh value,
+    #vk.4 < #vk.7: induced by adversary,
+    #vk.5 < #vk.8: induced by adversary,
+    #vr.5 < #vf: induced by fresh value,
+    #vr.5 < #vr.1: induced by fresh value,
+    #vr.5 < #vr.2: induced by fresh value,
+    #vr.5 < #vk.3: induced by fresh value,
+    #vr.5 < #vl.3: induced by fresh value,
+    #vr.5 < #vr.3: induced by fresh value,
+    #vr.5 < #vf.4: induced by fresh value,
+    #vr.5 < #vr.4: induced by fresh value,
+    #vr.5 < #vr.44: induced by fresh value,
+    #vr.5 < #vr.45: induced by fresh value,
+    #vr.5 < #vr.46: induced by fresh value,
+    #vk.7 < #vf.7: induced by adversary,
+    #vr.7 < #vk.3: induced by fresh value,
+    #vr.7 < #vl.3: induced by fresh value,
+    #vr.7 < #vf.4: induced by fresh value,
+    #vr.7 < #vr.4: induced by fresh value,
+    #vr.7 < #vr.5: induced by fresh value,
+    #vr.7 < #vr.44: induced by fresh value,
+    #vr.7 < #vr.45: induced by fresh value,
+    #vr.7 < #vr.46: induced by fresh value,
+    #vk.8 < #vf.12: induced by adversary,
+    #vr.9 < #vl.3: induced by fresh value,
+    #vr.9 < #vr.5: induced by fresh value,
+    #vr.9 < #vr.44: induced by fresh value,
+    #vr.9 < #vr.45: induced by fresh value,
+    #vr.9 < #vr.46: induced by fresh value,
+    #vk.10 < #vk.12: induced by adversary,
+    #vr.10 < #vr.4: induced by fresh value,
+    #vr.10 < #vr.6: induced by fresh value,
+    #vr.11 < #vl: induced by fresh value,
+    #vr.11 < #vk.4: induced by fresh value,
+    #vr.11 < #vf.7: induced by fresh value,
+    #vr.11 < #vr.8: induced by fresh value,
+    #vr.11 < #vf.21: induced by fresh value,
+    #vr.11 < #vr.24: induced by fresh value,
+    #vr.11 < #vr.25: induced by fresh value,
+    #vr.11 < #vr.27: induced by fresh value,
+    #vr.11 < #vr.47: induced by fresh value,
+    #vk.12 < #vk.14: induced by adversary,
+    #vr.12 < #vk: induced by fresh value,
+    #vr.12 < #vl: induced by fresh value,
+    #vr.12 < #vf.7: induced by fresh value,
+    #vr.12 < #vr.8: induced by fresh value,
+    #vr.12 < #vr.24: induced by fresh value,
+    #vr.12 < #vr.25: induced by fresh value,
+    #vr.12 < #vr.26: induced by fresh value,
+    #vr.12 < #vr.28: induced by fresh value,
+    #vr.12 < #vr.30: induced by fresh value,
+    #vr.12 < #vr.47: induced by fresh value,
+    #vk.14 < #vf.4: induced by adversary,
+    #vr.14 < #vl.1: induced by fresh value,
+    #vr.14 < #vk.5: induced by fresh value,
+    #vr.14 < #vf.12: induced by fresh value,
+    #vr.14 < #vr.13: induced by fresh value,
+    #vr.14 < #vf.30: induced by fresh value,
+    #vr.14 < #vr.34: induced by fresh value,
+    #vr.14 < #vf.35: induced by fresh value,
+    #vr.14 < #vr.35: induced by fresh value,
+    #vr.14 < #vr.37: induced by fresh value,
+    #vr.14 < #vr.42: induced by fresh value,
+    #vr.14 < #vr.48: induced by fresh value,
+    #vr.15 < #vk.1: induced by fresh value,
+    #vr.15 < #vl.1: induced by fresh value,
+    #vr.15 < #vf.12: induced by fresh value,
+    #vr.15 < #vr.13: induced by fresh value,
+    #vr.15 < #vr.34: induced by fresh value,
+    #vr.15 < #vr.35: induced by fresh value,
+    #vr.15 < #vr.36: induced by fresh value,
+    #vr.15 < #vr.48: induced by fresh value,
+    #vk.16 < #vf: induced by adversary,
+    #vk.17 < #vk.14: induced by adversary,
+    #vk.18 < #vk.12: induced by adversary,
+    #vk.19 < #vk.10: induced by adversary,
+    #vk.21 < #vf.21: induced by adversary,
+    #vk.22 < #vk.21: induced by adversary,
+    #vk.23 < #vk.21: induced by adversary,
+    #vk.24 < #vf.22: induced by adversary,
+    #vk.25 < #vk.24: induced by adversary,
+    #vr.25 < #vk: induced by normal form condition,
+    #vk.26 < #vk.24: induced by adversary,
+    #vk.27 < #vf.23: induced by adversary,
+    #vk.28 < #vk.27: induced by adversary,
+    #vk.28 < #vk.29: induced by adversary,
+    #vk.29 < #vf.30: induced by adversary,
+    #vk.29 < #vf.35: induced by adversary,
+    #vr.29 < #vr.27: induced by fresh value,
+    #vr.30 < #vr.24: induced by fresh value,
+    #vr.30 < #vr.26: induced by fresh value,
+    #vr.30 < #vr.28: induced by fresh value,
+    #vk.31 < #vk.27: induced by adversary,
+    #vk.32 < #vk.29: induced by adversary,
+    #vr.32 < #vr.31: induced by fresh value,
+    #vr.33 < #vf.23: induced by fresh value,
+    #vr.33 < #vr.28: induced by fresh value,
+    #vr.33 < #vr.31: induced by fresh value,
+    #vr.35 < #vk.1: induced by normal form condition,
+    #vr.36 < #vk.1: induced by fresh value,
+    #vr.36 < #vl.1: induced by fresh value,
+    #vr.36 < #vk.5: induced by fresh value,
+    #vr.36 < #vr.10: induced by fresh value,
+    #vr.36 < #vf.12: induced by fresh value,
+    #vr.36 < #vr.13: induced by fresh value,
+    #vr.36 < #vr.34: induced by fresh value,
+    #vr.36 < #vr.35: induced by fresh value,
+    #vr.36 < #vr.48: induced by fresh value,
+    #vr.38 < #vr.37: induced by fresh value,
+    #vr.43 < #vr.42: induced by fresh value,
+    #vr.46 < #vk.3: induced by normal form condition,
+    #vr.47 < #vk.4: induced by normal form condition,
+    #vr.48 < #vk.5: induced by normal form condition
+  unsolved constraints:
+    !KU( <
+          aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               pk(~sk_c)), 
+          sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               ~sk_alice)
+         >
+    ) @ #vk.7 // nr: 12" (currently deducible)"
+    
+    !KU( <
+          aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+          sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+         >
+    ) @ #vk.8 // nr: 15" (currently deducible)"
+    
+    !KU( <ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.10 // nr: 9" (useful2)"
+    
+    !KU( <pk(node_sk(h(~ps_c))), ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.12 // nr: 7" (useful2)"
+    
+    !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+          aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.14 // nr: 5" (useful2)"
+    
+    !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c))))
+    ) @ #vk.16 // nr: 4" (currently deducible)"
+    
+    !KU( 'commit_charlie_v2'
+    ) @ #vk.17 // nr: 6" (currently deducible)"
+    
+    !KU( pk(node_sk(h(~ps_c)))
+    ) @ #vk.18 // nr: 8" (currently deducible)"
+    
+    !KU( ct_a ) @ #vk.19 // nr: 10" (probably constructible)"
+    
+    !KU( <'kpg_c', pk(~sk_c)>
+    ) @ #vk.21 // nr: 70" (currently deducible)"
+    
+    !KU( 'kpg_c' ) @ #vk.22 // nr: 71" (currently deducible)"
+    
+    !KU( pk(~sk_c) ) @ #vk.23 // nr: 72" (currently deducible)"
+    
+    !KU( <'commit_bob', cipher>
+    ) @ #vk.24 // nr: 73" (probably constructible)"
+    
+    !KU( 'commit_bob' ) @ #vk.25 // nr: 74" (currently deducible)"
+    
+    !KU( cipher ) @ #vk.26 // nr: 139" (probably constructible)"
+    
+    !KU( <'kpg_b', pk(~sk_b.2)>
+    ) @ #vk.27 // nr: 76" (currently deducible)"
+    
+    !KU( 'kpg_b' ) @ #vk.28 // nr: 77" (currently deducible)"
+    
+    !KU( <'kpg_b', pk(~sk_b)>
+    ) @ #vk.29 // nr: 92" (currently deducible)"
+    
+    !KU( pk(~sk_b.2) ) @ #vk.31 // nr: 78" (currently deducible)"
+    
+    !KU( pk(~sk_b) ) @ #vk.32 // nr: 94" (currently deducible)"
+  last: none
+  
+  formulas:
+  
+  subterms:
+  
+  equations:
+    subst:
+      ~epoch0  <~ {~epoch0.1}
+      ~ps_b  <~ {~ps_b.1}
+      ~ps_c  <~ {~ps_c.51}
+      ~sk_alice  <~ {~sk_alice.65}
+      ~sk_b  <~ {~sk_b.1}
+      ~sk_c  <~ {~sk_c.64}
+      ~sk_ra  <~ {~sk_ra.60}
+      ~sk_rb  <~ {~sk_rb.61}
+      ~x  <~ {~x.52}
+      ~y  <~ {~y.53}
+      ct_a  <~ {ct_a.1}
+      #j  <~ {#vr}
+      #vf  <~ {#vf.15}
+      #vk  <~ {#vk.77}
+      ~g.1  <~ {~g.2}
+      ~ps_a.1  <~ {~ps_a.2}
+      ~sk_alice.1  <~ {~sk_alice.2}
+      #vf.1  <~ {#vf.54}
+      #vk.1  <~ {#vk.2}
+      #vl.1  <~ {#vl.2}
+      #vr.1  <~ {#vr.16}
+      #vf.2  <~ {#vf.55}
+      #vr.2  <~ {#vr.17}
+      #vf.3  <~ {#vf.56}
+      #vr.3  <~ {#vr.50}
+      #vf.4  <~ {#vf.16}
+      #vk.4  <~ {#vk.76}
+      #vr.4  <~ {#vr.18}
+      #vf.5  <~ {#vf.62}
+      #vk.5  <~ {#vk.6}
+      #vr.5  <~ {#vr.57}
+      #vf.6  <~ {#vf.70}
+      #vr.6  <~ {#vr.19}
+      #vf.7  <~ {#vf.66}
+      #vk.7  <~ {#vk.75}
+      #vr.7  <~ {#vr.69}
+      #vf.8  <~ {#vf.68}
+      #vk.8  <~ {#vk.9}
+      #vr.8  <~ {#vr.63}
+      #vf.9  <~ {#vf.17}
+      #vr.9  <~ {#vr.67}
+      #vf.10  <~ {#vf.72}
+      #vk.10  <~ {#vk.11}
+      #vr.10  <~ {#vr.20}
+      #vf.11  <~ {#vf.74}
+      #vr.11  <~ {#vr.71}
+      #vf.12  <~ {#vf.18}
+      #vk.12  <~ {#vk.13}
+      #vr.12  <~ {#vr.73}
+      #vf.13  <~ {#vf.19}
+      #vr.13  <~ {#vr.21}
+      #vf.14  <~ {#vf.20}
+      #vk.14  <~ {#vk.15}
+      #vr.14  <~ {#vr.22}
+      #vr.15  <~ {#vr.23}
+      #vk.19  <~ {#vk.20}
+      #vk.29  <~ {#vk.30}
+      #vf.30  <~ {#vf.35}
+      #vf.31  <~ {#vf.36}
+      #vf.32  <~ {#vf.37}
+      #vk.32  <~ {#vk.33}
+      #vf.33  <~ {#vf.38}
+      #vr.34  <~ {#vr.39}
+      #vr.35  <~ {#vr.40}
+      #vr.36  <~ {#vr.41}
+      #vr.37  <~ {#vr.42}
+      #vr.48  <~ {#vr.49}
+      h(adec(cipher, node_sk(h(~ps_a))))  <~ {ps_w_old.58}
+      h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)  <~ {joiner.59}
+    conj:
+  
+  lemmas: ∀ x y #i. (Eq( x, y ) @ #i) ⇒ x = y
+  
+  allowed cases: refined
+  
+  solved formulas:
+    pk(node_sk(h(~ps_c))) = pk(node_sk(h(~ps_c)))
+    
+    true = true
+    
+    ∃ r u f w #i #j.
+     (Revoked( r, u, f ) @ #i) ∧ (Input( r, u, f, w ) @ #j) ∧ #i < #j
+  
+  unsolved constraints:
+    !KU( <
+          aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               pk(~sk_c)), 
+          sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               ~sk_alice)
+         >
+    ) @ #vk.7 // nr: 12" (currently deducible)"
+    
+    !KU( <
+          aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+          sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+         >
+    ) @ #vk.8 // nr: 15" (currently deducible)"
+    
+    !KU( <ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.10 // nr: 9" (useful2)"
+    
+    !KU( <pk(node_sk(h(~ps_c))), ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.12 // nr: 7" (useful2)"
+    
+    !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+          aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.14 // nr: 5" (useful2)"
+    
+    !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c))))
+    ) @ #vk.16 // nr: 4" (currently deducible)"
+    
+    !KU( 'commit_charlie_v2'
+    ) @ #vk.17 // nr: 6" (currently deducible)"
+    
+    !KU( pk(node_sk(h(~ps_c)))
+    ) @ #vk.18 // nr: 8" (currently deducible)"
+    
+    !KU( ct_a ) @ #vk.19 // nr: 10" (probably constructible)"
+    
+    !KU( <'kpg_c', pk(~sk_c)>
+    ) @ #vk.21 // nr: 70" (currently deducible)"
+    
+    !KU( 'kpg_c' ) @ #vk.22 // nr: 71" (currently deducible)"
+    
+    !KU( pk(~sk_c) ) @ #vk.23 // nr: 72" (currently deducible)"
+    
+    !KU( <'commit_bob', cipher>
+    ) @ #vk.24 // nr: 73" (probably constructible)"
+    
+    !KU( 'commit_bob' ) @ #vk.25 // nr: 74" (currently deducible)"
+    
+    !KU( cipher ) @ #vk.26 // nr: 139" (probably constructible)"
+    
+    !KU( <'kpg_b', pk(~sk_b.2)>
+    ) @ #vk.27 // nr: 76" (currently deducible)"
+    
+    !KU( 'kpg_b' ) @ #vk.28 // nr: 77" (currently deducible)"
+    
+    !KU( <'kpg_b', pk(~sk_b)>
+    ) @ #vk.29 // nr: 92" (currently deducible)"
+    
+    !KU( pk(~sk_b.2) ) @ #vk.31 // nr: 78" (currently deducible)"
+    
+    !KU( pk(~sk_b) ) @ #vk.32 // nr: 94" (currently deducible)"
+  
+  solved constraints:
+    Revoked( ~r, 'reader', 'A'
+    ) @ #i // nr: 0 (from rule RevokeA)" (useful2)"
+    
+    Input( ~r, 'reader', 'A', 'W2'
+    ) @ #j // nr: 1 (from rule Use_AB_up)" (useful2)"
+    
+    !KU( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+               h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+              ~sk_alice)
+    ) @ #vk // nr: 14 (from rule Coerce)" (currently deducible)"
+    
+    !KU( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+              ~sk_alice.1)
+    ) @ #vk.1 // nr: 17 (from rule Coerce)" (currently deducible)"
+    
+    !KU( aenc(h(~ps_c), pk(~sk_rb))
+    ) @ #vk.3 // nr: 11 (from rule Coerce)" (currently deducible)"
+    
+    !KU( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+               h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+              pk(~sk_c))
+    ) @ #vk.4 // nr: 13 (from rule Coerce)" (currently deducible)"
+    
+    !KU( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+              pk(~sk_b))
+    ) @ #vk.5 // nr: 16 (from rule Coerce)" (currently deducible)"
+    
+    Policy( ~r, 'AB', 'up'
+    ) ▶₀ #i // nr: 3 (from rule RevokeA)" (useful2)"
+    
+    Cached( ~r, 'W2'
+    ) ▶₀ #j // nr: 19 (from rule Use_AB_up)" (useful2)"
+    
+    Policy( ~r, 'AB', 'up'
+    ) ▶₀ #j // nr: 171 (from rule Use_AB_up)" (useful2)"
+    
+    Policy( ~r, 'AB', 'up'
+    ) ▶₁ #j // nr: 20 (from rule Use_AB_up) (loop breaker)" (loop breaker)"
+    
+    Decoded( 'W2', h(~ps_c), <'rag', ~r, ~x, ~y>
+    ) ▶₀ #vr.1 // nr: 21 (from rule RAG_Store)" (useful2)"
+    
+    !Issued( ~r, h(~ps_c), ~x, ~y
+    ) ▶₁ #vr.1 // nr: 22 (from rule RAG_Store)" (useful2)"
+    
+    Bob_S5( h(~ps_c)
+    ) ▶₀ #vr.2 // nr: 23 (from rule RAG_Decode_W2)" (useful2)"
+    
+    Charlie_S5( h(~ps_c)
+    ) ▶₀ #vr.3 // nr: 24 (from rule RAG_Distribute)" (useful2)"
+    
+    Bob_S4( h(h(~ps_b))
+    ) ▶₀ #vr.4 // nr: 25 (from rule S5_Bob_sync)" (useful2)"
+    
+    !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb)
+    ) ▶₁ #vr.4 // nr: 26 (from rule S5_Bob_sync)" (useful2)"
+    
+    Charlie_S4( <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                 h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+    ) ▶₀ #vr.5 // nr: 27 (from rule S5_Charlie_update)" (useful2)"
+    
+    !ResolutionPK( 'Alice', pk(~sk_ra)
+    ) ▶₁ #vr.5 // nr: 28 (from rule S5_Charlie_update)" (useful2)"
+    
+    !ResolutionPK( 'Bob', pk(~sk_rb)
+    ) ▶₂ #vr.5 // nr: 29 (from rule S5_Charlie_update)" (useful2)"
+    
+    Bob_S3( ~ps_b, h(~ps_b)
+    ) ▶₀ #vr.6 // nr: 30 (from rule S4_Bob_syncs)" (useful2)"
+    
+    !Charlie_KP( ~sk_c, pk(~sk_c)
+    ) ▶₀ #vr.8 // nr: 31 (from rule S4_Charlie_joins)" (useful2)"
+    
+    !AlicePK( pk(~sk_alice)
+    ) ▶₂ #vr.8 // nr: 32 (from rule S4_Charlie_joins)" (useful2)"
+    
+    Bob_S2( <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>
+    ) ▶₀ #vr.10 // nr: 33 (from rule S3_Bob_update)" (useful2)"
+    
+    !Bob_KP( ~sk_b, pk(~sk_b)
+    ) ▶₀ #vr.13 // nr: 34 (from rule S2_Bob_joins)" (useful2)"
+    
+    !AlicePK( pk(~sk_alice.1)
+    ) ▶₂ #vr.13 // nr: 35 (from rule S2_Bob_joins)" (useful2)"
+    
+    Alice_S3( ~g, adec(cipher, node_sk(h(~ps_a))), ~sk_alice
+    ) ▶₀ #vr.24 // nr: 79 (from rule S4_Alice_invites_Charlie)" (useful2)"
+    
+    !ValidKP( 'Charlie', pk(~sk_c)
+    ) ▶₁ #vr.24 // nr: 80 (from rule S4_Alice_invites_Charlie)" (useful2)"
+    
+    Alice_S2( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice
+    ) ▶₀ #vr.26 // nr: 81 (from rule S3_Alice_receives_commit)" (useful2)"
+    
+    !AS( ~sk_as
+    ) ▶₀ #vr.27 // nr: 82 (from rule AS_validates_Charlie_kp)" (useful2)"
+    
+    !Charlie_KP( ~sk_c, pk(~sk_c)
+    ) ▶₁ #vr.27 // nr: 83 (from rule AS_validates_Charlie_kp)" (useful2)"
+    
+    Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice
+    ) ▶₀ #vr.28 // nr: 84 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !ValidKP( 'Bob', pk(~sk_b.2)
+    ) ▶₁ #vr.28 // nr: 85 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !AliceLTK( ~sk_alice
+    ) ▶₀ #vr.30 // nr: 86 (from rule S1_Alice_creates_group)" (useful2)"
+    
+    !AS( ~sk_as.1
+    ) ▶₀ #vr.31 // nr: 87 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    !Bob_KP( ~sk_b.2, pk(~sk_b.2)
+    ) ▶₁ #vr.31 // nr: 88 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1
+    ) ▶₀ #vr.34 // nr: 95 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !ValidKP( 'Bob', pk(~sk_b)
+    ) ▶₁ #vr.34 // nr: 96 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !AliceLTK( ~sk_alice.1
+    ) ▶₀ #vr.36 // nr: 97 (from rule S1_Alice_creates_group)" (useful2)"
+    
+    !AS( ~sk_as.2
+    ) ▶₀ #vr.37 // nr: 98 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    !Bob_KP( ~sk_b, pk(~sk_b)
+    ) ▶₁ #vr.37 // nr: 99 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    !AS( ~sk_as.3
+    ) ▶₀ #vr.42 // nr: 107 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    !Bob_KP( ~sk_b, pk(~sk_b)
+    ) ▶₁ #vr.42 // nr: 108 (from rule AS_validates_Bob_kp)" (useful2)"
+Simplifier iteration 13:
+
+The reduction-rules for
+were applied to the following constraint system.
+
+  nodes:
+    #i: instance (modulo AC) RevokeA:
+           [ Policy( ~r, 'AB', 'up' ) ]
+          --[ Revoked( ~r, 'reader', 'A' ) ]->
+           [ Policy( ~r, 'B', 'up' ) ]
+    #j: instance (modulo AC) Use_AB_up:
+           [ Cached( ~r, 'W2' ), Policy( ~r, 'AB', 'up' ) ]
+          --[
+          Input( ~r, 'reader', 'A', 'W2' ), Input( ~r, 'reader', 'B', 'W2' ),
+          GeneratorCalled( ~r, 'W2' )
+          ]->
+           [ Policy( ~r, 'AB', 'up' ) ]
+    #vf: instance (modulo AC) isend:
+            [ !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) ]
+           --[ K( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) ]->
+            [ In( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) ]
+    #vk: instance (modulo AC) coerce:
+            [
+            !KD( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      ~sk_alice)
+            )
+            ]
+           --[
+           !KU( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                      h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                     ~sk_alice)
+           )
+           ]->
+            [
+            !KU( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      ~sk_alice)
+            )
+            ]
+    #vl: instance (modulo AC) irecv:
+            [
+            Out( <
+                  aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       pk(~sk_c)), 
+                  sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       ~sk_alice)
+                 >
+            )
+            ]
+           -->
+            [
+            !KD( <
+                  aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       pk(~sk_c)), 
+                  sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       ~sk_alice)
+                 >
+            )
+            ]
+    #vf.1: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~r ) ]
+    #vk.1: instance (modulo AC) coerce:
+              [
+              !KD( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        ~sk_alice.1)
+              )
+              ]
+             --[
+             !KU( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                       ~sk_alice.1)
+             )
+             ]->
+              [
+              !KU( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        ~sk_alice.1)
+              )
+              ]
+    #vl.1: instance (modulo AC) irecv:
+              [
+              Out( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+              )
+              ]
+             -->
+              [
+              !KD( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+              )
+              ]
+    #vr.1: instance (modulo AC) RAG_Store:
+              [
+              Decoded( 'W2', h(~ps_c), <'rag', ~r, ~x, ~y> ),
+              !Issued( ~r, h(~ps_c), ~x, ~y )
+              ]
+             --[ Stored( ~r, 'W2' ) ]->
+              [ Cached( ~r, 'W2' ) ]
+    #vf.2: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~x ) ]
+    #vr.2: instance (modulo AC) RAG_Decode_W2:
+              [
+              Bob_S5( h(~ps_c) ),
+              In( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) )
+              ]
+             -->
+              [ Decoded( 'W2', h(~ps_c), <'rag', ~r, ~x, ~y> ) ]
+    #vf.3: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~y ) ]
+    #vk.3: instance (modulo AC) coerce:
+              [ !KD( aenc(h(~ps_c), pk(~sk_rb)) ) ]
+             --[ !KU( aenc(h(~ps_c), pk(~sk_rb)) ) ]->
+              [ !KU( aenc(h(~ps_c), pk(~sk_rb)) ) ]
+    #vl.3: instance (modulo AC) irecv:
+              [
+              Out( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                    aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+             -->
+              [
+              !KD( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                    aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+    #vr.3: instance (modulo AC) RAG_Distribute:
+              [ Charlie_S5( h(~ps_c) ), Fr( ~r ), Fr( ~x ), Fr( ~y ) ]
+             --[
+             Searched( ~r, 'reader' ), RagPayload( ~r, ~x, h(~ps_c) ),
+             RagPayload( ~r, ~y, h(~ps_c) )
+             ]->
+              [
+              Policy( ~r, 'AB', 'up' ), !Issued( ~r, h(~ps_c), ~x, ~y ),
+              Out( <~r, aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c))))> )
+              ]
+    #vf.4: instance (modulo AC) isend:
+              [
+              !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                    aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+             --[
+             K( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                 aenc(h(~ps_c), pk(~sk_rb))>
+             )
+             ]->
+              [
+              In( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                   aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+    #vk.4: instance (modulo AC) coerce:
+              [
+              !KD( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c))
+              )
+              ]
+             --[
+             !KU( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                        h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                       pk(~sk_c))
+             )
+             ]->
+              [
+              !KU( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c))
+              )
+              ]
+    #vr.4: instance (modulo AC) S5_Bob_sync:
+              [
+              Bob_S4( h(h(~ps_b)) ), !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb) ),
+              In( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+                   aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+             --[
+             Eq( pk(node_sk(h(~ps_c))), pk(node_sk(h(~ps_c))) ),
+             S5_Bob_syncW( h(~ps_c) )
+             ]->
+              [ Bob_S5( h(~ps_c) ) ]
+    #vf.5: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~ps_c ) ]
+    #vk.5: instance (modulo AC) coerce:
+              [
+              !KD( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        pk(~sk_b))
+              )
+              ]
+             --[
+             !KU( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                       pk(~sk_b))
+             )
+             ]->
+              [
+              !KU( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                        pk(~sk_b))
+              )
+              ]
+    #vr.5: instance (modulo AC) S5_Charlie_update:
+              [
+              Charlie_S4( <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+              ),
+              !ResolutionPK( 'Alice', pk(~sk_ra) ),
+              !ResolutionPK( 'Bob', pk(~sk_rb) ), Fr( ~ps_c )
+              ]
+             --[
+             S5_Update( 'Charlie', ~ps_c, h(~ps_c) ),
+             FS_Update( h(adec(cipher, node_sk(h(~ps_a)))), h(~ps_c) )
+             ]->
+              [
+              Charlie_S5( h(~ps_c) ), !EpochNodeState( h(~ps_c) ),
+              Out( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                    aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+              )
+              ]
+    #vf.6: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~sk_rb ) ]
+    #vr.6: instance (modulo AC) S4_Bob_syncs:
+              [ Bob_S3( ~ps_b, h(~ps_b) ) ]
+             --[ S4_Bob_syncW( h(h(~ps_b)) ) ]->
+              [ Bob_S4( h(h(~ps_b)) ) ]
+    #vf.7: instance (modulo AC) isend:
+              [
+              !KU( <
+                    aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         pk(~sk_c)), 
+                    sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         ~sk_alice)
+                   >
+              )
+              ]
+             --[
+             K( <
+                 aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      pk(~sk_c)), 
+                 sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                      ~sk_alice)
+                >
+             )
+             ]->
+              [
+              In( <
+                   aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c)), 
+                   sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        ~sk_alice)
+                  >
+              )
+              ]
+    #vr.7: instance (modulo AC) Bob_resolution_key:
+              [ Fr( ~sk_rb ) ]
+             --[ ResolutionKeyGen( 'Bob', pk(~sk_rb) ) ]->
+              [
+              !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb) ),
+              !ResolutionPK( 'Bob', pk(~sk_rb) ), Out( pk(~sk_rb) )
+              ]
+    #vf.8: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~sk_ra ) ]
+    #vr.8: instance (modulo AC) S4_Charlie_joins:
+              [
+              !Charlie_KP( ~sk_c, pk(~sk_c) ),
+              In( <
+                   aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        pk(~sk_c)), 
+                   sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                         h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                        ~sk_alice)
+                  >
+              ),
+              !AlicePK( pk(~sk_alice) )
+              ]
+             --[
+             S4_Join( 'Charlie',
+                      <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                       h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+             ),
+             Eq( true, true )
+             ]->
+              [
+              Charlie_S4( <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+              )
+              ]
+    #vf.9: instance (modulo AC) Fresh:
+              [ ] --> [ Fr( ~ps_b ) ]
+    #vr.9: instance (modulo AC) Alice_resolution_key:
+              [ Fr( ~sk_ra ) ]
+             --[ ResolutionKeyGen( 'Alice', pk(~sk_ra) ) ]->
+              [
+              !ResolutionKey( 'Alice', ~sk_ra, pk(~sk_ra) ),
+              !ResolutionPK( 'Alice', pk(~sk_ra) ), Out( pk(~sk_ra) )
+              ]
+    #vf.10: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_c ) ]
+    #vr.10: instance (modulo AC) S3_Bob_update:
+               [
+               Bob_S2( <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)> ),
+               Fr( ~ps_b )
+               ]
+              --[ S3_Update( 'Bob', ~ps_b, h(~ps_b) ) ]->
+               [
+               Bob_S3( ~ps_b, h(~ps_b) ),
+               Out( <'commit_bob', aenc(h(~ps_b), pk(node_sk(h(~ps_a.1))))> )
+               ]
+    #vf.11: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_alice ) ]
+    #vr.11: instance (modulo AC) Charlie_generates_kp:
+               [ Fr( ~sk_c ) ]
+              --[ CharlieKPgen( ~sk_c ) ]->
+               [ !Charlie_KP( ~sk_c, pk(~sk_c) ), Out( <'kpg_c', pk(~sk_c)> ) ]
+    #vf.12: instance (modulo AC) isend:
+               [
+               !KU( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+              --[
+              K( <
+                  aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                  sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                 >
+              )
+              ]->
+               [
+               In( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+               )
+               ]
+    #vr.12: instance (modulo AC) Alice_LTK:
+               [ Fr( ~sk_alice ) ]
+              --[ AliceKey( ~sk_alice ) ]->
+               [
+               !AliceLTK( ~sk_alice ), !AlicePK( pk(~sk_alice) ),
+               Out( pk(~sk_alice) )
+               ]
+    #vf.13: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_b ) ]
+    #vr.13: instance (modulo AC) S2_Bob_joins:
+               [
+               !Bob_KP( ~sk_b, pk(~sk_b) ),
+               In( <
+                    aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                    sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                   >
+               ),
+               !AlicePK( pk(~sk_alice.1) )
+               ]
+              --[
+              S2_Join( 'Bob', <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)> ),
+              Eq( true, true )
+              ]->
+               [ Bob_S2( <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)> ) ]
+    #vf.14: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_alice.1 ) ]
+    #vr.14: instance (modulo AC) Bob_generates_kp:
+               [ Fr( ~sk_b ) ]
+              --[ BobKPgen( ~sk_b ) ]->
+               [ !Bob_KP( ~sk_b, pk(~sk_b) ), Out( <'kpg_b', pk(~sk_b)> ) ]
+    #vr.15: instance (modulo AC) Alice_LTK:
+               [ Fr( ~sk_alice.1 ) ]
+              --[ AliceKey( ~sk_alice.1 ) ]->
+               [
+               !AliceLTK( ~sk_alice.1 ), !AlicePK( pk(~sk_alice.1) ),
+               Out( pk(~sk_alice.1) )
+               ]
+    #vf.21: instance (modulo AC) isend:
+               [ !KU( <'kpg_c', pk(~sk_c)> ) ]
+              --[ K( <'kpg_c', pk(~sk_c)> ) ]->
+               [ In( <'kpg_c', pk(~sk_c)> ) ]
+    #vf.22: instance (modulo AC) isend:
+               [ !KU( <'commit_bob', cipher> ) ]
+              --[ K( <'commit_bob', cipher> ) ]->
+               [ In( <'commit_bob', cipher> ) ]
+    #vf.23: instance (modulo AC) isend:
+               [ !KU( <'kpg_b', pk(~sk_b.2)> ) ]
+              --[ K( <'kpg_b', pk(~sk_b.2)> ) ]->
+               [ In( <'kpg_b', pk(~sk_b.2)> ) ]
+    #vf.24: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as ) ]
+    #vr.24: instance (modulo AC) S4_Alice_invites_Charlie:
+               [
+               Alice_S3( ~g, adec(cipher, node_sk(h(~ps_a))), ~sk_alice ),
+               !ValidKP( 'Charlie', pk(~sk_c) ), In( <'kpg_c', pk(~sk_c)> )
+               ]
+              --[
+              S4_Invite( ~g, 'Charlie' ),
+              Welcome_W( ~g, h(adec(cipher, node_sk(h(~ps_a)))) )
+              ]->
+               [
+               Alice_S4( ~g, h(adec(cipher, node_sk(h(~ps_a)))) ),
+               !EpochNodeState( h(adec(cipher, node_sk(h(~ps_a)))) ),
+               Out( <
+                     aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          pk(~sk_c)), 
+                     sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          ~sk_alice)
+                    >
+               )
+               ]
+    #vf.25: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~g ) ]
+    #vr.25: instance (modulo AC) d_0_snd:
+               [
+               !KD( <
+                     aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          pk(~sk_c)), 
+                     sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          ~sk_alice)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         ~sk_alice)
+               )
+               ]
+    #vf.26: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~ps_a ) ]
+    #vr.26: instance (modulo AC) S3_Alice_receives_commit:
+               [
+               Alice_S2( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ),
+               In( <'commit_bob', cipher> )
+               ]
+              --[ S3_Alice_sync( ~g, adec(cipher, node_sk(h(~ps_a))) ) ]->
+               [ Alice_S3( ~g, adec(cipher, node_sk(h(~ps_a))), ~sk_alice ) ]
+    #vf.27: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~epoch0.2 ) ]
+    #vr.27: instance (modulo AC) AS_validates_Charlie_kp:
+               [ !AS( ~sk_as ), !Charlie_KP( ~sk_c, pk(~sk_c) ) ]
+              --[ AS_ValidatedKP( 'Charlie', pk(~sk_c) ) ]->
+               [ !ValidKP( 'Charlie', pk(~sk_c) ) ]
+    #vf.28: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as.1 ) ]
+    #vr.28: instance (modulo AC) S2_Alice_invites_Bob:
+               [
+               Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ),
+               !ValidKP( 'Bob', pk(~sk_b.2) ), In( <'kpg_b', pk(~sk_b.2)> )
+               ]
+              --[ S2_Invite( ~g, 'Bob' ), Welcome( ~g, h(~ps_a) ) ]->
+               [
+               Alice_S2( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ),
+               Out( <
+                     aenc(<'Bob', h(~ps_a), h(<~epoch0.2, h(h(~ps_a))>)>, pk(~sk_b.2)), 
+                     sign(<'Bob', h(~ps_a), h(<~epoch0.2, h(h(~ps_a))>)>, ~sk_alice)>
+               )
+               ]
+    #vf.29: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_b.2 ) ]
+    #vr.29: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as ) ]
+              --[ AS_Init( ~sk_as ) ]->
+               [ !AS( ~sk_as ), Out( pk(~sk_as) ) ]
+    #vf.30: instance (modulo AC) isend:
+               [ !KU( <'kpg_b', pk(~sk_b)> ) ]
+              --[ K( <'kpg_b', pk(~sk_b)> ) ]->
+               [ In( <'kpg_b', pk(~sk_b)> ) ]
+    #vr.30: instance (modulo AC) S1_Alice_creates_group:
+               [ !AliceLTK( ~sk_alice ), Fr( ~g ), Fr( ~ps_a ), Fr( ~epoch0.2 ) ]
+              --[ S1_Create( ~g, ~ps_a ) ]->
+               [
+               Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice ), !Group( ~g )
+               ]
+    #vf.31: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~g.1 ) ]
+    #vr.31: instance (modulo AC) AS_validates_Bob_kp:
+               [ !AS( ~sk_as.1 ), !Bob_KP( ~sk_b.2, pk(~sk_b.2) ) ]
+              --[ AS_ValidatedKP( 'Bob', pk(~sk_b.2) ) ]->
+               [ !ValidKP( 'Bob', pk(~sk_b.2) ) ]
+    #vf.32: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~ps_a.1 ) ]
+    #vr.32: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as.1 ) ]
+              --[ AS_Init( ~sk_as.1 ) ]->
+               [ !AS( ~sk_as.1 ), Out( pk(~sk_as.1) ) ]
+    #vf.33: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~epoch0 ) ]
+    #vr.33: instance (modulo AC) Bob_generates_kp:
+               [ Fr( ~sk_b.2 ) ]
+              --[ BobKPgen( ~sk_b.2 ) ]->
+               [ !Bob_KP( ~sk_b.2, pk(~sk_b.2) ), Out( <'kpg_b', pk(~sk_b.2)> ) ]
+    #vf.34: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as.2 ) ]
+    #vr.34: instance (modulo AC) S2_Alice_invites_Bob:
+               [
+               Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               !ValidKP( 'Bob', pk(~sk_b) ), In( <'kpg_b', pk(~sk_b)> )
+               ]
+              --[ S2_Invite( ~g.1, 'Bob' ), Welcome( ~g.1, h(~ps_a.1) ) ]->
+               [
+               Alice_S2( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               Out( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+    #vr.35: instance (modulo AC) d_0_snd:
+               [
+               !KD( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                         ~sk_alice.1)
+               )
+               ]
+    #vr.36: instance (modulo AC) S1_Alice_creates_group:
+               [
+               !AliceLTK( ~sk_alice.1 ), Fr( ~g.1 ), Fr( ~ps_a.1 ), Fr( ~epoch0 )
+               ]
+              --[ S1_Create( ~g.1, ~ps_a.1 ) ]->
+               [
+               Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1 ),
+               !Group( ~g.1 )
+               ]
+    #vr.37: instance (modulo AC) AS_validates_Bob_kp:
+               [ !AS( ~sk_as.2 ), !Bob_KP( ~sk_b, pk(~sk_b) ) ]
+              --[ AS_ValidatedKP( 'Bob', pk(~sk_b) ) ]->
+               [ !ValidKP( 'Bob', pk(~sk_b) ) ]
+    #vr.38: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as.2 ) ]
+              --[ AS_Init( ~sk_as.2 ) ]->
+               [ !AS( ~sk_as.2 ), Out( pk(~sk_as.2) ) ]
+    #vf.39: instance (modulo AC) Fresh:
+               [ ] --> [ Fr( ~sk_as.2 ) ]
+    #vr.43: instance (modulo AC) AS_Setup:
+               [ Fr( ~sk_as.2 ) ]
+              --[ AS_Init( ~sk_as.2 ) ]->
+               [ !AS( ~sk_as.2 ), Out( pk(~sk_as.2) ) ]
+    #vr.44: instance (modulo AC) d_0_snd:
+               [
+               !KD( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), 
+                     aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))>
+               )
+               ]
+              -->
+               [
+               !KD( <pk(node_sk(h(~ps_c))), aenc(h(~ps_c), pk(~sk_ra)), 
+                     aenc(h(~ps_c), pk(~sk_rb))>
+               )
+               ]
+    #vr.45: instance (modulo AC) d_0_snd:
+               [
+               !KD( <pk(node_sk(h(~ps_c))), aenc(h(~ps_c), pk(~sk_ra)), 
+                     aenc(h(~ps_c), pk(~sk_rb))>
+               )
+               ]
+              -->
+               [ !KD( <aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))> ) ]
+    #vr.46: instance (modulo AC) d_0_snd:
+               [ !KD( <aenc(h(~ps_c), pk(~sk_ra)), aenc(h(~ps_c), pk(~sk_rb))> ) ]
+              -->
+               [ !KD( aenc(h(~ps_c), pk(~sk_rb)) ) ]
+    #vr.47: instance (modulo AC) d_0_fst:
+               [
+               !KD( <
+                     aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          pk(~sk_c)), 
+                     sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                           h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                          ~sk_alice)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                          h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+                         pk(~sk_c))
+               )
+               ]
+    #vr.48: instance (modulo AC) d_0_fst:
+               [
+               !KD( <
+                     aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+                     sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+                    >
+               )
+               ]
+              -->
+               [
+               !KD( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+                         pk(~sk_b))
+               )
+               ]
+  actions:
+    !KU( <
+          aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               pk(~sk_c)), 
+          sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               ~sk_alice)
+         >
+    ) @ #vk.7,
+    !KU( <
+          aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+          sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+         >
+    ) @ #vk.8,
+    !KU( <ct_a, aenc(h(~ps_c), pk(~sk_rb))> ) @ #vk.10,
+    !KU( <pk(node_sk(h(~ps_c))), ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.12,
+    !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+          aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.14,
+    !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c)))) ) @ #vk.16,
+    !KU( 'commit_charlie_v2' ) @ #vk.17,
+    !KU( pk(node_sk(h(~ps_c))) ) @ #vk.18, !KU( ct_a ) @ #vk.19,
+    !KU( <'kpg_c', pk(~sk_c)> ) @ #vk.21, !KU( 'kpg_c' ) @ #vk.22,
+    !KU( pk(~sk_c) ) @ #vk.23, !KU( <'commit_bob', cipher> ) @ #vk.24,
+    !KU( 'commit_bob' ) @ #vk.25, !KU( cipher ) @ #vk.26,
+    !KU( <'kpg_b', pk(~sk_b.2)> ) @ #vk.27, !KU( 'kpg_b' ) @ #vk.28,
+    !KU( <'kpg_b', pk(~sk_b)> ) @ #vk.29, !KU( pk(~sk_b.2) ) @ #vk.31,
+    !KU( pk(~sk_b) ) @ #vk.32
+  edges:
+    (#j, 0) >--> (#i, 0), (#vf, 0) >--> (#vr.2, 1),
+    (#vl, 0) >--> (#vr.25, 0), (#vl, 0) >--> (#vr.47, 0),
+    (#vf.1, 0) >--> (#vr.3, 1), (#vl.1, 0) >--> (#vr.35, 0),
+    (#vl.1, 0) >--> (#vr.48, 0), (#vr.1, 0) >--> (#j, 0),
+    (#vf.2, 0) >--> (#vr.3, 2), (#vr.2, 0) >--> (#vr.1, 0),
+    (#vf.3, 0) >--> (#vr.3, 3), (#vl.3, 0) >--> (#vr.44, 0),
+    (#vr.3, 0) >--> (#j, 1), (#vr.3, 1) >--> (#vr.1, 1),
+    (#vf.4, 0) >--> (#vr.4, 2), (#vr.4, 0) >--> (#vr.2, 0),
+    (#vf.5, 0) >--> (#vr.5, 3), (#vr.5, 0) >--> (#vr.3, 0),
+    (#vr.5, 2) >--> (#vl.3, 0), (#vf.6, 0) >--> (#vr.7, 0),
+    (#vr.6, 0) >--> (#vr.4, 0), (#vf.7, 0) >--> (#vr.8, 1),
+    (#vr.7, 0) >--> (#vr.4, 1), (#vr.7, 1) >--> (#vr.5, 2),
+    (#vf.8, 0) >--> (#vr.9, 0), (#vr.8, 0) >--> (#vr.5, 0),
+    (#vf.9, 0) >--> (#vr.10, 1), (#vr.9, 1) >--> (#vr.5, 1),
+    (#vf.10, 0) >--> (#vr.11, 0), (#vr.10, 0) >--> (#vr.6, 0),
+    (#vf.11, 0) >--> (#vr.12, 0), (#vr.11, 0) >--> (#vr.8, 0),
+    (#vr.11, 0) >--> (#vr.27, 1), (#vf.12, 0) >--> (#vr.13, 1),
+    (#vr.12, 0) >--> (#vr.30, 0), (#vr.12, 1) >--> (#vr.8, 2),
+    (#vf.13, 0) >--> (#vr.14, 0), (#vr.13, 0) >--> (#vr.10, 0),
+    (#vf.14, 0) >--> (#vr.15, 0), (#vr.14, 0) >--> (#vr.13, 0),
+    (#vr.14, 0) >--> (#vr.37, 1), (#vr.15, 0) >--> (#vr.36, 0),
+    (#vr.15, 1) >--> (#vr.13, 2), (#vf.21, 0) >--> (#vr.24, 2),
+    (#vf.22, 0) >--> (#vr.26, 1), (#vf.23, 0) >--> (#vr.28, 2),
+    (#vf.24, 0) >--> (#vr.29, 0), (#vr.24, 2) >--> (#vl, 0),
+    (#vf.25, 0) >--> (#vr.30, 1), (#vr.25, 0) >--> (#vk, 0),
+    (#vf.26, 0) >--> (#vr.30, 2), (#vr.26, 0) >--> (#vr.24, 0),
+    (#vf.27, 0) >--> (#vr.30, 3), (#vr.27, 0) >--> (#vr.24, 1),
+    (#vf.28, 0) >--> (#vr.32, 0), (#vr.28, 0) >--> (#vr.26, 0),
+    (#vf.29, 0) >--> (#vr.33, 0), (#vr.29, 0) >--> (#vr.27, 0),
+    (#vf.30, 0) >--> (#vr.34, 2), (#vr.30, 0) >--> (#vr.28, 0),
+    (#vf.31, 0) >--> (#vr.36, 1), (#vr.31, 0) >--> (#vr.28, 1),
+    (#vf.32, 0) >--> (#vr.36, 2), (#vr.32, 0) >--> (#vr.31, 0),
+    (#vf.33, 0) >--> (#vr.36, 3), (#vr.33, 0) >--> (#vr.31, 1),
+    (#vf.34, 0) >--> (#vr.38, 0), (#vr.34, 1) >--> (#vl.1, 0),
+    (#vr.35, 0) >--> (#vk.1, 0), (#vr.36, 0) >--> (#vr.34, 0),
+    (#vr.37, 0) >--> (#vr.34, 1), (#vr.38, 0) >--> (#vr.37, 0),
+    (#vf.39, 0) >--> (#vr.43, 0), (#vr.43, 0) >--> (#vr.37, 0),
+    (#vr.44, 0) >--> (#vr.45, 0), (#vr.45, 0) >--> (#vr.46, 0),
+    (#vr.46, 0) >--> (#vk.3, 0), (#vr.47, 0) >--> (#vk.4, 0),
+    (#vr.48, 0) >--> (#vk.5, 0)
+  less:
+    #i < #j: induced by formula, #vk < #vk.7: induced by adversary,
+    #vl < #vk.7: induced by normal form condition,
+    #vk.1 < #vk.8: induced by adversary,
+    #vl.1 < #vk.8: induced by normal form condition,
+    #vk.3 < #vk.10: induced by adversary,
+    #vr.3 < #i: induced by fresh value,
+    #vr.3 < #j: induced by fresh value,
+    #vr.3 < #vf: induced by fresh value,
+    #vr.3 < #vr.1: induced by fresh value,
+    #vr.3 < #vr.2: induced by fresh value,
+    #vk.4 < #vk.7: induced by adversary,
+    #vk.5 < #vk.8: induced by adversary,
+    #vr.5 < #vf: induced by fresh value,
+    #vr.5 < #vr.1: induced by fresh value,
+    #vr.5 < #vr.2: induced by fresh value,
+    #vr.5 < #vk.3: induced by fresh value,
+    #vr.5 < #vl.3: induced by fresh value,
+    #vr.5 < #vr.3: induced by fresh value,
+    #vr.5 < #vf.4: induced by fresh value,
+    #vr.5 < #vr.4: induced by fresh value,
+    #vr.5 < #vr.44: induced by fresh value,
+    #vr.5 < #vr.45: induced by fresh value,
+    #vr.5 < #vr.46: induced by fresh value,
+    #vk.7 < #vf.7: induced by adversary,
+    #vr.7 < #vk.3: induced by fresh value,
+    #vr.7 < #vl.3: induced by fresh value,
+    #vr.7 < #vf.4: induced by fresh value,
+    #vr.7 < #vr.4: induced by fresh value,
+    #vr.7 < #vr.5: induced by fresh value,
+    #vr.7 < #vr.44: induced by fresh value,
+    #vr.7 < #vr.45: induced by fresh value,
+    #vr.7 < #vr.46: induced by fresh value,
+    #vk.8 < #vf.12: induced by adversary,
+    #vr.9 < #vl.3: induced by fresh value,
+    #vr.9 < #vr.5: induced by fresh value,
+    #vr.9 < #vr.44: induced by fresh value,
+    #vr.9 < #vr.45: induced by fresh value,
+    #vr.9 < #vr.46: induced by fresh value,
+    #vk.10 < #vk.12: induced by adversary,
+    #vr.10 < #vr.4: induced by fresh value,
+    #vr.10 < #vr.6: induced by fresh value,
+    #vr.11 < #vl: induced by fresh value,
+    #vr.11 < #vk.4: induced by fresh value,
+    #vr.11 < #vf.7: induced by fresh value,
+    #vr.11 < #vr.8: induced by fresh value,
+    #vr.11 < #vf.21: induced by fresh value,
+    #vr.11 < #vr.24: induced by fresh value,
+    #vr.11 < #vr.25: induced by fresh value,
+    #vr.11 < #vr.27: induced by fresh value,
+    #vr.11 < #vr.47: induced by fresh value,
+    #vk.12 < #vk.14: induced by adversary,
+    #vr.12 < #vk: induced by fresh value,
+    #vr.12 < #vl: induced by fresh value,
+    #vr.12 < #vf.7: induced by fresh value,
+    #vr.12 < #vr.8: induced by fresh value,
+    #vr.12 < #vr.24: induced by fresh value,
+    #vr.12 < #vr.25: induced by fresh value,
+    #vr.12 < #vr.26: induced by fresh value,
+    #vr.12 < #vr.28: induced by fresh value,
+    #vr.12 < #vr.30: induced by fresh value,
+    #vr.12 < #vr.47: induced by fresh value,
+    #vk.14 < #vf.4: induced by adversary,
+    #vr.14 < #vl.1: induced by fresh value,
+    #vr.14 < #vk.5: induced by fresh value,
+    #vr.14 < #vf.12: induced by fresh value,
+    #vr.14 < #vr.13: induced by fresh value,
+    #vr.14 < #vf.30: induced by fresh value,
+    #vr.14 < #vr.34: induced by fresh value,
+    #vr.14 < #vr.35: induced by fresh value,
+    #vr.14 < #vr.37: induced by fresh value,
+    #vr.14 < #vr.48: induced by fresh value,
+    #vr.15 < #vk.1: induced by fresh value,
+    #vr.15 < #vl.1: induced by fresh value,
+    #vr.15 < #vf.12: induced by fresh value,
+    #vr.15 < #vr.13: induced by fresh value,
+    #vr.15 < #vr.34: induced by fresh value,
+    #vr.15 < #vr.35: induced by fresh value,
+    #vr.15 < #vr.36: induced by fresh value,
+    #vr.15 < #vr.48: induced by fresh value,
+    #vk.16 < #vf: induced by adversary,
+    #vk.17 < #vk.14: induced by adversary,
+    #vk.18 < #vk.12: induced by adversary,
+    #vk.19 < #vk.10: induced by adversary,
+    #vk.21 < #vf.21: induced by adversary,
+    #vk.22 < #vk.21: induced by adversary,
+    #vk.23 < #vk.21: induced by adversary,
+    #vk.24 < #vf.22: induced by adversary,
+    #vk.25 < #vk.24: induced by adversary,
+    #vr.25 < #vk: induced by normal form condition,
+    #vk.26 < #vk.24: induced by adversary,
+    #vk.27 < #vf.23: induced by adversary,
+    #vk.28 < #vk.27: induced by adversary,
+    #vk.28 < #vk.29: induced by adversary,
+    #vk.29 < #vf.30: induced by adversary,
+    #vr.29 < #vr.27: induced by fresh value,
+    #vr.30 < #vr.24: induced by fresh value,
+    #vr.30 < #vr.26: induced by fresh value,
+    #vr.30 < #vr.28: induced by fresh value,
+    #vk.31 < #vk.27: induced by adversary,
+    #vk.32 < #vk.29: induced by adversary,
+    #vr.32 < #vr.31: induced by fresh value,
+    #vr.33 < #vf.23: induced by fresh value,
+    #vr.33 < #vr.28: induced by fresh value,
+    #vr.33 < #vr.31: induced by fresh value,
+    #vr.35 < #vk.1: induced by normal form condition,
+    #vr.36 < #vk.1: induced by fresh value,
+    #vr.36 < #vl.1: induced by fresh value,
+    #vr.36 < #vk.5: induced by fresh value,
+    #vr.36 < #vr.10: induced by fresh value,
+    #vr.36 < #vf.12: induced by fresh value,
+    #vr.36 < #vr.13: induced by fresh value,
+    #vr.36 < #vr.34: induced by fresh value,
+    #vr.36 < #vr.35: induced by fresh value,
+    #vr.36 < #vr.48: induced by fresh value,
+    #vr.38 < #vr.37: induced by fresh value,
+    #vr.43 < #vr.37: induced by fresh value,
+    #vr.46 < #vk.3: induced by normal form condition,
+    #vr.47 < #vk.4: induced by normal form condition,
+    #vr.48 < #vk.5: induced by normal form condition
+  unsolved constraints:
+    !KU( <
+          aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               pk(~sk_c)), 
+          sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               ~sk_alice)
+         >
+    ) @ #vk.7 // nr: 12" (currently deducible)"
+    
+    !KU( <
+          aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+          sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+         >
+    ) @ #vk.8 // nr: 15" (currently deducible)"
+    
+    !KU( <ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.10 // nr: 9" (useful2)"
+    
+    !KU( <pk(node_sk(h(~ps_c))), ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.12 // nr: 7" (useful2)"
+    
+    !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+          aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.14 // nr: 5" (useful2)"
+    
+    !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c))))
+    ) @ #vk.16 // nr: 4" (currently deducible)"
+    
+    !KU( 'commit_charlie_v2'
+    ) @ #vk.17 // nr: 6" (currently deducible)"
+    
+    !KU( pk(node_sk(h(~ps_c)))
+    ) @ #vk.18 // nr: 8" (currently deducible)"
+    
+    !KU( ct_a ) @ #vk.19 // nr: 10" (probably constructible)"
+    
+    !KU( <'kpg_c', pk(~sk_c)>
+    ) @ #vk.21 // nr: 70" (currently deducible)"
+    
+    !KU( 'kpg_c' ) @ #vk.22 // nr: 71" (currently deducible)"
+    
+    !KU( pk(~sk_c) ) @ #vk.23 // nr: 72" (currently deducible)"
+    
+    !KU( <'commit_bob', cipher>
+    ) @ #vk.24 // nr: 73" (probably constructible)"
+    
+    !KU( 'commit_bob' ) @ #vk.25 // nr: 74" (currently deducible)"
+    
+    !KU( cipher ) @ #vk.26 // nr: 139" (probably constructible)"
+    
+    !KU( <'kpg_b', pk(~sk_b.2)>
+    ) @ #vk.27 // nr: 76" (currently deducible)"
+    
+    !KU( 'kpg_b' ) @ #vk.28 // nr: 77" (currently deducible)"
+    
+    !KU( <'kpg_b', pk(~sk_b)>
+    ) @ #vk.29 // nr: 92" (currently deducible)"
+    
+    !KU( pk(~sk_b.2) ) @ #vk.31 // nr: 78" (currently deducible)"
+    
+    !KU( pk(~sk_b) ) @ #vk.32 // nr: 94" (currently deducible)"
+  last: none
+  
+  formulas:
+  
+  subterms:
+  
+  equations:
+    subst:
+      ~epoch0  <~ {~epoch0.1}
+      ~ps_b  <~ {~ps_b.1}
+      ~ps_c  <~ {~ps_c.51}
+      ~sk_alice  <~ {~sk_alice.65}
+      ~sk_b  <~ {~sk_b.1}
+      ~sk_c  <~ {~sk_c.64}
+      ~sk_ra  <~ {~sk_ra.60}
+      ~sk_rb  <~ {~sk_rb.61}
+      ~x  <~ {~x.52}
+      ~y  <~ {~y.53}
+      ct_a  <~ {ct_a.1}
+      #j  <~ {#vr}
+      #vf  <~ {#vf.15}
+      #vk  <~ {#vk.77}
+      ~g.1  <~ {~g.2}
+      ~ps_a.1  <~ {~ps_a.2}
+      ~sk_alice.1  <~ {~sk_alice.2}
+      #vf.1  <~ {#vf.54}
+      #vk.1  <~ {#vk.2}
+      #vl.1  <~ {#vl.2}
+      #vr.1  <~ {#vr.16}
+      ~sk_as.2  <~ {~sk_as.3}
+      #vf.2  <~ {#vf.55}
+      #vr.2  <~ {#vr.17}
+      #vf.3  <~ {#vf.56}
+      #vr.3  <~ {#vr.50}
+      #vf.4  <~ {#vf.16}
+      #vk.4  <~ {#vk.76}
+      #vr.4  <~ {#vr.18}
+      #vf.5  <~ {#vf.62}
+      #vk.5  <~ {#vk.6}
+      #vr.5  <~ {#vr.57}
+      #vf.6  <~ {#vf.70}
+      #vr.6  <~ {#vr.19}
+      #vf.7  <~ {#vf.66}
+      #vk.7  <~ {#vk.75}
+      #vr.7  <~ {#vr.69}
+      #vf.8  <~ {#vf.68}
+      #vk.8  <~ {#vk.9}
+      #vr.8  <~ {#vr.63}
+      #vf.9  <~ {#vf.17}
+      #vr.9  <~ {#vr.67}
+      #vf.10  <~ {#vf.72}
+      #vk.10  <~ {#vk.11}
+      #vr.10  <~ {#vr.20}
+      #vf.11  <~ {#vf.74}
+      #vr.11  <~ {#vr.71}
+      #vf.12  <~ {#vf.18}
+      #vk.12  <~ {#vk.13}
+      #vr.12  <~ {#vr.73}
+      #vf.13  <~ {#vf.19}
+      #vr.13  <~ {#vr.21}
+      #vf.14  <~ {#vf.20}
+      #vk.14  <~ {#vk.15}
+      #vr.14  <~ {#vr.22}
+      #vr.15  <~ {#vr.23}
+      #vk.19  <~ {#vk.20}
+      #vk.29  <~ {#vk.30}
+      #vf.30  <~ {#vf.35}
+      #vf.31  <~ {#vf.36}
+      #vf.32  <~ {#vf.37}
+      #vk.32  <~ {#vk.33}
+      #vf.33  <~ {#vf.38}
+      #vf.34  <~ {#vf.39}
+      #vr.34  <~ {#vr.39}
+      #vr.35  <~ {#vr.40}
+      #vr.36  <~ {#vr.41}
+      #vr.37  <~ {#vr.42}
+      #vr.38  <~ {#vr.43}
+      #vr.48  <~ {#vr.49}
+      h(adec(cipher, node_sk(h(~ps_a))))  <~ {ps_w_old.58}
+      h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)  <~ {joiner.59}
+    conj:
+  
+  lemmas: ∀ x y #i. (Eq( x, y ) @ #i) ⇒ x = y
+  
+  allowed cases: refined
+  
+  solved formulas:
+    pk(node_sk(h(~ps_c))) = pk(node_sk(h(~ps_c)))
+    
+    true = true
+    
+    ∃ r u f w #i #j.
+     (Revoked( r, u, f ) @ #i) ∧ (Input( r, u, f, w ) @ #j) ∧ #i < #j
+  
+  unsolved constraints:
+    !KU( <
+          aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               pk(~sk_c)), 
+          sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+               ~sk_alice)
+         >
+    ) @ #vk.7 // nr: 12" (currently deducible)"
+    
+    !KU( <
+          aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, pk(~sk_b)), 
+          sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>, ~sk_alice.1)
+         >
+    ) @ #vk.8 // nr: 15" (currently deducible)"
+    
+    !KU( <ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.10 // nr: 9" (useful2)"
+    
+    !KU( <pk(node_sk(h(~ps_c))), ct_a, aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.12 // nr: 7" (useful2)"
+    
+    !KU( <'commit_charlie_v2', pk(node_sk(h(~ps_c))), ct_a, 
+          aenc(h(~ps_c), pk(~sk_rb))>
+    ) @ #vk.14 // nr: 5" (useful2)"
+    
+    !KU( aenc(<'rag', ~r, ~x, ~y>, pk(node_sk(h(~ps_c))))
+    ) @ #vk.16 // nr: 4" (currently deducible)"
+    
+    !KU( 'commit_charlie_v2'
+    ) @ #vk.17 // nr: 6" (currently deducible)"
+    
+    !KU( pk(node_sk(h(~ps_c)))
+    ) @ #vk.18 // nr: 8" (currently deducible)"
+    
+    !KU( ct_a ) @ #vk.19 // nr: 10" (probably constructible)"
+    
+    !KU( <'kpg_c', pk(~sk_c)>
+    ) @ #vk.21 // nr: 70" (currently deducible)"
+    
+    !KU( 'kpg_c' ) @ #vk.22 // nr: 71" (currently deducible)"
+    
+    !KU( pk(~sk_c) ) @ #vk.23 // nr: 72" (currently deducible)"
+    
+    !KU( <'commit_bob', cipher>
+    ) @ #vk.24 // nr: 73" (probably constructible)"
+    
+    !KU( 'commit_bob' ) @ #vk.25 // nr: 74" (currently deducible)"
+    
+    !KU( cipher ) @ #vk.26 // nr: 139" (probably constructible)"
+    
+    !KU( <'kpg_b', pk(~sk_b.2)>
+    ) @ #vk.27 // nr: 76" (currently deducible)"
+    
+    !KU( 'kpg_b' ) @ #vk.28 // nr: 77" (currently deducible)"
+    
+    !KU( <'kpg_b', pk(~sk_b)>
+    ) @ #vk.29 // nr: 92" (currently deducible)"
+    
+    !KU( pk(~sk_b.2) ) @ #vk.31 // nr: 78" (currently deducible)"
+    
+    !KU( pk(~sk_b) ) @ #vk.32 // nr: 94" (currently deducible)"
+  
+  solved constraints:
+    Revoked( ~r, 'reader', 'A'
+    ) @ #i // nr: 0 (from rule RevokeA)" (useful2)"
+    
+    Input( ~r, 'reader', 'A', 'W2'
+    ) @ #j // nr: 1 (from rule Use_AB_up)" (useful2)"
+    
+    !KU( sign(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+               h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+              ~sk_alice)
+    ) @ #vk // nr: 14 (from rule Coerce)" (currently deducible)"
+    
+    !KU( sign(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+              ~sk_alice.1)
+    ) @ #vk.1 // nr: 17 (from rule Coerce)" (currently deducible)"
+    
+    !KU( aenc(h(~ps_c), pk(~sk_rb))
+    ) @ #vk.3 // nr: 11 (from rule Coerce)" (currently deducible)"
+    
+    !KU( aenc(<'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+               h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>,
+              pk(~sk_c))
+    ) @ #vk.4 // nr: 13 (from rule Coerce)" (currently deducible)"
+    
+    !KU( aenc(<'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>,
+              pk(~sk_b))
+    ) @ #vk.5 // nr: 16 (from rule Coerce)" (currently deducible)"
+    
+    Policy( ~r, 'AB', 'up'
+    ) ▶₀ #i // nr: 3 (from rule RevokeA)" (useful2)"
+    
+    Cached( ~r, 'W2'
+    ) ▶₀ #j // nr: 19 (from rule Use_AB_up)" (useful2)"
+    
+    Policy( ~r, 'AB', 'up'
+    ) ▶₀ #j // nr: 171 (from rule Use_AB_up)" (useful2)"
+    
+    Policy( ~r, 'AB', 'up'
+    ) ▶₁ #j // nr: 20 (from rule Use_AB_up) (loop breaker)" (loop breaker)"
+    
+    Decoded( 'W2', h(~ps_c), <'rag', ~r, ~x, ~y>
+    ) ▶₀ #vr.1 // nr: 21 (from rule RAG_Store)" (useful2)"
+    
+    !Issued( ~r, h(~ps_c), ~x, ~y
+    ) ▶₁ #vr.1 // nr: 22 (from rule RAG_Store)" (useful2)"
+    
+    Bob_S5( h(~ps_c)
+    ) ▶₀ #vr.2 // nr: 23 (from rule RAG_Decode_W2)" (useful2)"
+    
+    Charlie_S5( h(~ps_c)
+    ) ▶₀ #vr.3 // nr: 24 (from rule RAG_Distribute)" (useful2)"
+    
+    Bob_S4( h(h(~ps_b))
+    ) ▶₀ #vr.4 // nr: 25 (from rule S5_Bob_sync)" (useful2)"
+    
+    !ResolutionKey( 'Bob', ~sk_rb, pk(~sk_rb)
+    ) ▶₁ #vr.4 // nr: 26 (from rule S5_Bob_sync)" (useful2)"
+    
+    Charlie_S4( <'Charlie', h(adec(cipher, node_sk(h(~ps_a)))), 
+                 h(<'ep3', h(adec(cipher, node_sk(h(~ps_a))))>)>
+    ) ▶₀ #vr.5 // nr: 27 (from rule S5_Charlie_update)" (useful2)"
+    
+    !ResolutionPK( 'Alice', pk(~sk_ra)
+    ) ▶₁ #vr.5 // nr: 28 (from rule S5_Charlie_update)" (useful2)"
+    
+    !ResolutionPK( 'Bob', pk(~sk_rb)
+    ) ▶₂ #vr.5 // nr: 29 (from rule S5_Charlie_update)" (useful2)"
+    
+    Bob_S3( ~ps_b, h(~ps_b)
+    ) ▶₀ #vr.6 // nr: 30 (from rule S4_Bob_syncs)" (useful2)"
+    
+    !Charlie_KP( ~sk_c, pk(~sk_c)
+    ) ▶₀ #vr.8 // nr: 31 (from rule S4_Charlie_joins)" (useful2)"
+    
+    !AlicePK( pk(~sk_alice)
+    ) ▶₂ #vr.8 // nr: 32 (from rule S4_Charlie_joins)" (useful2)"
+    
+    Bob_S2( <'Bob', h(~ps_a.1), h(<~epoch0, h(h(~ps_a.1))>)>
+    ) ▶₀ #vr.10 // nr: 33 (from rule S3_Bob_update)" (useful2)"
+    
+    !Bob_KP( ~sk_b, pk(~sk_b)
+    ) ▶₀ #vr.13 // nr: 34 (from rule S2_Bob_joins)" (useful2)"
+    
+    !AlicePK( pk(~sk_alice.1)
+    ) ▶₂ #vr.13 // nr: 35 (from rule S2_Bob_joins)" (useful2)"
+    
+    Alice_S3( ~g, adec(cipher, node_sk(h(~ps_a))), ~sk_alice
+    ) ▶₀ #vr.24 // nr: 79 (from rule S4_Alice_invites_Charlie)" (useful2)"
+    
+    !ValidKP( 'Charlie', pk(~sk_c)
+    ) ▶₁ #vr.24 // nr: 80 (from rule S4_Alice_invites_Charlie)" (useful2)"
+    
+    Alice_S2( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice
+    ) ▶₀ #vr.26 // nr: 81 (from rule S3_Alice_receives_commit)" (useful2)"
+    
+    !AS( ~sk_as
+    ) ▶₀ #vr.27 // nr: 82 (from rule AS_validates_Charlie_kp)" (useful2)"
+    
+    !Charlie_KP( ~sk_c, pk(~sk_c)
+    ) ▶₁ #vr.27 // nr: 83 (from rule AS_validates_Charlie_kp)" (useful2)"
+    
+    Alice_S1( ~g, ~ps_a, h(~ps_a), ~epoch0.2, ~sk_alice
+    ) ▶₀ #vr.28 // nr: 84 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !ValidKP( 'Bob', pk(~sk_b.2)
+    ) ▶₁ #vr.28 // nr: 85 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !AliceLTK( ~sk_alice
+    ) ▶₀ #vr.30 // nr: 86 (from rule S1_Alice_creates_group)" (useful2)"
+    
+    !AS( ~sk_as.1
+    ) ▶₀ #vr.31 // nr: 87 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    !Bob_KP( ~sk_b.2, pk(~sk_b.2)
+    ) ▶₁ #vr.31 // nr: 88 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    Alice_S1( ~g.1, ~ps_a.1, h(~ps_a.1), ~epoch0, ~sk_alice.1
+    ) ▶₀ #vr.34 // nr: 95 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !ValidKP( 'Bob', pk(~sk_b)
+    ) ▶₁ #vr.34 // nr: 96 (from rule S2_Alice_invites_Bob)" (useful2)"
+    
+    !AliceLTK( ~sk_alice.1
+    ) ▶₀ #vr.36 // nr: 97 (from rule S1_Alice_creates_group)" (useful2)"
+    
+    !AS( ~sk_as.2
+    ) ▶₀ #vr.37 // nr: 98 (from rule AS_validates_Bob_kp)" (useful2)"
+    
+    !Bob_KP( ~sk_b, pk(~sk_b)
+    ) ▶₁ #vr.37 // nr: 99 (from rule AS_validates_Bob_kp)" (useful2)"

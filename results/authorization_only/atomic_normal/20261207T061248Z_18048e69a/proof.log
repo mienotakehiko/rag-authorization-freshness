@@ -1,0 +1,122 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory RAG_Q_B] Theory loaded
+[Theory RAG_Q_B] Theory translated
+[Theory RAG_Q_B] Derivation checks started
+[Theory RAG_Q_B] Derivation checks ended
+[Theory RAG_Q_B] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory RAG_Q_B
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+/* looping facts with injective instances: Epoch/2, Policy/3 */
+
+rule (modulo E) Search:
+   [ Fr( ~r ) ]
+  --[ Searched( ~r, 'reader' ) ]->
+   [
+   Policy( ~r, 'AB', 'up' ), Epoch( ~r, 'e0' ), Pending( ~r, 'W1' ),
+   Pending( ~r, 'W2' )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Store:
+   [ Pending( r, w ) ] --[ Stored( r, w ) ]-> [ Cached( r, w ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ChangeEpoch:
+   [ Epoch( r, 'e0' ) ] --[ Rekey( r ) ]-> [ Epoch( r, 'e1' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevokeA:
+   [ Policy( r, 'AB', 'up' ) ]
+  --[ Revoked( r, 'reader', 'A' ) ]->
+   [ Policy( r, 'B', 'up' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevokeB:
+   [ Policy( r, 'AB', 'up' ) ]
+  --[ Revoked( r, 'reader', 'B' ) ]->
+   [ Policy( r, 'A', 'up' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) LoseAuthority:
+   [ Policy( r, s, 'up' ) ]
+  --[ Unavailable( r ) ]->
+   [ Policy( r, s, 'down' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_AB_up:
+   [ Cached( r, w ), Policy( r, 'AB', 'up' ), Epoch( r, e ) ]
+  --[
+  Input( r, 'reader', 'A', w ), Input( r, 'reader', 'B', w ),
+  GeneratorCalled( r, w ), AttemptEpoch( r, w, e )
+  ]->
+   [ Policy( r, 'AB', 'up' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_AB_down:
+   [ Cached( r, w ), Policy( r, 'AB', 'down' ), Epoch( r, e ) ]
+  --[ Rejected( r, w ), AttemptEpoch( r, w, e ) ]->
+   [ Policy( r, 'AB', 'down' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_A_up:
+   [ Cached( r, w ), Policy( r, 'A', 'up' ), Epoch( r, e ) ]
+  --[
+  Input( r, 'reader', 'A', w ), GeneratorCalled( r, w ),
+  AttemptEpoch( r, w, e )
+  ]->
+   [ Policy( r, 'A', 'up' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_A_down:
+   [ Cached( r, w ), Policy( r, 'A', 'down' ), Epoch( r, e ) ]
+  --[ Rejected( r, w ), AttemptEpoch( r, w, e ) ]->
+   [ Policy( r, 'A', 'down' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_B_up:
+   [ Cached( r, w ), Policy( r, 'B', 'up' ), Epoch( r, e ) ]
+  --[
+  Input( r, 'reader', 'B', w ), GeneratorCalled( r, w ),
+  AttemptEpoch( r, w, e )
+  ]->
+   [ Policy( r, 'B', 'up' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Use_B_down:
+   [ Cached( r, w ), Policy( r, 'B', 'down' ), Epoch( r, e ) ]
+  --[ Rejected( r, w ), AttemptEpoch( r, w, e ) ]->
+   [ Policy( r, 'B', 'down' ), Epoch( r, e ) ]
+
+  // loop breakers: [1,2]
+  /* has exactly the trivial AC variant */
+
+lemma normal_both:
+  exists-trace
+  "tamarin-prover-1.12.0-clean: <stdout>: commitBuffer: invalid argument (cannot encode character '\8707')

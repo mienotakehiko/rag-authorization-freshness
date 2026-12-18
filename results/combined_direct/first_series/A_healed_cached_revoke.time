@@ -1,0 +1,24 @@
+Command exited with non-zero status 124
+	Command being timed: "/usr/bin/timeout --kill-after=30s 900s /home/mieno/.local/bin/tamarin-prover-1.12.0 --quit-on-warning --prove=healed_cached_revoke /home/mieno/springer-book2026-2/rag_9HBJae/rag_mls_candidate1/models/combined_A.spthy"
+	User time (seconds): 1709.84
+	System time (seconds): 238.42
+	Percent of CPU this job got: 226%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:18.39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 22370740
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5591228
+	Voluntary context switches: 14863327
+	Involuntary context switches: 14526
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 124

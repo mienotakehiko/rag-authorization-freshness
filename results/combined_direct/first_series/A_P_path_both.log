@@ -1,0 +1,11 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory RAG_Composed_A] Theory loaded
+[Theory RAG_Composed_A] Theory translated
+[Theory RAG_Composed_A] Derivation checks started
+[Theory RAG_Composed_A] Derivation checks ended
+[Theory RAG_Composed_A] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
